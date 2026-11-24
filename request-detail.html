@@ -203,22 +203,24 @@ function buildOrderDetail(o) {
     // ── Resumo de valores (mesmo formato para Pix e PayPal, pago ou não) ───
     const fig = paymentFigures(o);
     const paymentValueHtml = fig ? (() => {
-        let taxaVal = 0
-        let taxa = 0
+        let taxaVal = 0;
+        let taxa = 0;
+        let taxaDisc = 0;
         const discount = (fig.discount) * (fig.feePct / 100);
         if (fig.paidAt && new Date(fig.paidAt) < new Date("2026-11-16T22:00:00.000Z")) {
-            console.log('aqui 0')
-            taxaVal = (fig.total + fig.discount - discount) * (fig.feePct / 100);
-            taxa = fig.discount;
+            taxaVal  = (fig.total + fig.discount - discount) * (fig.feePct / 100);
+            taxaDisc = taxaVal;   // ajuste conforme a regra desejada no ramo antigo
+            taxa     = fig.discount;
         } else {
-            console.log('aqui 1')
-            taxaVal = (fig.total) * (fig.feePct / 100);
+            taxaVal  = fig.total * (fig.feePct / 100);
             taxaDisc = (fig.total + fig.discount) * (fig.feePct / 100);
-            taxa = fig.discount - discount;
+            taxa     = fig.discount - discount;
         }
         const fmt = v => fmtMoney(v, fig.currency);
         console.log(taxaVal);
         const pct = Number(fig.feePct).toLocaleString(loc(), { maximumFractionDigits: 2 });
+        const partial = Number.isFinite(fig.dueTotal) && fig.total < fig.dueTotal - 0.005;
+        const diff    = partial ? fig.dueTotal - fig.total : 0;
         return `
         <section class="rd-sec">
             <h3 class="block-title" data-i18n="requestPaymentSummary">${t('requestPaymentSummary')}</h3>
@@ -227,8 +229,13 @@ function buildOrderDetail(o) {
             ${kv(`${t('requestFee')} (${pct}%)`, fmt(taxaVal), 'muted')}
             <div class="rd-total">
                 <span>${t('requestTotalValue')}</span>
-                <strong>${fmt(fig.total)}</strong>
+                <strong>
+                    ${partial ? `<s class="rd-total-old">${fmt(fig.dueTotal)}</s> ` : `<strong>${fmt(fig.total)}</strong>`}
+                </strong>
+                
             </div>
+            ${partial ? kv('', '- ' + fmt(fig.total), 'muted') : ''}
+            ${partial ? `<div class="rd-total"><span></span><strong>${fmt(diff)}</strong></div>` : ''}
         </section>`;
     })() : '';
 
@@ -338,8 +345,17 @@ function paymentFigures(o) {
     const A   = o.access || {};
     const ext = o.externalPayment;
     const disc = x => Math.max(0, parseFloat(x) || 0);   // desconto aplicado pelo admin (0 = sem desconto)
-    if (ext) return { total: parseFloat(ext.amount), currency: ext.currency, feePct: o.externalFeePercent || 0,
-                      discount: disc(ext.discount ?? o.externalDueEffective?.discount ?? o.externalDue?.discount), paidAt: o.payment.paidAt ?? null };
+    if (ext) {
+        const due = o.externalDueEffective ?? o.externalDue;
+        return {
+            total: parseFloat(ext.amount),
+            dueTotal: due ? parseFloat(due.amount) : null,   // valor original devido
+            currency: ext.currency,
+            feePct: o.externalFeePercent || 0,
+            discount: disc(ext.discount ?? o.externalDueEffective?.discount ?? o.externalDue?.discount),
+            paidAt: ext.paidAt ?? o.payment?.paidAt ?? null
+        };
+    }
     if (o.paymentExternal) {
         const due = o.externalDueEffective;
         return (A.showValues && due) ? { total: parseFloat(due.amount), currency: due.currency, feePct: o.externalFeePercent || 0, discount: disc(due.discount) ?? null } : null;
