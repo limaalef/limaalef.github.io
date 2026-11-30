@@ -458,7 +458,8 @@ const ModalAdapters = {
                     { title: LanguageManager.t('refereeInfo'),   html: Elements.renderRefereeInfo(item) },
                     { title: LanguageManager.t('attRevInfo'),    html: Elements.renderAttRev(item) }
                 ],
-                notes: ArchiveStatus.parse(item.additional_info).rest
+                notes: ArchiveStatus.parse(item.additional_info).rest,
+                match_timeline: ArchiveStatus.html(ArchiveStatus.parse(item.additional_info), item.technical_details?.video_quality || '')
             }
         };
     },
@@ -660,20 +661,32 @@ const ModalBodies = {
             </div>` : '';
     },
 
+    _timeline(text) {
+        return text ? `
+        <div class="detail-section">
+            <div class="section-title modal-style" data-i18n="archiveTitle">Situação do arquivo</div>
+            ${text}
+        </div>
+        ` : '';
+    },
+
     _sections(list) {
         return list.map(s => Elements.section(s.title, s.html, s.boxClass, s.after)).join('\n');
     },
 
     sections(vm) {
+        console.log(vm)
         const b = vm.body;
         const { html, images, carouselId } = Elements.renderImages(b.imageItem, "matches_image/", null);
+
         return {
             html: `
             ${html}
 
             <div class="modal-division">
-            ${this._sections(b.sections)}
-            ${this._notes(b.notes)}
+                ${this._timeline(b.match_timeline)}
+                ${this._sections(b.sections)}
+                ${this._notes(b.notes)}
             </div>
         `,
             carousels: (Array.isArray(images) && images.length > 1) ? [{ id: carouselId, images }] : []
@@ -957,7 +970,6 @@ const FilterManager = {
         Renderer.render();
     }
 };
-
 
 const ImageCarousel = {
     _carousels: {},
