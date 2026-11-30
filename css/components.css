@@ -75,6 +75,17 @@ header {
     }
 }
 
+.box-warning {
+    background-color: var(--bg-warning);
+    padding: var(--sp-5);
+    border-radius: var(--border-radius-size-lg);
+}
+
+.text-warning {
+    font-size: var(--font-size-md);
+    color: var(--text-warning) !important;
+}
+
 .match-container {
     padding: 0 1rem;
     min-height: 60vh;

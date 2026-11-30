@@ -86,6 +86,7 @@ const translations = {
         quality: 'Qualidade',
         bitrate: 'Bitrate',
         audioFormat: 'Formato de áudio',
+        alertTitle: 'Atenção',
         type: 'Tipo',
         cloud: 'Nuvem',
         observations: 'Observações',
@@ -195,6 +196,8 @@ const translations = {
         'Partida completa': 'Jogo completo',
         Compacto: 'Compacto',
 
+        VVCAlert: 'Este arquivo possui VVC (H.266) como codec de vídeo e pode ter MPEG-H como codec de áudio. Para obter a resolução 4K pode ser necessário uma recodificação do arquivo. Muitos programas de edição de vídeo ainda não suportam estes formatos.',
+        
         ballPossession:     'Posse de bola (%)',
         goalFinish:         'Finalizações no gol',
         wrongFinish:        'Finalizações para fora',
@@ -739,6 +742,7 @@ const translations = {
         quality: 'Quality',
         bitrate: 'Bitrate',
         audioFormat: 'Audio Format',
+        alertTitle: 'Warning',
         type: 'Type',
         cloud: 'Cloud',
         observations: 'Observations',
@@ -865,6 +869,8 @@ const translations = {
         YouTube: 'YouTube',
         'Partida completa': 'Full match',
         Compacto: 'Extended highlights',
+
+        VVCAlert: 'This content uses the VVC (H.266) video codec and may uses the MPEG-H audio codec, it may need to be re-encoded to achieve UHD resolution. Many video editing programs do not yet support these formats.',
 
         ballPossession:     'Ball possession (%)',
         goalFinish:         'Shots on target',

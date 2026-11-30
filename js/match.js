@@ -212,14 +212,17 @@ function renderAside(match) {
     // Arquivo: especificações + onde está armazenado
     const { rows: file, places } = fileInfo(match);
     const storage = document.getElementById('meStorage');
+    
     storage.innerHTML = storageHtml(places);
     storage.hidden = !places.length;
+    const vvcWarningContent = (match.station?.name).toLowerCase().includes("dtv+") ? `<span class="text-warning">${LanguageManager.t('VVCAlert')}</span>` : null;
 
     const fill = (id, html) => {
         const el = document.getElementById(id);
         el.innerHTML = html;
         el.closest('.match-aside-section').hidden = !html && !(id === 'meTechInfo' && places.length);
     };
+    fill('meVVCWarning', vvcWarningContent);
     fill('meTvInfo', tv);
     fill('meRefereeInfo', referee);
     fill('meAttRevInfo', attRev);

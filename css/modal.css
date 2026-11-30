@@ -331,6 +331,10 @@
     border-top: 0px
 }
 
+.detail-list-item.warning-line {
+    background: var(--bg-warning) !important;
+}
+
 .detail-list-item.no-new-line {
     border-top: 0px;
     padding-top: 0px;
