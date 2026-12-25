@@ -8,9 +8,9 @@
     <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Sports Archive">
+    <meta name="apple-mobile-web-app-title" content="The Sports Archive">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <title>Pedido — Sports Archive</title>
+    <title>Pedido — The Sports Archive</title>
     <meta name="robots" content="noindex">
     <meta name="author" content="@limaalef">
     <!-- Ícones / manifest -->
@@ -138,7 +138,7 @@ async function loadOrder() {
         _lastOrder = order;
         document.getElementById('rd-loading').classList.add('is-hidden');
 
-        document.title = `${order.id} | Sports Archive`;
+        document.title = `${order.id} | The Sports Archive`;
 
         // Restaura QR do servidor se o pagamento estiver pendente e houver dados salvos.
         // Só popula _payState — NÃO inicia polling aqui para evitar múltiplos setInterval.
