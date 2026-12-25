@@ -199,7 +199,7 @@ const CardBodies = {
             const name = LanguageManager.t(t?.name);
             return `
                 <div class="team">
-                    ${t?.logo ? `<img src="${t.logo}" alt="${Utils.escapeHtml(name || '')}" class="team-logo" onerror="this.style.display='none'">` : ''}
+                    ${t?.logo ? `<img src="${Utils.normalizeLogoUrl(t.logo)}" alt="${Utils.escapeHtml(name || '')}" class="team-logo" onerror="this.style.display='none'">` : ''}
                     <span class="team-name ${win ? 'winner' : ''} ${lose ? 'loser' : ''}">${name || fallback}</span>
                     <span class="score ${win ? 'winner' : ''} ${lose ? 'loser' : ''}">${goals}</span>
                 </div>`;
@@ -458,8 +458,7 @@ const ModalAdapters = {
                     { title: LanguageManager.t('refereeInfo'),   html: Elements.renderRefereeInfo(item) },
                     { title: LanguageManager.t('attRevInfo'),    html: Elements.renderAttRev(item) }
                 ],
-                notes: ArchiveStatus.parse(item.additional_info).rest,
-                match_timeline: ArchiveStatus.html(ArchiveStatus.parse(item.additional_info), item.technical_details?.video_quality || '')
+                notes: ArchiveStatus.parse(item.additional_info).rest
             }
         };
     },
@@ -578,7 +577,7 @@ const ModalHeaders = {
         const h = vm.header;
         const pendingText = LanguageManager.t('pendingMatch');
         const name = t => LanguageManager.t(t.name);
-        const logo = (t, cls) => t.logo ? `<img src="${t.logo}" alt="${name(t)}" class="${cls}" onerror="this.style.display='none'">` : '';
+        const logo = (t, cls) => t.logo ? `<img src="${Utils.normalizeLogoUrl(t.logo)}" alt="${name(t)}" class="${cls}" onerror="this.style.display='none'">` : '';
         const statsButton = h.statsHref ? `
             <div class="score-button-container">
                 <a href="${h.statsHref}" class="score-button see-stats-button">
@@ -661,32 +660,20 @@ const ModalBodies = {
             </div>` : '';
     },
 
-    _timeline(text) {
-        return text ? `
-        <div class="detail-section">
-            <div class="section-title modal-style" data-i18n="archiveTitle">Situação do arquivo</div>
-            ${text}
-        </div>
-        ` : '';
-    },
-
     _sections(list) {
         return list.map(s => Elements.section(s.title, s.html, s.boxClass, s.after)).join('\n');
     },
 
     sections(vm) {
-        console.log(vm)
         const b = vm.body;
         const { html, images, carouselId } = Elements.renderImages(b.imageItem, "matches_image/", null);
-
         return {
             html: `
             ${html}
 
             <div class="modal-division">
-                ${this._timeline(b.match_timeline)}
-                ${this._sections(b.sections)}
-                ${this._notes(b.notes)}
+            ${this._sections(b.sections)}
+            ${this._notes(b.notes)}
             </div>
         `,
             carousels: (Array.isArray(images) && images.length > 1) ? [{ id: carouselId, images }] : []
@@ -744,6 +731,7 @@ const MatchModal = {
         const body = document.getElementById('modalBody');
         if (!title || !score || !body) return;
 
+        ModalFoot.clear(modal); // não deixa sobrar os botões do modal anterior
         const sport = sportOverride || Utils.getItemSport(item);
         const adapter = (sport === 'motor' || sport === 'carnaval') ? ModalAdapters[sport] : ModalAdapters.match;
         const vm = adapter.call(ModalAdapters, item, sport);
@@ -758,6 +746,8 @@ const MatchModal = {
         const { html, carousels } = ModalBodies[vm.body.type](vm);
         body.innerHTML = html;
         carousels.forEach(c => ImageCarousel.init(c.id, c.images));
+        // Botões de ação (Assistir, Estatísticas, Adicionar…) vão para o rodapé fixo
+        ModalFoot.adopt(modal, '#modalScore .score-header-buttons');
         modal?.classList.add('active');
     },
 
@@ -970,6 +960,7 @@ const FilterManager = {
         Renderer.render();
     }
 };
+
 
 const ImageCarousel = {
     _carousels: {},

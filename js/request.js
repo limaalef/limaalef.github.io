@@ -664,6 +664,12 @@ const RequestModule = (() => {
             buttonsRow.appendChild(wrap);
         }
 
+        // No modal (sem host) a linha de botões segue para o rodapé fixo; nas páginas continua no hero
+        if (!host) {
+            const modal = document.getElementById('modal');
+            if (modal?.classList.contains('modal')) ModalFoot.adopt(modal, '#modalScore .score-header-buttons');
+        }
+
         const btn = document.getElementById('modalAddBtn');
         _updateModalButtonState(btn, match, sport);
 

@@ -355,7 +355,7 @@ function watchScrollEdges() {
 /* ── apply i18n to static elements ── */
 function applyI18n() {
     const ids = [
-        'sectionChangesTitle', 'seeAllLink',
+        'sectionChangesTitle', 'dirSeeAll',
         'sectionHDTitle', 'sectionDataTitle',
     ];
     ids.forEach(id => {

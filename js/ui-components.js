@@ -88,3 +88,31 @@ function paymentLogoFallback(img) {
     img.remove();
     if (wrap && wrap.querySelector('img')) wrap.classList.add('single');
 }
+
+
+// Rodapé fixo dos modais (ações principais: Adicionar à lista, Assistir, Estatísticas…).
+// Fica depois do .modal-body, dentro do .modal-content (que é quem rola), e permanece visível na base.
+const ModalFoot = {
+    el(modal) {
+        const content = modal?.querySelector('.modal-content');
+        if (!content) return null;
+        let foot = content.querySelector(':scope > .modal-foot');
+        if (!foot) { foot = document.createElement('div'); foot.className = 'modal-foot'; content.appendChild(foot); }
+        return foot;
+    },
+    // Substitui o conteúdo do rodapé (HTML ou elemento); vazio = rodapé some
+    set(modal, content) {
+        const foot = this.el(modal);
+        if (!foot) return null;
+        if (content instanceof Node) foot.replaceChildren(content);
+        else foot.innerHTML = content || '';
+        return foot;
+    },
+    clear(modal) { this.set(modal, ''); },
+    // Move para o rodapé a linha de botões que os cabeçalhos renderizam (ex.: '#modalScore .score-header-buttons')
+    adopt(modal, selector) {
+        const row = modal?.querySelector(selector);
+        if (row && row.children.length) this.set(modal, row);
+
+    },
+};
