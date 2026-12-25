@@ -96,6 +96,8 @@ window._headerPromise = new Promise(resolve => {
                     const footer = document.getElementById('footer');
                     if (!footer) return;
                     footer.innerHTML = html;
+                    if (footer.dataset.footerTitle) footer.querySelector('.footer-section h3').textContent = footer.dataset.footerTitle;
+                    if (footer.dataset.footerDescKey) footer.querySelector('#footerDesc').setAttribute('data-i18n', footer.dataset.footerDescKey);
                     LanguageManager.updateAllTexts(false);
                     document.getElementById('currentYear').textContent = `2025-${new Date().getFullYear()}`;
                 })
@@ -150,6 +152,10 @@ CONFIG._setupHeader = function (container, isMobile) {
         logo.href = container.dataset.logoHref || 'index.html';
         if (container.dataset.logoLabel) logo.setAttribute('aria-label', container.dataset.logoLabel);
     }
+
+    // Nome exibido no #headerTitle (padrão "Sports Archive") e no selo "Admin"; ex.: data-header-name="Entretenimento"
+    if (container.dataset.headerName) document.getElementById('headerTitle').textContent = container.dataset.headerName;
+    if (container.dataset.headerAdminName) document.getElementById('headerTitleAdmin').textContent = container.dataset.headerAdminName;
 
     if ((isMobile || container.dataset.forced === 'true') && container.dataset.back === 'true') {
         CONFIG.setHeaderTitle(CONFIG._pendingTitle || (container.dataset.titleKey

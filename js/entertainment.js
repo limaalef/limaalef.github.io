@@ -58,8 +58,7 @@ const Ent = (() => {
             const cover = p.cover ? `<img src="${esc(img(p.cover))}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-image');this.remove()">` : '';
             const sub = [p.years, p.channel].filter(Boolean).join(' · ');
             return `<a class="ent-poster" href="program.html?id=${encodeURIComponent(p.id)}">
-                <span class="ent-cover${p.cover ? ' has-image' : ''}">${cover}<span class="ent-cover-fallback" aria-hidden="true">${esc(initials(title))}</span></span>
-                <span class="ent-poster-title item-name">${esc(title)}</span>
+                <span class="ent-cover${p.cover ? ' has-image' : ''}">${cover}<span class="ent-cover-fallback" aria-hidden="true">${esc(initials(title))}</span><span class="ent-poster-title item-name">${esc(title)}</span></span>
                 ${sub ? `<span class="ent-poster-sub">${esc(sub)}</span>` : ''}
             </a>`;
         },
@@ -317,11 +316,11 @@ const Ent = (() => {
             const list = rows => Elements.setDetailList(rows.filter(([, v]) => v !== '' && v != null && v !== false)
                 .map(([label, v]) => ({ label, value: esc(v) })));
             const info = list([
+                [t('entType'), program.typeLabel(c)],
+                [t('entSeason'), s ? program.seasonLabel(s) : ''],
+                [t('entNumber'), program.numberLabel(c)],
                 [t('entDate'), fmtDate(c.date)],
                 [t('entChannel'), c.channel],
-                [t('entSeason'), s ? program.seasonLabel(s) : ''],
-                [t('entType'), program.typeLabel(c)],
-                [t('entNumber'), program.numberLabel(c)],
                 [t('entDuration'), fmtDuration(c.duration)],
             ]);
             const tech = list([

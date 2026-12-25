@@ -11,6 +11,7 @@ const translations = {
         motorSports: 'Automobilismo',
         carnaval: 'Carnaval',
         sectionTodayTitle: 'Hoje na história',
+        footerDescriptionEnt: 'Arquivo pessoal de programas, novelas e outros conteúdos de entretenimento',
 
         evento: 'Evento',
         eventos: 'eventos',
@@ -692,6 +693,8 @@ const translations = {
         'Copa do Mundo Feminina FIFA Brasil 2027': "FIFA Women's World Cup Brasil 2027",
         'FIFA Series Feminina': "Women's FIFA Series",
         'Troféu Joan Gamper': "Trofeo Joan Gamper",
+        'Copa Maria Bonita': "Maria Bonita Cup",
+        'Supercopa Saudita': "Saudi Super Cup",
         'Liga das Nações de Vôlei': 'FIVB Volleyball Nations League',
         'Pré-Olímpico de Vôlei': 'FIVB Volleyball Olympic Qualification Tournaments',
         'Campeonato Sul-Americano de Vôlei Feminino': "Women's South American Volleyball Championship",
@@ -729,6 +732,8 @@ const translations = {
         motorSports: 'Motorsport',
         carnaval: 'Carnaval',
         sectionTodayTitle: 'Today in history',
+        footerDescriptionEnt: 'Personal archive of shows, novelas and other entertainment content',
+
         event: 'event',
         events: 'events',
         games: 'Events',
