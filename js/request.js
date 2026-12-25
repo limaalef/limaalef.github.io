@@ -35,6 +35,7 @@ const RequestModule = (() => {
     function saveCart() {
         localStorage.setItem('sa_cart', JSON.stringify(cart));
         _renderBadge();
+        document.dispatchEvent(new CustomEvent('cartchange'));   // páginas com botões próprios (Entretenimento) se atualizam
     }
 
     // ══════════════════════════════════════════════════════════
@@ -52,6 +53,17 @@ const RequestModule = (() => {
             saveCart();
             Utils.showNotification(LanguageManager.t('requestAdded'), 'success');
             _renderCartList();
+        },
+
+        // Itens que não são partidas (Entretenimento): já chegam no formato do carrinho
+        //   { id, sport, label, date, meta, station, ... }. Devolve quantos foram de fato incluídos.
+        addCustom(items) {
+            const added = (Array.isArray(items) ? items : [items]).filter(it => it?.id && it.sport && !API.isInCart(it.id, it.sport));
+            if (!added.length) return 0;
+            cart.push(...added);
+            saveCart();
+            _renderCartList();
+            return added.length;
         },
 
         removeItem(id, sport) {
@@ -480,7 +492,6 @@ const RequestModule = (() => {
                 body: JSON.stringify({
                     user:    { name: user.name, email: user.email, picture: user.picture, provider: user.provider },
                     contact: { channel, value: contact },
-                    lang: LanguageManager.currentLang || document.documentElement.lang || 'en',
                     items:   cart,
                     notes:   notes || '',
                 }),
@@ -645,7 +656,11 @@ const RequestModule = (() => {
         const sport = _sportOf(match);
 
         // Reaproveita/cria o mesmo container usado por "Statistics" e "Assistir jogo"
-        let buttonsRow = scoreEl.querySelector('.score-header-buttons');
+        // No modal, a linha de botões (Assistir/Estatísticas) já foi movida para o rodapé fixo: usa a de lá
+        const modalEl = host ? null : document.getElementById('modal');
+        const footRow = modalEl?.classList.contains('modal')
+            ? modalEl.querySelector(':scope > .modal-content > .modal-foot .score-header-buttons') : null;
+        let buttonsRow = footRow || scoreEl.querySelector('.score-header-buttons');
         if (!buttonsRow) {
             buttonsRow = document.createElement('div');
             buttonsRow.className = 'score-header-buttons';

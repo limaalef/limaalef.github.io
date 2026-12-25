@@ -73,7 +73,7 @@
     right: 0;
     bottom: 0;
     z-index: 2;
-    padding: var(--sp-8);
+    padding: var(--sp-6);
     background: transparent;
     color: var(--white);
     pointer-events: none;

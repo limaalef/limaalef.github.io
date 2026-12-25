@@ -11,6 +11,8 @@ const Directory = (() => {
         teams:        { type: 'team',        shape: 'emblem'   },
         competitions: { type: 'competition', shape: 'emblem'   },
         commentary:   { type: 'commentary',  shape: 'portrait' },
+        // "Ver todos" de uma categoria de entretenimento (category.html?id=…): os itens vêm de entertainment.js
+        'ent-category': { shape: 'poster', load: () => loadEntCategory() },
     };
     const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
     const OTHER = '#';
@@ -31,8 +33,9 @@ const Directory = (() => {
     function normalize(raw) {
         return (Array.isArray(raw?.items) ? raw.items : []).filter(i => i && i.name).map(i => ({
             name: String(i.name),
-            sport: String(i.sport),
             image: i.image || '',
+            href: i.href || '',
+            sub: i.sub || '',
             matches: Number.isFinite(+i.matches) ? +i.matches : null,
             channels: (Array.isArray(i.channels) ? i.channels : []).filter(c => c && c.name)
                 .map(c => ({ name: String(c.name), matches: +c.matches || 0 })).sort((a, b) => b.matches - a.matches),
@@ -48,11 +51,11 @@ const Directory = (() => {
     }
 
     function card(item) {
-        const sub = item.matches !== null ? matchesText(item.matches) : '';
+        const sub = item.sub || (item.matches !== null ? matchesText(item.matches) : '');
         const channels = item.channels.length ? `
             <div class="dir-channels-label">${t('dirChannels')}</div>
             <ul class="dir-channels">${item.channels.map(c => `<li class="dir-channel"><span>${esc(c.name)}</span><b>${c.matches.toLocaleString(LanguageManager.getLanguage())}</b></li>`).join('')}</ul>` : '';
-        return `<a class="dir-card" data-shape="${state.cfg.shape}" href="detail.html?type=${state.cfg.type}&sport=${item.sport}&q=${encodeURIComponent(item.name)}">
+        return `<a class="dir-card" data-shape="${state.cfg.shape}" href="${esc(item.href || `detail.html?type=${state.cfg.type}&q=${encodeURIComponent(item.name)}`)}">
             <div class="dir-card-top">${avatar(item)}
                 <span class="dir-card-text"><span class="dir-name item-name">${esc(item.name)}</span>${sub ? `<span class="dir-sub">${esc(sub)}</span>` : ''}</span>
             </div>${channels}</a>`;
@@ -134,7 +137,7 @@ const Directory = (() => {
 
     function skeleton() {
         $('dirList').innerHTML = `<div class="dir-grid" data-shape="${state.cfg.shape}">${Array.from({ length: 12 }, () =>
-            '<div class="dir-card"><div class="dir-card-top"><span class="skeleton dir-skel-avatar"></span><span class="skeleton skeleton--line"></span></div></div>').join('')}</div>`;
+            `<div class="dir-card"><div class="dir-card-top"><span class="skeleton dir-skel-avatar" data-shape="${state.cfg.shape}"></span><span class="skeleton skeleton--line"></span></div></div>`).join('')}</div>`;
     }
 
     function showUpdated() {
@@ -146,18 +149,46 @@ const Directory = (() => {
     async function load() {
         skeleton();
         try {
-            const res = await fetch(`${CONFIG.DIRECTORY_API_BASE}/${state.kind}`, { headers: { Accept: 'application/json' } });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
+            let data;
+            if (state.cfg.load) data = await state.cfg.load();
+            else {
+                const res = await fetch(`${CONFIG.DIRECTORY_API_BASE}/${state.kind}`, { headers: { Accept: 'application/json' } });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                data = await res.json();
+            }
             state.items = normalize(data);
             state.generatedAt = data.generated_at || '';
             render();
             showUpdated();
+            showTitle();
         } catch (e) {
             $('dirIndex').hidden = true;
             $('dirList').innerHTML = `<div class="empty-state dir-error">${t('dirError')}<br><button type="button" class="button" id="dirRetry">${t('dirRetry')}</button></div>`;
             $('dirRetry').addEventListener('click', load);
         }
+    }
+
+    // Categoria de entretenimento: mesmo index.json da home; título da página = nome da categoria
+    async function loadEntCategory() {
+        const id = new URLSearchParams(location.search).get('id');
+        const data = await Ent.getJson('');
+        const cat = (data.categories || []).find(c => c.id === id);
+        if (!cat) throw new Error('categoria não encontrada');
+        state.title = () => Ent.L(cat.name);
+        return {
+            generated_at: data.generated_at,
+            items: (cat.programs || []).map(p => ({
+                name: Ent.L(p.title), image: Ent.img(p.cover), href: `program.html?id=${encodeURIComponent(p.id)}`,
+                sub: [p.years, p.channel].filter(Boolean).join(' · '),
+            })),
+        };
+    }
+
+    function showTitle() {
+        if (!state.title) return;
+        const name = state.title();
+        $('dirTitleText').textContent = name;
+        document.title = `${name} — The Sports Archive`;
     }
 
     function init() {
@@ -170,7 +201,7 @@ const Directory = (() => {
         window.addEventListener('scroll', spy, { passive: true });
         let resizeTimer;
         window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(measure, 150); });
-        document.addEventListener('languagechange', () => { if (state.items.length) { render(); showUpdated(); } });
+        document.addEventListener('languagechange', () => { if (state.items.length) { render(); showUpdated(); showTitle(); } });
         load();
     }
 

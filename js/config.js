@@ -19,6 +19,7 @@ const CONFIG = {
     MATCHDATA_EDIT_URL: 'https://admin-archive.limaalef.com/matchdata/',
 
     HOME_BROWSE_API_BASE: 'https://api-archive.limaalef.com/browse',
+    ENTERTAINMENT_API_BASE: 'https://api-archive.limaalef.com/v2/entertainment/',   // /index e /programs/<id> (KV)
     DIRECTORY_API_BASE: 'https://api-archive.limaalef.com/directory',   // /teams, /competitions, /commentary (KV)
     BANNERS_API_BASE:  'https://api-archive.limaalef.com/banners',
     REQUEST_API_BASE:  'https://api-archive.limaalef.com',
@@ -140,6 +141,15 @@ CONFIG._setupHeader = function (container, isMobile) {
     const requestBtn = document.getElementById('headerRequestBtn');
 
     if (container.dataset.reqbtn === 'false') requestBtn.hidden = true;
+
+    // Ambiente com identidade própria (ex.: Entretenimento): logo e destino do logo definidos pela página
+    //   <div id="header" data-logo="logo-entertainment.svg" data-logo-href="entertainment.html" data-logo-label="...">
+    if (container.dataset.logo) {
+        const img = logo.querySelector('img');
+        if (img) { img.src = container.dataset.logo; img.alt = container.dataset.logoLabel || ''; img.classList.add('site-logo-img--own'); }
+        logo.href = container.dataset.logoHref || 'index.html';
+        if (container.dataset.logoLabel) logo.setAttribute('aria-label', container.dataset.logoLabel);
+    }
 
     if ((isMobile || container.dataset.forced === 'true') && container.dataset.back === 'true') {
         CONFIG.setHeaderTitle(CONFIG._pendingTitle || (container.dataset.titleKey
