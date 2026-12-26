@@ -187,8 +187,8 @@ const Ent = (() => {
             const added = this.inCart(c);
             const title = L(c.title) || `${this.typeLabel(c)} ${this.numberLabel(c)}`.trim();
             const num = this.numberLabel(c);
-            const meta = [[this.typeLabel(c), num].filter(Boolean).join(' '), fmtDate(c.date), c.channel, fmtDuration(c.duration)].filter(Boolean).map(esc).join(' · ');
-            const badges = [c.quality, c.format, ...(c.tags || [])].filter(Boolean).map(b => `<span class="tech-badge">${esc(b)}</span>`).join('');
+            const meta = [[this.typeLabel(c), num].filter(Boolean).join(' '), fmtDate(c.date), fmtDuration(c.duration)].filter(Boolean).map(esc).join(' · ');
+            const badges = [c.quality, c.format, ...(c.tags || [])].filter(Boolean).map(b => `<img src="../channel_logos/${c.channel.replace(' ', '_').toLowerCase()}.svg" alt="${c.channel}" class="broadcaster-logo" onerror="this.style.display='none'"><span class="tech-badge">${esc(b)}</span>`).join('');
             const first = imgs(c.image)[0];
             const thumb = first ? `<img src="${esc(first)}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-image');this.remove()">` : '';
             return `<li class="ent-row" data-id="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(title)}">
@@ -316,8 +316,8 @@ const Ent = (() => {
             const list = rows => Elements.setDetailList(rows.filter(([, v]) => v !== '' && v != null && v !== false)
                 .map(([label, v]) => ({ label, value: esc(v) })));
             const info = list([
-                [t('entType'), program.typeLabel(c)],
                 [t('entSeason'), s ? program.seasonLabel(s) : ''],
+                [t('entType'), program.typeLabel(c)],
                 [t('entNumber'), program.numberLabel(c)],
                 [t('entDate'), fmtDate(c.date)],
                 [t('entChannel'), c.channel],
