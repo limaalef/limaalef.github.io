@@ -39,6 +39,8 @@ const Ent = (() => {
         const p = n => String(n).padStart(2, '0');
         return `${p(Math.floor(sec / 3600))}:${p(Math.floor(sec % 3600 / 60))}:${p(sec % 60)}`;
     }
+    // "1944–atual" → traduz o "atual" conforme o idioma
+    const period = v => String(v || '').replace(/atual|present/i, t('entPresent'));
     const countText = n => t(n === 1 ? 'entContentsOne' : 'entContentsMany', { n });
 
     async function getJson(path) {
@@ -56,7 +58,7 @@ const Ent = (() => {
         poster(p) {
             const title = L(p.title);
             const cover = p.cover ? `<img src="${esc(img(p.cover))}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-image');this.remove()">` : '';
-            const sub = [p.years, p.channel].filter(Boolean).join(' · ');
+            const sub = [period(p.years), p.channel].filter(Boolean).join(' · ');
             return `<a class="ent-poster" href="program.html?id=${encodeURIComponent(p.id)}">
                 <span class="ent-cover${p.cover ? ' has-image' : ''}">${cover}<span class="ent-cover-fallback" aria-hidden="true">${esc(initials(title))}</span><span class="ent-poster-title item-name">${esc(title)}</span></span>
                 ${sub ? `<span class="ent-poster-sub">${esc(sub)}</span>` : ''}
@@ -121,7 +123,7 @@ const Ent = (() => {
         data: null, season: null, query: '',
 
         get contents() { return this.data?.contents || []; },
-        get seasons() { return this.data?.seasons || []; },
+        get seasons() { return [...(this.data?.seasons || [])].sort((a, b) => (b.number ?? b.year ?? 0) - (a.number ?? a.year ?? 0)); },
         seasonLabel(s) { return L(s.title) || `${t('entSeason')} ${s.number ?? ''}`.trim(); },
         typeLabel(c) { return c.type ? t(`entType_${c.type}`) : ''; },
         numberLabel(c) { return c.number_label || (c.number != null ? String(c.number).padStart(2, '0') : ''); },
@@ -131,18 +133,18 @@ const Ent = (() => {
             const s = this.seasons.find(x => x.id === c.season);
             return {
                 id: c.id, sport: SPORT, program_id: this.data.id,
-                label: `${L(this.data.title)} · ${[s && this.seasonLabel(s), this.numberLabel(c)].filter(Boolean).join(' ')}${L(c.title) ? ' — ' + L(c.title) : ''}`.replace(/\s+/g, ' ').trim(),
+                label: `${L(this.data.title)} — ${L(c.title) || [s && this.seasonLabel(s), this.numberLabel(c)].filter(Boolean).join(' ')}`,
                 date: fmtDate(c.date),
                 meta: L(this.data.category?.name) || t('entTitle'),
                 station: c.channel || '',
             };
         },
-        inCart: c => RequestModule.isInCart(c.id, SPORT),
+        inCart: c => typeof RequestModule !== 'undefined' && RequestModule.isInCart(c.id, SPORT),   // o admin não tem carrinho
 
         // ── topo "big screen" (mesma linguagem do herói da partida: imagem 16:9, degradê, texto sobre a imagem) ──
         renderHero() {
             const d = this.data, title = L(d.title);
-            document.title = `${title} — Sports Archive`;
+            document.title = `${title} — Archive @limaalef`;
             const bg = d.backdrop || d.cover;
             const status = d.status ? t(`entStatus_${d.status}`) : '';
             // Tudo vira badge (sem lista duplicada abaixo). Categoria não entra: já aparece acima do nome.
@@ -150,11 +152,13 @@ const Ent = (() => {
             const chans = [...new Set(this.contents.map(c => c.channel).filter(Boolean))];
             const channel = (chans.length ? chans.length === 1 : !!d.channel) ? (chans[0] || d.channel) : '';
             const catName = Utils.normalizeSearch(L(d.category?.name));
-            const dates = [fmtDate(d.start_date), d.end_date ? fmtDate(d.end_date) : (d.status === 'ongoing' ? t('entStatus_ongoing') : '')].filter(Boolean).join(' – ');
+            // mesmo formato do hub: "1944–atual"
+            const year = v => String(v || '').slice(0, 4);
+            const dates = [year(d.start_date), d.end_date ? year(d.end_date) : (d.status === 'ongoing' && d.start_date ? t('entPresent') : '')].filter(Boolean).join('–');
             const badges = [
                 channel,
                 L(d.country),
-                d.years || dates,
+                period(d.years) || dates,
                 d.status && (d.status !== 'ongoing' || !(d.years || d.start_date)) ? status : '',
                 this.seasons.length ? `${this.seasons.length} ${t(this.seasons.length === 1 ? 'entSeason' : 'entSeasons').toLowerCase()}` : '',
                 ...(d.genres || []).map(L).filter(g => g && Utils.normalizeSearch(g) !== catName),
@@ -167,7 +171,7 @@ const Ent = (() => {
                     <div class="ent-stage-text">
                         ${d.category ? `<a class="section-title modal-title-competition ent-crumb" href="category.html?id=${encodeURIComponent(d.category.id)}">${esc(L(d.category.name))}</a>` : ''}
                         <h1 class="ent-hero-title">${esc(title)}</h1>
-                        ${d.original_title ? `<div class="modal-title-phase">${esc(d.original_title)}</div>` : ''}
+                        ${d.original_title && d.original_title !== title ? `<div class="modal-title-phase">${esc(d.original_title)}</div>` : ''}
                         ${d.synopsis ? `<p class="ent-synopsis">${esc(L(d.synopsis))}</p>` : ''}
                         ${tags ? `<div class="match-tags ent-stage-tags">${tags}</div>` : ''}
                     </div>
@@ -188,17 +192,22 @@ const Ent = (() => {
             const title = L(c.title) || `${this.typeLabel(c)} ${this.numberLabel(c)}`.trim();
             const num = this.numberLabel(c);
             const meta = [[this.typeLabel(c), num].filter(Boolean).join(' '), fmtDate(c.date), fmtDuration(c.duration)].filter(Boolean).map(esc).join(' · ');
-            const badges = [c.quality, c.format, ...(c.tags || [])].filter(Boolean).map(b => `<img src="../channel_logos/${c.channel.replace(' ', '_').toLowerCase()}.svg" alt="${c.channel}" class="broadcaster-logo" onerror="this.style.display='none'"><span class="tech-badge">${esc(b)}</span>`).join('');
+            const logo = c.channel ? `<img src="../channel_logos/${encodeURIComponent(String(c.channel).trim().toLowerCase().replace(/\s+/g, '_'))}.svg" alt="${esc(c.channel)}" class="broadcaster-logo" onerror="this.remove()">` : '';
+            const badges = logo + [c.quality, c.format, ...(c.tags || [])].filter(Boolean).map(b => `<span class="tech-badge">${esc(b)}</span>`).join('');
             const first = imgs(c.image)[0];
             const thumb = first ? `<img src="${esc(first)}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-image');this.remove()">` : '';
-            return `<li class="ent-row" data-id="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(title)}">
-                <span class="ent-thumb${first ? ' has-image' : ''}">${thumb}${num ? `<span class="ent-thumb-num">${esc(num)}</span>` : ''}</span>
-                <div class="ent-row-body">
-                    <span class="ent-row-title item-name">${esc(title)}</span>
-                    ${meta ? `<span class="ent-row-meta">${meta}</span>` : ''}
-                    ${badges ? `<div class="tech-badges row-wrap">${badges}</div>` : ''}
-                </div>
-                <button type="button" class="button ent-add${added ? ' om-added' : ''}" data-add="${esc(c.id)}">${added ? t('requestAlreadyAdded') : t('requestAddBtnText')}</button>
+            const showNum = num && !(c.number != null && title.includes(String(c.number)));
+            const addText = added ? t('requestAlreadyAdded') : t('requestAddBtnText');
+            return `<li class="ent-row">
+                <button type="button" class="ent-open" data-open="${esc(c.id)}">
+                    <span class="ent-thumb${first ? ' has-image' : ''}">${thumb}${showNum ? `<span class="ent-thumb-num">${esc(num)}</span>` : ''}</span>
+                    <span class="ent-row-body">
+                        <span class="ent-row-title item-name">${esc(title)}</span>
+                        ${meta ? `<span class="ent-row-meta">${meta}</span>` : ''}
+                        ${badges ? `<span class="tech-badges row-wrap">${badges}</span>` : ''}
+                    </span>
+                </button>
+                <button type="button" class="button ent-add${added ? ' om-added' : ''}" data-add="${esc(c.id)}" title="${addText}" aria-label="${addText}: ${esc(title)}"><span class="ent-add-text">${addText}</span><span class="ent-add-icon" aria-hidden="true">${added ? '✓' : '+'}</span></button>
             </li>`;
         },
 
@@ -209,7 +218,8 @@ const Ent = (() => {
                 return `<button type="button" class="chip${s.id === this.season ? ' active' : ''}" data-season="${esc(s.id)}">${esc(this.seasonLabel(s))} <span>${n}</span></button>`;
             }).join('')}</div>` : '';
             $('entAddSeason').hidden = !has;
-            $('entAddSeason').textContent = t('entAddSeason');
+            const cur = this.seasons.find(x => x.id === this.season);
+            $('entAddSeason').textContent = `${t('entAddSeason')} ${cur ? this.seasonLabel(cur) : ''}`.trim();
         },
 
         renderList() {
@@ -223,7 +233,8 @@ const Ent = (() => {
                 if (!c) return;
                 const on = this.inCart(c);
                 b.classList.toggle('om-added', on);
-                b.textContent = on ? t('requestAlreadyAdded') : t('requestAddBtnText');
+                b.title = b.querySelector('.ent-add-text').textContent = on ? t('requestAlreadyAdded') : t('requestAddBtnText');
+                b.querySelector('.ent-add-icon').textContent = on ? '✓' : '+';
             });
             Modal.sync();
         },
@@ -248,7 +259,7 @@ const Ent = (() => {
             $('entHero').innerHTML = '<div class="ent-hero-skel"><span class="skeleton ent-cover ent-cover--hero"></span><span class="skeleton skeleton--line"></span></div>';
             try {
                 this.data = await getJson(`programs/${encodeURIComponent(id)}`);
-                this.season = this.seasons[0]?.id ?? null;
+                this.season = (this.seasons.find(x => this.contents.some(c => c.season === x.id)) || this.seasons[0])?.id ?? null;
                 $('entBody').hidden = false;
                 this.renderAll();
             } catch {
@@ -271,13 +282,9 @@ const Ent = (() => {
             $('entAddSeason').addEventListener('click', () => this.addSeason());
             $('entList').addEventListener('click', e => {
                 const addBtn = e.target.closest('[data-add]');
-                const row = e.target.closest('.ent-row');
+                const row = e.target.closest('[data-open]');
                 if (addBtn) { e.stopPropagation(); this.add(this.contents.find(c => c.id === addBtn.dataset.add)); return; }
                 if (row) Modal.open(this.contents.find(c => c.id === row.dataset.id));
-            });
-            $('entList').addEventListener('keydown', e => {
-                const row = e.target.closest('.ent-row');
-                if (row && e.target === row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); Modal.open(this.contents.find(c => c.id === row.dataset.id)); }
             });
             document.addEventListener('cartchange', () => this.syncButtons());
             document.addEventListener('languagechange', () => { if (this.data) this.renderAll(); Modal.refresh(); });
@@ -387,12 +394,21 @@ const Ent = (() => {
     };
 
     function init() {
-        document.body.classList.add('theme-entertainment');
         const page = document.body.dataset.page;
+        if (page) document.body.classList.add('theme-entertainment');
         if (page === 'hub') hub.init();
         if (page === 'program') program.init();
     }
-    return { init, L, img, getJson };
+    // Admin: abre o modal de um conteúdo sem estar na página do programa
+    async function openContent(programId, contentId, extraHtml = '') {
+        program.data = await getJson(`programs/${encodeURIComponent(programId)}`);
+        const c = program.contents.find(x => String(x.id) === String(contentId));
+        if (!c) throw new Error('conteúdo não encontrado no programa');
+        Modal.open(c);
+        $('ent-modal').querySelector('.modal-foot')?.remove();
+        $('entModalBody').insertAdjacentHTML('afterbegin', extraHtml);
+    }
+    return { init, L, img, getJson, period, openContent, closeModal: () => Modal.close() };
 })();
 
 document.addEventListener('DOMContentLoaded', async () => { await window._headerPromise; Ent.init(); });

@@ -702,7 +702,7 @@
     opacity: 1;
 }
 
-/* Rodapé e botões (as classes .action-btn vêm do components.css) */
+/* Rodapé e botões (as classes .button vêm do ui-components.css) */
 .om-footer-top {
     margin-bottom: var(--sp-4);
 }
@@ -723,8 +723,8 @@
     gap: var(--sp-3);
 }
 
-.om-panel .action-btn,
-.om-step .action-btn {
+.om-panel .button,
+.om-step .button {
     flex: 1;
     padding: var(--sp-3) var(--sp-5);
     border: 0;
@@ -734,31 +734,31 @@
     transition: background .2s, opacity .2s, transform .2s;
 }
 
-.om-panel .action-btn:active {
+.om-panel .button:active {
     transform: scale(.97);
 }
 
-.om-panel .action-btn.btn-ghost {
+.om-panel .button:not(.button--solid) {
     background: var(--soft-bg);
     color: var(--text-primary);
 }
 
-.om-panel .action-btn.btn-primary {
+.om-panel .button--solid {
     background: var(--text-primary);
     color: var(--bg-primary);
 }
 
-.om-panel .action-btn:disabled {
+.om-panel .button:disabled {
     opacity: .55;
     cursor: default;
 }
 
 @media (hover: hover) {
-    .om-panel .action-btn.btn-ghost:hover {
+    .om-panel .button:not(.button--solid):hover {
         background: var(--soft-bg-hover);
     }
 
-    .om-panel .action-btn.btn-primary:hover {
+    .om-panel .button--solid:hover {
         background: var(--text-primary);
         opacity: .88;
     }
@@ -952,7 +952,7 @@
     }
 }
 
-.om-panel.om-busy .om-panel-footer .action-btn {
+.om-panel.om-busy .om-panel-footer .button {
     opacity: .55;
     pointer-events: none;
 }
@@ -974,10 +974,19 @@
     height: 1.5rem;
 }
 
-.om-panel .action-btn {
+.om-panel .button {
     text-decoration: none;
     text-align: center;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+/* Títulos longos no carrinho quebram em até 2 linhas */
+.om-panel .item-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }

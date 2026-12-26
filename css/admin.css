@@ -645,49 +645,6 @@ body.page-admin .search-box input:focus-visible {
     outline-offset: 1px;
 }
 
-/* Botões (mesma linguagem do button): neutros; o accent fica no botão principal */
-body.page-admin .action-btn {
-    border: 0;
-}
-
-body.page-admin .btn-ghost {
-    background: var(--soft-bg);
-    color: var(--text-primary);
-}
-
-@media (hover: hover) {
-    body.page-admin .btn-ghost:hover {
-        background: var(--soft-bg-hover);
-        color: var(--text-primary);
-    }
-}
-
-body.page-admin .btn-danger,
-body.page-admin .adm-btn-success,
-body.page-admin .adm-btn-warning {
-    background: var(--soft-bg);
-    color: var(--text-primary);
-}
-
-@media (hover: hover) {
-
-    body.page-admin .btn-danger:hover,
-    body.page-admin .adm-btn-success:hover,
-    body.page-admin .adm-btn-warning:hover {
-        background: var(--soft-bg-hover);
-        filter: none;
-    }
-}
-
-body.page-admin .btn-danger {
-    color: var(--error-color);
-}
-
-body.page-admin .action-btn:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
-}
-
 /* Listas rótulo → valor (sem caixa, sem linhas pesadas) */
 body.page-admin .detail-list {
     border: 0;
@@ -754,7 +711,7 @@ body.page-admin .mp-settings-card .button-group {
     text-align: left;
 }
 
-.adm-item-fields .action-btn {
+.adm-item-fields .button {
     flex-shrink: 0;
 }
 

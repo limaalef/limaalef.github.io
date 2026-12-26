@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-lang-lock="pt-BR">
 <head>
+    <!--head {"title": "Admin | The Sports Archive", "appTitle": "The Sports Archive", "robots": "noindex, nofollow", "css": ["css/theme.css", "css/components.css", "css/detail.css", "css/ui-components.css", "css/modal.css", "css/request.css", "css/admin.css", "css/banner.css", "css/admin-banners.css", "css/admin-browse.css", "css/utilities.css", "css/programs.css"], "noZoom": true}-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
@@ -13,12 +14,11 @@
     <title>Admin | The Sports Archive</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="@limaalef">
-    <!-- Ícones / manifest -->
-    <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
-    <link rel="shortcut icon" href="/icons/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/icons/site.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+    <link rel="shortcut icon" href="/icons/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/icons/site.webmanifest">
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/detail.css">
@@ -30,6 +30,8 @@
     <link rel="stylesheet" href="css/admin-banners.css">
     <link rel="stylesheet" href="css/admin-browse.css">
     <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/programs.css">
+    <!--/head-->
 </head>
 <style>
     @media (prefers-color-scheme: dark) {
@@ -72,44 +74,44 @@
                     <img id="adm-avatar" class="adm-avatar" src="" onerror="this.hidden=true" alt="">
                     <div>
                         <div class="profile-user-name" id="adm-user-name"></div>
-                        <button class="action-btn btn-ghost btn-xs" id="adm-refresh">↺ Atualizar</button>
+                        <button class="button button--small" id="adm-refresh">↺ Atualizar</button>
                     </div>
                 </div>
 
                 <div class="adm-sidebar-nav">
-                    <button type="button" class="adm-nav-item active" data-panel="orders" onclick="switchPanel('orders')">
+                    <button type="button" class="adm-nav-item active" data-panel="orders" onclick="AdmNav.go('orders')">
                         <span class="adm-nav-icon">
                             <svg viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="4" height="4" rx="1"></rect><rect x="7" y="1" width="4" height="4" rx="1"></rect><rect x="1" y="7" width="4" height="4" rx="1"></rect><rect x="7" y="7" width="4" height="4" rx="1"></rect></svg>
                         </span> 
                         Pedidos
                     </button>
-                    <button type="button" class="adm-nav-item" data-panel="downloads" onclick="switchPanel('downloads')">
+                    <button type="button" class="adm-nav-item" data-panel="downloads" onclick="AdmNav.go('downloads')">
                         <span class="adm-nav-icon">
                             <svg viewBox="0 0 12 12"><path d="M5.25 1h1.5v4.9l1.7-1.7 1.05 1.05L6 8.9 2.5 5.25 3.55 4.2l1.7 1.7z"/><path d="M1.5 10h9v1.2h-9z"/></svg>
                         </span> Downloads
                     </button>
-                    <button type="button" class="adm-nav-item" data-panel="mp-settings" onclick="switchPanel('mp-settings')">
+                    <button type="button" class="adm-nav-item" data-panel="mp-settings" onclick="AdmNav.go('mp-settings')">
                         <span class="adm-nav-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M64 192L64 224L576 224L576 192C576 156.7 547.3 128 512 128L128 128C92.7 128 64 156.7 64 192zM64 272L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 272L64 272zM128 424C128 410.7 138.7 400 152 400L200 400C213.3 400 224 410.7 224 424C224 437.3 213.3 448 200 448L152 448C138.7 448 128 437.3 128 424zM272 424C272 410.7 282.7 400 296 400L360 400C373.3 400 384 410.7 384 424C384 437.3 373.3 448 360 448L296 448C282.7 448 272 437.3 272 424z"/></svg>
                         </span> Mercado Pago
                     </button>
-                    <button type="button" class="adm-nav-item" data-panel="paypal-settings" onclick="switchPanel('paypal-settings')">
+                    <button type="button" class="adm-nav-item" data-panel="paypal-settings" onclick="AdmNav.go('paypal-settings')">
                         <span class="adm-nav-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M64 192L64 224L576 224L576 192C576 156.7 547.3 128 512 128L128 128C92.7 128 64 156.7 64 192zM64 272L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 272L64 272zM128 424C128 410.7 138.7 400 152 400L200 400C213.3 400 224 410.7 224 424C224 437.3 213.3 448 200 448L152 448C138.7 448 128 437.3 128 424zM272 424C272 410.7 282.7 400 296 400L360 400C373.3 400 384 410.7 384 424C384 437.3 373.3 448 360 448L296 448C282.7 448 272 437.3 272 424z"/></svg>
                         </span> PayPal
                     </button>
-                    <button type="button" class="adm-nav-item" data-panel="user-pricing" onclick="switchPanel('user-pricing')">
+                    <button type="button" class="adm-nav-item" data-panel="user-pricing" onclick="AdmNav.go('user-pricing')">
                         <span class="adm-nav-icon">
                             <svg viewBox="0 0 12 12"><circle cx="6" cy="3.5" r="2.25"/><path d="M1.5 10.5c0-2.2 2-3.5 4.5-3.5s4.5 1.3 4.5 3.5z"/></svg>
                         </span> Valores por usuário
                     </button>
 
-                    <button type="button" class="adm-nav-item" data-panel="browse" onclick="switchPanel('browse')">
+                    <button type="button" class="adm-nav-item" data-panel="browse" onclick="AdmNav.go('browse')">
                         <span class="adm-nav-icon">
                             <svg viewBox="0 0 12 12"><circle cx="3" cy="6" r="2"/><circle cx="9" cy="6" r="2"/></svg>
                         </span> Times e narradores
                     </button>
-                    <button type="button" class="adm-nav-item" data-panel="banners" onclick="switchPanel('banners')">
+                    <button type="button" class="adm-nav-item" data-panel="banners" onclick="AdmNav.go('banners')">
                         <span class="adm-nav-icon">
                             <svg viewBox="0 0 12 12"><path d="M1.5 2.5h9a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zm5 1.5v4h3.5V4z"/></svg>
                         </span> Banners
@@ -155,7 +157,7 @@
                   <div id="bn-list-view">
                     <div class="bn-toolbar">
                         <h2 class="block-title">Banners da página inicial <span class="counter" id="bn-count">0</span></h2>
-                        <button type="button" class="action-btn btn-primary" id="bn-new">+ Novo banner</button>
+                        <button type="button" class="button button--primary" id="bn-new">+ Novo banner</button>
                     </div>
                     <div class="bn-list" id="bn-list"></div>
                     <div class="status-message" id="bn-loading">Carregando banners...</div>
@@ -190,8 +192,8 @@
                                     <div>
                                         <div class="bn-meta" id="bn-upload-name">Nenhuma imagem</div>
                                         <div class="bn-actions row-wrap row-wrap--end bn-actions--start">
-                                            <button type="button" class="action-btn btn-ghost btn-xs" id="bn-pick">Escolher arquivo</button>
-                                            <button type="button" class="action-btn btn-ghost btn-xs" id="bn-remove-image">Remover</button>
+                                            <button type="button" class="button button--small" id="bn-pick">Escolher arquivo</button>
+                                            <button type="button" class="button button--small" id="bn-remove-image">Remover</button>
                                         </div>
                                     </div>
                                     <input type="file" id="bn-file" accept="image/png,image/webp,image/jpeg,image/avif">
@@ -226,7 +228,7 @@
                                     <input class="field field--on-surface" type="datetime-local" id="bn-starts"></label>
                                 <div class="bn-field stack"><span class="bn-label">Término <span class="bn-hint">vazio = indefinido</span></span>
                                     <div class="bn-inline"><input class="field field--on-surface" type="datetime-local" id="bn-ends">
-                                    <button type="button" class="action-btn btn-ghost btn-xs" id="bn-clear-ends">Limpar</button></div></div>
+                                    <button type="button" class="button button--small" id="bn-clear-ends">Limpar</button></div></div>
                             </div>
                             <div class="bn-grid-2 grid-2">
                                 <label class="bn-field stack"><span class="bn-label">Ordem <span class="bn-hint">menor aparece primeiro</span></span>
@@ -237,8 +239,8 @@
                     </div>
 
                     <div class="adm-editor-actions">
-                        <button type="button" class="action-btn btn-ghost" id="bn-cancel">Cancelar</button>
-                        <button type="button" class="action-btn btn-primary" id="bn-save">Salvar banner</button>
+                        <button type="button" class="button" id="bn-cancel">Cancelar</button>
+                        <button type="button" class="button button--primary" id="bn-save">Salvar banner</button>
                     </div>
                   </section>
                 </div>
@@ -267,7 +269,7 @@
                                     <button type="button" class="adm-filter-btn" data-status="pending">Pendentes</button>
                                     <button type="button" class="adm-filter-btn" data-status="processing">Em análise</button>
                                     <button type="button" class="adm-filter-btn" data-status="ready">Prontos</button>
-                                    <button type="button" class="adm-filter-btn" data-status="completed">Finalizados</button>
+                                    <button type="button" class="adm-filter-btn" data-status="completed">Concluídos</button>
                                     <button type="button" class="adm-filter-btn" data-status="expired">Expirados</button>
                                     <button type="button" class="adm-filter-btn" data-status="cancelled">Cancelados</button>
                                 </div>
@@ -280,6 +282,10 @@
                         </div>
                     </div>
 
+                    <select class="field field--on-surface mb-4" id="adm-type" aria-label="Tipo de conteúdo">
+                        <option value="">Todos os tipos</option><option value="football">Futebol</option><option value="multisport">Outros esportes</option>
+                        <option value="motor">Automobilismo</option><option value="carnaval">Carnaval</option><option value="entertainment">Programas</option>
+                    </select>
                     <div class="adm-table-box">
                     <div class="adm-table-wrap">
                         <table class="adm-table">
@@ -350,7 +356,7 @@
                         <button type="button" class="button" id="dl-refresh">Atualizar</button>
                         <div class="search-box">
                             <input id="dl-search" autocomplete="off" spellcheck="false"
-                                placeholder="Buscar por e-mail, pedido (ORD-…) ou jogo" aria-label="Buscar downloads">
+                                placeholder="Buscar por e-mail, pedido (ORD-…) ou item" aria-label="Buscar downloads">
                         </div>
                     </div>
 
@@ -363,7 +369,7 @@
                                 <div class="adm-dl-days" id="dl-days" role="list"></div>
                             </section>
                             <section class="adm-dl-section">
-                                <h3 class="block-title">Jogos mais baixados</h3>
+                                <h3 class="block-title">Itens mais baixados</h3>
                                 <div id="dl-games"></div>
                             </section>
                             <section class="adm-dl-section">
@@ -386,7 +392,7 @@
                                     <div class="adm-table-wrap">
                                         <table class="adm-table adm-dl-table">
                                             <thead><tr>
-                                                <th>Quando</th><th>Jogo</th><th>Pedido</th>
+                                                <th>Quando</th><th>Item</th><th>Pedido</th>
                                                 <th>Local</th><th>Origem</th><th>Tamanho</th>
                                             </tr></thead>
                                             <tbody id="dl-tbody"></tbody>
@@ -502,9 +508,9 @@
                                 </div>
                             </div>
                             <div class="button-group">
-                                <button class="action-btn btn-danger btn-xs" onclick="removePaypalEnv('sandbox')">Remover</button>
-                                <button class="action-btn btn-ghost" onclick="testPaypal('sandbox')">Testar conexão</button>
-                                <button class="action-btn btn-primary" onclick="savePaypalEnv('sandbox')">Salvar</button>
+                                <button class="button button--danger button--small" onclick="removePaypalEnv('sandbox')">Remover</button>
+                                <button class="button" onclick="testPaypal('sandbox')">Testar conexão</button>
+                                <button class="button button--primary" onclick="savePaypalEnv('sandbox')">Salvar</button>
                             </div>
                         </div>
 
@@ -556,8 +562,8 @@
                             </div>
                             <div class="button-group">
                                 <span id="ext-save-msg" class="is-hidden"></span>
-                                <button class="action-btn btn-ghost" onclick="loadExternalSettings()">↺ Recarregar</button>
-                                <button class="action-btn btn-primary" onclick="saveExternalSettings()">Salvar configurações</button>
+                                <button class="button" onclick="loadExternalSettings()">↺ Recarregar</button>
+                                <button class="button button--primary" onclick="saveExternalSettings()">Salvar configurações</button>
                             </div>
                         </div>
 
@@ -598,9 +604,9 @@
                                 </div>
                             </div>
                             <div class="button-group">
-                                <button class="action-btn btn-danger btn-xs" onclick="removePaypalEnv('live')">Remover</button>
-                                <button class="action-btn btn-ghost" onclick="testPaypal('live')">Testar conexão</button>
-                                <button class="action-btn btn-primary" onclick="savePaypalEnv('live')">Salvar</button>
+                                <button class="button button--danger button--small" onclick="removePaypalEnv('live')">Remover</button>
+                                <button class="button" onclick="testPaypal('live')">Testar conexão</button>
+                                <button class="button button--primary" onclick="savePaypalEnv('live')">Salvar</button>
                             </div>
                         </div>
 
@@ -616,8 +622,8 @@
                                 <div class="detail-list-item">
                                     <span class="detail-list-label">Alternar ambiente</span>
                                     <span class="detail-list-value adm-row-actions row-wrap row-wrap--end">
-                                        <button type="button" class="action-btn btn-xs" id="pp-mode-sandbox" onclick="setPaypalMode('sandbox')">Sandbox</button>
-                                        <button type="button" class="action-btn btn-xs" id="pp-mode-live" onclick="setPaypalMode('live')">Live</button>
+                                        <button type="button" class="button button--small" id="pp-mode-sandbox" onclick="setPaypalMode('sandbox')">Sandbox</button>
+                                        <button type="button" class="button button--small" id="pp-mode-live" onclick="setPaypalMode('live')">Live</button>
                                     </span>
                                 </div>
                                 <div class="detail-list-item">
@@ -647,8 +653,8 @@
                                 </div>
                             </div>
                             <div class="button-group">
-                                <button class="action-btn btn-ghost" onclick="loadPaypalSettings()">↺ Recarregar</button>
-                                <button class="action-btn btn-primary" onclick="savePaypalSite()">Salvar URL</button>
+                                <button class="button" onclick="loadPaypalSettings()">↺ Recarregar</button>
+                                <button class="button button--primary" onclick="savePaypalSite()">Salvar URL</button>
                             </div>
                         </div>
                     </div>
@@ -727,8 +733,8 @@
                             </div>
 
                             <div class="button-group">
-                                <button class="action-btn btn-ghost" onclick="loadMpSettings()">↺ Recarregar</button>
-                                <button class="action-btn btn-primary" onclick="saveMpSettings()">Salvar configurações</button>
+                                <button class="button" onclick="loadMpSettings()">↺ Recarregar</button>
+                                <button class="button button--primary" onclick="saveMpSettings()">Salvar configurações</button>
                             </div>
                         </div>
                     </div>
@@ -753,7 +759,7 @@
                         </div>
 
                         <div class="button-group">
-                            <button class="action-btn btn-primary ml-auto" onclick="checkHealth()">Verificar</button>
+                            <button class="button button--primary ml-auto" onclick="checkHealth()">Verificar</button>
                         </div>
                     </div>
                 </div>
@@ -786,1960 +792,12 @@
     <script src="js/admin-browse.js"></script>
     <script src="js/api_service.js"></script>
     <script src="js/managers.js"></script>
+    <script src="js/programs.js"></script>
+    <script src="js/admin-nav.js"></script>
     <script src="https://accounts.google.com/gsi/client" async></script>
-    <script>
-const AdminDownloads = (() => {
-    const TZ_OFFSET_MS   = -3 * 36e5;   // dias do log são em America/Sao_Paulo (UTC-3), como no worker
-    const PAGE_SIZE      = 50;          // eventos por página da tabela
-    const STALE_MS       = 2 * 60e3;    // reabrir o painel antes disso não consulta de novo (poupa listagens do KV)
-    const SHARING_IPS    = 3;           // pedido com este nº de IPs distintos (ou mais) é sinalizado
-    const SEARCH_DELAY   = 350;
-
-    const state = { days: 7, actor: '', query: '', cursor: null, token: 0, loadedAt: 0, shown: 0, mode: null };
-    let ctx = null;                     // { fetch, apiBase, openOrder }
-    let searchTimer = 0;
-
-    const $   = id => document.getElementById(id);
-    const esc = s => Utils.escapeHtml(String(s ?? ''));
-    const num = n => Number(n || 0).toLocaleString('pt-BR');
-
-    // ── Datas (mesma regra de dias do worker) ───────────────────────────────
-    const dayOf = ts => new Date(ts + TZ_OFFSET_MS).toISOString().slice(0, 10);
-    const shiftDay = (day, n) => new Date(Date.parse(day + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
-    const dayLabel = day => day.slice(8, 10) + '/' + day.slice(5, 7);
-    const whenLabel = iso => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-
-    function fmtBytes(n) {
-        if (!(n > 0)) return '—';
-        const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-        let i = 0, v = n;
-        while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
-        return v.toLocaleString('pt-BR', { maximumFractionDigits: v >= 100 || i === 0 ? 0 : 1 }) + ' ' + units[i];
-    }
-
-    // ── Requisições ─────────────────────────────────────────────────────────
-    function params(extra = {}) {
-        const to = dayOf(Date.now());
-        const p = new URLSearchParams({ from: shiftDay(to, -(state.days - 1)), to });
-        if (state.actor) p.set('actor', state.actor);
-        const q = state.query.trim();
-        if (q) p.set(/^ord-/i.test(q) ? 'order' : q.includes('@') ? 'email' : 'game', q);
-        Object.entries(extra).forEach(([k, v]) => v != null && p.set(k, v));
-        return p;
-    }
-
-    async function get(path, p) {
-        const res = await ctx.fetch(`${ctx.apiBase}${path}?${p}`);
-        if (res.status === 401 || res.status === 403) return null;      // sessão encerrada pelo Auth
-        const body = await res.json().catch(() => ({}));
-        if (!res.ok) throw Object.assign(new Error(body.error || 'HTTP ' + res.status), { status: res.status });
-        return body;
-    }
-
-    // ── Render ──────────────────────────────────────────────────────────────
-    const share = (v, max) => max > 0 ? Math.max(2, Math.round(v / max * 100)) : 0;
-
-    function daysChart(summary) {
-        const to = summary.range.to, from = summary.range.from;
-        const counts = new Map(summary.byDay.map(d => [d.day, d.downloads]));
-        const days = [];
-        for (let d = from; d <= to; d = shiftDay(d, 1)) days.push(d);
-        const max = Math.max(...days.map(d => counts.get(d) || 0), 0);
-        const dense = days.length > 10;
-        return days.map((d, i) => {
-            const n = counts.get(d) || 0;
-            const showLabel = !dense || i % 5 === 0 || i === days.length - 1;
-            return `<div class="adm-dl-day" role="listitem" aria-label="${dayLabel(d)}: ${num(n)} downloads" title="${dayLabel(d)}: ${num(n)}">
-                <span class="adm-dl-day-value">${dense ? '' : n ? num(n) : ''}</span>
-                <span class="adm-dl-day-track"><i class="adm-dl-day-bar${n ? '' : ' is-empty'}" style="--share:${n ? share(n, max) : 0}"></i></span>
-                <span class="adm-dl-day-label">${showLabel ? dayLabel(d) : ''}</span>
-            </div>`;
-        }).join('');
-    }
-
-    function rankList(rows, empty = 'Sem dados no período.') {
-        if (!rows.length) return `<div class="status-message">${empty}</div>`;
-        const max = Math.max(...rows.map(r => r.value));
-        return `<ol class="adm-dl-rank-list">${rows.map(r => `
-            <li class="adm-dl-rank">
-                <div class="adm-dl-rank-main">${r.name}${r.meta ? `<div class="adm-dl-rank-meta">${r.meta}</div>` : ''}</div>
-                <span class="adm-dl-rank-value">${r.valueHtml ?? num(r.value)}</span>
-                <span class="adm-dl-meter" aria-hidden="true"><i style="--share:${share(r.value, max)}"></i></span>
-            </li>`).join('')}</ol>`;
-    }
-
-    const orderButton = id => `<button type="button" class="adm-item-name" data-order="${esc(id)}">${esc(String(id).replace('ORD-', ''))}</button>`;
-
-    function renderSummary(s) {
-        const t = s.totals;
-        $('dl-tile-downloads').textContent = num(t.downloads);
-        $('dl-tile-users').textContent     = num(t.uniqueUsers);
-        $('dl-tile-orders').textContent    = num(t.uniqueOrders);
-        $('dl-tile-ips').textContent       = num(t.uniqueIps);
-        $('dl-tile-bytes').textContent     = fmtBytes(t.fileBytes);
-        $('dl-truncated').classList.toggle('is-hidden', !s.truncated);
-
-        $('dl-days').innerHTML = daysChart(s);
-
-        $('dl-games').innerHTML = rankList(s.byGame.map(g => ({
-            name: `<span class="adm-dl-rank-name">${esc(g.name || g.id || '—')}</span>`,
-            meta: esc([g.mode, g.id && g.name ? 'ID ' + g.id : ''].filter(Boolean).join(' · ')),
-            value: g.downloads,
-            valueHtml: `${num(g.downloads)}<span class="adm-dl-rank-unit"> · ${num(g.uniqueUsers)} usuário${g.uniqueUsers === 1 ? '' : 's'}</span>`
-        })));
-
-        $('dl-users').innerHTML = rankList(s.byUser.map(u => ({
-            name: `<span class="adm-dl-rank-name">${esc(u.user)}</span>`,
-            meta: `Último: ${esc(whenLabel(u.lastAt))} · ${num(u.distinctIps)} IP${u.distinctIps === 1 ? '' : 's'}`,
-            value: u.downloads
-        })));
-
-        // Sinal de compartilhamento: muitos IPs diferentes no mesmo pedido
-        $('dl-orders').innerHTML = rankList(s.byOrder.map(o => ({
-            name: `<span class="adm-dl-rank-name">${orderButton(o.order)}</span>`,
-            meta: `${esc(o.user || '—')} · ${num(o.distinctCities)} cidade${o.distinctCities === 1 ? '' : 's'} · ${num(o.downloads)} download${o.downloads === 1 ? '' : 's'}`,
-            value: o.distinctIps,
-            valueHtml: `${num(o.distinctIps)} IP${o.distinctIps === 1 ? '' : 's'}`
-                + (o.distinctIps >= SHARING_IPS ? ' ' + pill('waiting', 'Verificar') : '')
-        })));
-
-        $('dl-cities').innerHTML = rankList(s.byCity.map(c => ({
-            name: `<span class="adm-dl-rank-name">${esc(c.city)}</span>`,
-            meta: esc([c.region, c.country].filter(Boolean).join(' · ')),
-            value: c.downloads
-        })));
-    }
-
-    function rowHtml(e) {
-        const where = [e.city || '—', e.region].filter(Boolean).join(' · ');
-        return `<tr>
-            <td data-label="Quando" class="col-fit text-sm nowrap"><span class="adm-dl-cell">${esc(whenLabel(e.at))}</span></td>
-            <td data-label="Jogo"><span class="adm-dl-cell">${esc(e.game?.name || e.game?.id || '—')}</span></td>
-            <td data-label="Pedido" class="col-fit"><span class="adm-dl-cell">${orderButton(e.order)}</span><span class="adm-dl-cell">${esc(e.user || '—')}</span></td>
-            <td data-label="Local"><span class="adm-dl-cell">${esc(where)}<code class="text-xs text-secondary">${esc(e.ip || '—')}</code></span></td>
-            <td data-label="Origem" class="col-fit"><span class="adm-dl-cell">${e.actor === 'admin' ? pill('info', 'Admin') : pill('off', 'Cliente')}</span></td>
-            <td data-label="Tamanho" class="col-fit text-sm nowrap"><span class="adm-dl-cell">${esc(fmtBytes(e.fileBytes))}</span></td>
-        </tr>`;
-    }
-
-    function renderEvents(list, append) {
-        const tbody = $('dl-tbody');
-        tbody.insertAdjacentHTML(append ? 'beforeend' : 'afterbegin', (list.events || []).map(rowHtml).join(''));
-        state.shown = (append ? state.shown : 0) + (list.events || []).length;
-        state.cursor = list.nextCursor || null;
-        $('dl-empty').classList.toggle('is-hidden', state.shown > 0);
-        $('dl-table-box').classList.toggle('is-hidden', state.shown === 0);
-        $('dl-more').classList.toggle('is-hidden', !state.cursor);
-        $('dl-more').disabled = false;
-    }
-
-    // ── Estados da tela ─────────────────────────────────────────────────────
-    function setView(view, message) {            // 'loading' | 'error' | 'ready'
-        $('dl-status').classList.toggle('is-hidden', view === 'ready');
-        $('dl-status').textContent = message || '';
-        $('dl-content').classList.toggle('is-hidden', view !== 'ready');
-    }
-
-    function errorText(e) {
-        if (e.status === 503) return 'O log de downloads ainda não está configurado no worker (binding DOWNLOAD_LOG_KV).';
-        return 'Não foi possível carregar os downloads: ' + e.message;
-    }
-
-    // ── Carregar ────────────────────────────────────────────────────────────
-    async function refresh() {
-        const token = ++state.token;
-        $('dl-refresh').disabled = true;
-        setView('loading', 'Carregando downloads...');
-        try {
-            const [summary, list] = await Promise.all([
-                get('/admin/downloads/summary', params()),
-                get('/admin/downloads', params({ limit: PAGE_SIZE }))
-            ]);
-            if (token !== state.token || !summary || !list) return;
-            $('dl-tbody').innerHTML = '';
-            renderSummary(summary);
-            renderEvents(list, false);
-            state.loadedAt = Date.now();
-            setView('ready');
-        } catch (e) {
-            if (token === state.token) setView('error', errorText(e));
-        } finally {
-            if (token === state.token) $('dl-refresh').disabled = false;
-        }
-    }
-
-    async function loadMore() {
-        if (!state.cursor) return;
-        const token = state.token;
-        const btn = $('dl-more');
-        btn.disabled = true;
-        try {
-            const list = await get('/admin/downloads', params({ limit: PAGE_SIZE, cursor: state.cursor }));
-            if (token !== state.token || !list) return;
-            renderEvents(list, true);
-        } catch (e) {
-            btn.disabled = false;
-            Utils.showNotification(errorText(e), 'error');
-        }
-    }
-    
-    // ── Modo de entrega: proxy ↔ link direto do Drive (emergência) ───────────
-    // Independe do log: a chave aparece mesmo se o KV de downloads não estiver configurado.
-    const MODE_TEXT = {
-        proxy:  'Os downloads passam pelo worker: o arquivo sai com o nome do pedido e a URL do Drive fica oculta.',
-        direct: 'O worker valida pedido, pagamento e expiração e redireciona direto ao Drive. O nome do arquivo e a URL do Drive ficam visíveis a quem baixar.',
-        forced: 'Forçado pela variável DRIVE_PROXY_DISABLED do worker. Para voltar ao proxy, remova a variável no painel da Cloudflare.',
-        missing: 'O worker ainda não tem o modo de emergência (rota /admin/drive-proxy).',
-        failed: 'Não foi possível consultar o modo de entrega.'
-    };
-
-    // m = resposta de GET/PUT /admin/drive-proxy; nulo = indisponível (problem escolhe o texto)
-    function renderMode(m, problem) {
-        const toggle = $('dl-mode-toggle');
-        if (!m) {
-            state.mode = null;
-            $('dl-mode-pill').innerHTML = '';
-            $('dl-mode-desc').textContent = MODE_TEXT[problem || 'failed'];
-            toggle.classList.remove('on'); toggle.setAttribute('aria-checked', 'false'); toggle.disabled = true;
-            return;
-        }
-        state.mode = m;
-        const direct = m.mode === 'direct';
-        toggle.classList.toggle('on', direct);
-        toggle.setAttribute('aria-checked', String(direct));
-        toggle.disabled = !!m.forcedByEnv;
-        $('dl-mode-pill').innerHTML = direct
-            ? pill( m.updated_by === 'auto:429' ? 'error' : 'waiting', m.forcedByEnv ? 'Link direto · forçado' : m.updated_by === 'auto:429' ? `Link direto · automático valido até ${Utils.formatDateTime(m.until)}` : 'Link direto')
-            : pill('success', 'Proxy ativo');
-        $('dl-mode-desc').textContent = m.forcedByEnv ? MODE_TEXT.forced : direct ? MODE_TEXT.direct : MODE_TEXT.proxy;
-    }
-
-    async function loadMode() {
-        try {
-            const res = await ctx.fetch(`${ctx.apiBase}/admin/drive-proxy`);
-            if (res.status === 401 || res.status === 403) return;       // sessão encerrada pelo Auth
-            if (res.status === 404) return renderMode(null, 'missing');
-            if (!res.ok) return renderMode(null);
-            renderMode(await res.json());
-        } catch (e) {
-            renderMode(null);
-        }
-    }
-
-    async function toggleMode() {
-        const toggle = $('dl-mode-toggle');
-        if (toggle.disabled) return;
-        const turnOn = !toggle.classList.contains('on');                // ligado = link direto (proxy desligado)
-        if (turnOn && !confirm('LIGAR O MODO DE EMERGÊNCIA?\n\nOs downloads passam a ir direto para o Google Drive: o nome do arquivo deixa de ser o do pedido e a URL do Drive fica visível a quem baixar. Pedido, pagamento e expiração continuam sendo validados.')) return;
-        const before = state.mode;
-        toggle.disabled = true;
-        try {
-            const res = await ctx.fetch(`${ctx.apiBase}/admin/drive-proxy`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ disabled: turnOn })
-            });
-            if (res.status === 401 || res.status === 403) return;
-            const d = await res.json().catch(() => ({}));
-            if (!res.ok) {
-                renderMode(before);
-                Utils.showNotification('Erro ao salvar o modo de entrega: ' + (d.error || 'HTTP ' + res.status), 'error');
-                return;
-            }
-            renderMode(d);
-            Utils.showNotification(turnOn
-                ? 'Modo de emergência ligado. Pode levar até cerca de 1 minuto para valer em todos os pontos.'
-                : 'Proxy religado.', 'success');
-        } catch (e) {
-            renderMode(before);
-            Utils.showNotification('Falha de conexão: ' + e.message, 'error');
-        }
-    }
-
-    // ── Eventos ─────────────────────────────────────────────────────────────
-    function pickChip(groupId, button) {
-        $(groupId).querySelectorAll('.adm-filter-btn').forEach(c => c.classList.toggle('active', c === button));
-    }
-
-    function init(deps) {
-        ctx = deps;
-        $('dl-period').addEventListener('click', e => {
-            const b = e.target.closest('.adm-filter-btn'); if (!b) return;
-            state.days = parseInt(b.dataset.days, 10); pickChip('dl-period', b); refresh();
-        });
-        $('dl-actor').addEventListener('click', e => {
-            const b = e.target.closest('.adm-filter-btn'); if (!b) return;
-            state.actor = b.dataset.actor; pickChip('dl-actor', b); refresh();
-        });
-        $('dl-search').addEventListener('input', e => {
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(() => { state.query = e.target.value; refresh(); }, SEARCH_DELAY);
-        });
-        $('dl-search').addEventListener('keydown', e => {
-            if (e.key !== 'Enter') return;
-            clearTimeout(searchTimer); state.query = e.target.value; refresh();
-        });
-        $('dl-refresh').addEventListener('click', () => { loadMode(); refresh(); });
-        $('dl-mode-toggle').addEventListener('click', toggleMode);
-        $('dl-more').addEventListener('click', loadMore);
-        $('panel-downloads').addEventListener('click', e => {
-            const b = e.target.closest('[data-order]');
-            if (b) ctx.openOrder(b.dataset.order);
-        });
-    }
-
-    // Reabrir o painel não consulta de novo logo em seguida (cada consulta usa listagens do KV)
-    function load() {
-        loadMode();
-        if (state.loadedAt && Date.now() - state.loadedAt < STALE_MS) return;
-        refresh();
-    }
-
-    return { init, load, refresh };
-})();
-
-/* Valores padrão por usuário (Mercado Pago e PayPal) */
-const AdminUserPricing = (() => {
-    const STALE_MS = 60e3;
-
-    const state = { rows: [], global: null, email: '', loaded: null, loadedAt: 0, token: 0, edits: 0 };
-    let ctx = null;
-
-    const $   = id => document.getElementById(id);
-    const esc = s => Utils.escapeHtml(String(s ?? ''));
-    const FIELDS = ['mp-base', 'mp-discount', 'pp-base', 'pp-cur', 'pp-discount'];
-    const CUR_RE = /^[A-Z]{3}$/;
-
-    function money(v, currency) {
-        const n = Number(v || 0);
-        try { return n.toLocaleString('pt-BR', { style: 'currency', currency: currency || 'BRL' }); }
-        catch { return `${currency} ${n.toFixed(2)}`; }
-    }
-    // Valor cobrado para que, descontada a taxa de processamento, sobre o valor base (mesma regra do worker)
-    const grossFrom = (base, feePct) => {
-        const r = (feePct || 0) / 100;
-        return Math.round((r >= 1 ? base : base / (1 - r)) * 100) / 100;
-    };
-    const normEmail = v => String(v || '').trim().toLowerCase();
-    const isEmail = v => /^[^\s@]+@[^\s@]+$/.test(v);
-
-    // ── Requisições ─────────────────────────────────────────────────────────
-    async function request(path, options) {
-        const res = await ctx.fetch(`${ctx.apiBase}${path}`, options);
-        if (res.status === 401 || res.status === 403) return null;      // sessão encerrada pelo Auth
-        const body = await res.json().catch(() => ({}));
-        if (!res.ok) throw Object.assign(new Error(body.error || 'HTTP ' + res.status), { status: res.status });
-        return body;
-    }
-    const notify = (msg, type = 'error') => Utils.showNotification(msg, type);
-
-    // ── Formulário ──────────────────────────────────────────────────────────
-    const val = id => $('up-' + id).value.trim();
-
-    function readForm() {
-        const mp = { base_amount: val('mp-base'), discount: val('mp-discount') };
-        const paypal = { base_amount: val('pp-base'), currency: val('pp-cur').toUpperCase(), discount: val('pp-discount') };
-        return { mp, paypal };
-    }
-
-    // Mesmo formato de readForm(), a partir de um cadastro salvo
-    function formOf(pricing) {
-        const p = pricing || {}, str = v => v == null ? '' : String(v);
-        return {
-            mp: { base_amount: str(p.mp?.base_amount), discount: str(p.mp?.discount) },
-            paypal: { base_amount: str(p.paypal?.base_amount), currency: str(p.paypal?.currency), discount: str(p.paypal?.discount) }
-        };
-    }
-
-    // keepInputs: o admin já começou a digitar enquanto o cadastro carregava; não sobrescreve o que ele digitou
-    function fillForm(pricing, keepInputs = false) {
-        const f = formOf(pricing);
-        if (!keepInputs) {
-            $('up-mp-base').value     = f.mp.base_amount;
-            $('up-mp-discount').value = f.mp.discount;
-            $('up-pp-base').value     = f.paypal.base_amount;
-            $('up-pp-cur').value      = f.paypal.currency;
-            $('up-pp-discount').value = f.paypal.discount;
-        }
-        state.loaded = JSON.stringify(f);
-    }
-
-    function clearForm() { fillForm(null); }
-
-    const dirty = () => JSON.stringify(readForm()) !== state.loaded;
-    const hasValues = f => !!(f.mp.base_amount || f.mp.discount || f.paypal.base_amount || f.paypal.currency || f.paypal.discount);
-
-    function renderStatus() {
-        const email = normEmail($('up-email').value);
-        const ok = isEmail(email);
-        const f = readForm();
-        const existing = state.rows.some(r => r.email === email);
-        const ppCur = f.paypal.currency || state.global?.paypal?.currency || 'USD';
-
-        // Prévia: valor cobrado por item, já com a taxa global
-        const g = state.global;
-        // Valores cadastrados são sem taxa; o desconto é abatido antes de somar a taxa
-        const prev = (base, disc, fee, cur) => {
-            const b = parseFloat(base);
-            if (!(b > 0)) return '';
-            const net = Math.max(0, b - (parseFloat(disc) || 0));
-            return `Total por item ao usuário: ${money(grossFrom(net, fee), cur)} (com taxa de ${fee || 0}%)`;
-        };
-        $('up-mp-hint').textContent = prev(f.mp.base_amount, f.mp.discount, g?.mp.fee_percent, 'BRL')
-            || (g ? `Sem valor próprio: usa o padrão de ${money(g.mp.base_amount, 'BRL')} por item` : '');
-        $('up-pp-hint').textContent = prev(f.paypal.base_amount, f.paypal.discount, g?.paypal.fee_percent, ppCur)
-            || (g ? `Sem valor próprio: usa o padrão de ${money(g.paypal.base_amount, g.paypal.currency)} por item` : '');
-        $('up-pp-cur').placeholder = g?.paypal.currency || 'USD';
-
-        let pill;
-        if (!email) pill = '';
-        else if (!ok) pill = `<span class="status-pill status-pill--error"><i></i>E-mail inválido</span>`;
-        else if (dirty()) pill = `<span class="status-pill status-pill--waiting"><i></i>Alteração não salva</span>`;
-        else if (existing) pill = `<span class="status-pill status-pill--success"><i></i>Valores próprios salvos</span>`;
-        else pill = `<span class="status-pill"><i></i>Usa os padrões</span>`;
-        $('up-status').innerHTML = pill;
-
-        $('up-save').disabled   = !ok || !dirty();
-        $('up-remove').disabled = !ok || !existing;
-        $('up-save').textContent = ok && dirty() && !hasValues(f) && existing ? 'Remover valores' : 'Salvar valores';
-    }
-
-    function setMsg(text, kind = '') {
-        const el = $('up-msg');
-        el.textContent = text || '';
-        el.className = 'adm-up-msg' + (kind ? ' ' + kind : '');
-    }
-
-    function validate(f) {
-        for (const [label, v] of [['Valor por item (Mercado Pago)', f.mp.base_amount], ['Desconto por item (Mercado Pago)', f.mp.discount],
-                                  ['Valor por item (PayPal)', f.paypal.base_amount], ['Desconto por item (PayPal)', f.paypal.discount]]) {
-            if (v !== '' && (isNaN(parseFloat(v)) || parseFloat(v) < 0)) return `${label}: informe um número maior ou igual a zero.`;
-        }
-        if (f.paypal.currency && !CUR_RE.test(f.paypal.currency)) return 'Moeda do PayPal: use o código ISO de 3 letras (ex.: USD, EUR).';
-        return '';
-    }
-
-    // ── Dados ───────────────────────────────────────────────────────────────
-    async function loadUser(email) {
-        const token = ++state.token;
-        const edits = state.edits;
-        state.email = email;
-        setMsg('');
-        if (!isEmail(email)) { clearForm(); renderStatus(); return; }
-        try {
-            const data = await request(`/admin/user-pricing/${encodeURIComponent(email)}`);
-            if (!data || token !== state.token) return;
-            state.global = data.global;
-            fillForm(data.pricing, state.edits !== edits);
-        } catch (e) {
-            clearForm();
-            setMsg('Não foi possível consultar: ' + e.message, 'err');
-        }
-        renderStatus();
-    }
-
-    async function save() {
-        const email = normEmail($('up-email').value);
-        const f = readForm();
-        const problem = validate(f);
-        if (problem) return setMsg(problem, 'err');
-        const removing = !hasValues(f);
-        const btn = $('up-save'), label = btn.textContent;
-        btn.disabled = true; btn.textContent = 'Salvando...';
-        try {
-            const data = await request(`/admin/user-pricing/${encodeURIComponent(email)}`, { method: 'PUT', body: JSON.stringify(f) });
-            if (!data) return;
-            fillForm(data.pricing);
-            notify(removing ? 'Valores do usuário removidos.' : 'Valores do usuário salvos.', 'success');
-            setMsg(removing ? 'Voltou aos padrões globais.' : 'Salvo. Vale para todos os pedidos deste usuário que não tenham valor próprio.', 'ok');
-            await refreshList();
-        } catch (e) {
-            setMsg(e.message, 'err');
-        } finally {
-            btn.textContent = label;
-            renderStatus();
-        }
-    }
-
-    async function remove() {
-        const email = normEmail($('up-email').value);
-        if (!confirm(`Remover os valores padrão de ${email}?\n\nOs pedidos voltam a usar os padrões globais (valores salvos manualmente em cada pedido continuam).`)) return;
-        try {
-            const data = await request(`/admin/user-pricing/${encodeURIComponent(email)}`, { method: 'DELETE' });
-            if (!data) return;
-            clearForm();
-            notify('Valores do usuário removidos.', 'success');
-            setMsg('');
-            await refreshList();
-        } catch (e) {
-            setMsg(e.message, 'err');
-        }
-        renderStatus();
-    }
-
-    // ── Lista de usuários com valor próprio ─────────────────────────────────
-    function userName(email) {
-        const u = (ctx.users?.() || []).find(x => x.email === email);
-        return u?.name || '';
-    }
-
-    function cellMp(p) {
-        if (!p) return '<span class="text-tertiary">—</span>';
-        const parts = [];
-        if (p.base_amount) parts.push(`${money(p.base_amount, 'BRL')} / item`);
-        if (p.discount) parts.push(`desc. ${money(p.discount, 'BRL')} / item`);
-        return esc(parts.join(' · ')) || '<span class="text-tertiary">—</span>';
-    }
-    function cellPp(p) {
-        if (!p) return '<span class="text-tertiary">—</span>';
-        const cur = p.currency || state.global?.paypal?.currency || 'USD';
-        const parts = [];
-        if (p.base_amount) parts.push(`${money(p.base_amount, cur)} / item`);
-        else if (p.currency) parts.push(`moeda ${p.currency}`);
-        if (p.discount) parts.push(`desc. ${money(p.discount, cur)} / item`);
-        return esc(parts.join(' · ')) || '<span class="text-tertiary">—</span>';
-    }
-
-    function renderList() {
-        $('up-count').textContent = state.rows.length;
-        const empty = !state.rows.length;
-        $('up-empty').classList.toggle('is-hidden', !empty);
-        $('up-table-box').classList.toggle('is-hidden', empty);
-        $('up-tbody').innerHTML = state.rows.map(r => {
-            const name = userName(r.email);
-            const when = r.updatedAt ? new Date(r.updatedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
-            return `<tr>
-                <td data-label="Usuário"><span class="adm-up-cell"><strong>${esc(name || r.email)}</strong>${name ? `<br><span class="text-xs text-secondary">${esc(r.email)}</span>` : ''}</span></td>
-                <td data-label="Mercado Pago"><span class="adm-up-cell">${cellMp(r.mp)}</span></td>
-                <td data-label="PayPal"><span class="adm-up-cell">${cellPp(r.paypal)}</span></td>
-                <td data-label="Atualizado"><span class="adm-up-cell">${esc(when)}</span></td>
-                <td data-label=""><button type="button" class="action-btn btn-xs" data-edit="${esc(r.email)}">Editar</button></td>
-            </tr>`;
-        }).join('');
-    }
-
-    function renderKnownUsers() {
-        const seen = new Map();
-        (ctx.users?.() || []).forEach(u => { if (u.email && !seen.has(u.email)) seen.set(u.email, u); });
-        $('up-emails').innerHTML = [...seen.values()]
-            .sort((a, b) => (a.name || a.email).localeCompare(b.name || b.email))
-            .map(u => `<option value="${esc(u.email)}">${esc(u.name || '')}${u.orders ? ` · ${u.orders} ${u.orders === 1 ? 'pedido' : 'pedidos'}` : ''}</option>`)
-            .join('');
-    }
-
-    async function refreshList() {
-        const data = await request('/admin/user-pricing');
-        if (!data) return;
-        state.rows = data.users || [];
-        state.global = data.global || state.global;
-        state.loadedAt = Date.now();
-        renderList();
-        renderStatus();
-    }
-
-    async function load(force) {
-        renderKnownUsers();
-        if (!force && state.loadedAt && Date.now() - state.loadedAt < STALE_MS) { renderList(); return; }
-        try {
-            await refreshList();
-        } catch (e) {
-            $('up-empty').textContent = 'Não foi possível carregar: ' + e.message;
-            $('up-empty').classList.remove('is-hidden');
-        }
-    }
-
-    function edit(email) {
-        $('up-email').value = email;
-        loadUser(email);
-        $('up-email').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function init(c) {
-        ctx = c;
-        $('up-refresh').addEventListener('click', () => load(true));
-        $('up-save').addEventListener('click', save);
-        $('up-remove').addEventListener('click', remove);
-        $('up-email').addEventListener('change', () => loadUser(normEmail($('up-email').value)));
-        $('up-email').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); loadUser(normEmail($('up-email').value)); } });
-        $('up-email').addEventListener('input', renderStatus);
-        FIELDS.forEach(f => $('up-' + f).addEventListener('input', () => { state.edits++; setMsg(''); renderStatus(); }));
-        $('up-tbody').addEventListener('click', e => {
-            const btn = e.target.closest('[data-edit]');
-            if (btn) edit(btn.dataset.edit);
-        });
-        renderStatus();
-    }
-
-    return { init, load };
-})();
-
-// ── Configuração ───────────────────────────────────────────────────────────
-const ADM_CFG = {
-    apiBase:        CONFIG.REQUEST_API_BASE,
-    paymentsBase:   CONFIG.PAYMENTS_API_BASE || 'https://payments.limaalef.com',
-};
-
-const session   = Auth.admin;
-AdminBanners.init();
-AdminBrowse.init();
-AdminDownloads.init({
-    fetch:     (url, options) => admFetch(url, options),
-    apiBase:   ADM_CFG.apiBase,
-    openOrder: id => { switchPanel('orders'); openOrder(id); }
-});
-AdminUserPricing.init({
-    fetch:   (url, options) => admFetch(url, options),
-    apiBase: ADM_CFG.paymentsBase,
-    // usuários que já fizeram pedidos (para sugerir o e-mail)
-    users:   () => {
-        const byEmail = new Map();
-        allOrders.forEach(o => {
-            const email = (o.user?.email || '').trim().toLowerCase();
-            if (!email) return;
-            const u = byEmail.get(email) || { email, name: o.user?.name || '', orders: 0 };
-            u.orders++;
-            byEmail.set(email, u);
-        });
-        return [...byEmail.values()];
-    }
-});
-let allOrders    = [];
-let filterStatus = '';
-let filterQuery  = '';
-
-// ── Navegação da sidebar ───────────────────────────────────────────────────
-function switchPanel(name) {
-    document.querySelectorAll('.adm-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.adm-nav-item').forEach(n => n.classList.remove('active'));
-    document.getElementById(`panel-${name}`)?.classList.add('active');
-    document.querySelector(`.adm-nav-item[data-panel="${name}"]`)?.classList.add('active');
-
-    if (name === 'mp-settings') {
-        loadMpSettings();
-        checkHealth();
-    }
-    if (name === 'banners') AdminBanners.load();
-    if (name === 'browse') AdminBrowse.load();
-    if (name === 'downloads') AdminDownloads.load();
-    if (name === 'user-pricing') AdminUserPricing.load();
-    if (name === 'paypal-settings') {
-        loadPaypalSettings();
-        loadExternalSettings();
-    }
-}
-
-// ── Auth ───────────────────────────────────────────────────────────────────
-document.getElementById('adm-login-google').addEventListener('click', () => {
-    session.login({ onSuccess: showDashboard });
-});
-
-function admLogout() {
-    session.logout(() => {
-        document.getElementById('adm-auth').classList.remove('is-hidden');
-        document.getElementById('adm-dashboard').classList.add('is-hidden');
-    });
-}
-
-// Requisição autenticada: expiração/403 encerram a sessão de forma única.
-const admFetch = (url, options) => session.fetch(url, options);
-
-function showDashboard() {
-    const name = session.user?.name || '';
-
-    document.getElementById('adm-auth').classList.add('is-hidden');
-    document.getElementById('adm-dashboard').classList.remove('is-hidden');
-    document.getElementById('adm-user-name').textContent = name;
-
-    const initials = name
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
-
-    const avatarText = initials.length
-        ? (initials[0][0] + initials[initials.length - 1][0]).toUpperCase()
-        : '';
-
-    const av = document.getElementById('adm-avatar');
-    if (session.user?.picture) {
-        av.src = session.user.picture;
-    } else {
-        av.hidden = true;
-        document.getElementById('adm-avatar-initials').textContent = avatarText;
-    }
-
-    loadOrders();
-    const m = location.hash.match(/^#order=(.+)$/);
-    if (m) openOrder(decodeURIComponent(m[1]));
-}
-if (session.restore()) showDashboard();
-
-// ── Carregar pedidos ───────────────────────────────────────────────────────
-async function loadOrders() {
-    document.getElementById('adm-loading').classList.remove('is-hidden');
-    document.getElementById('adm-empty').classList.add('is-hidden');
-    document.getElementById('adm-tbody').innerHTML       = '';
-    try {
-        const res = await admFetch(`${ADM_CFG.apiBase}/admin/orders`);
-        if (res.status === 401 || res.status === 403) return; // sessão encerrada pelo Auth
-        const d = await res.json();
-        allOrders = d.orders || [];
-        renderTable(); updateStats();
-    } catch(e) { document.getElementById('adm-loading').textContent = '⚠ Erro: ' + e.message; }
-}
-document.getElementById('adm-refresh').addEventListener('click', loadOrders);
-
-// ── Filtros ────────────────────────────────────────────────────────────────
-document.querySelectorAll('.adm-filter-btn').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.adm-filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active'); filterStatus = btn.dataset.status; renderTable();
-}));
-document.getElementById('adm-search').addEventListener('input', e => {
-    filterQuery = e.target.value.toLowerCase(); renderTable();
-});
-
-// ── Render tabela ──────────────────────────────────────────────────────────
-function renderTable() {
-    const tbody = document.getElementById('adm-tbody');
-    document.getElementById('adm-loading').classList.add('is-hidden');
-    let orders = allOrders;
-    if (filterStatus) orders = orders.filter(o => o.status === filterStatus);
-    if (filterQuery)  orders = orders.filter(o =>
-        o.id.toLowerCase().includes(filterQuery) ||
-        (o.user?.name||'').toLowerCase().includes(filterQuery) ||
-        (o.user?.email||'').toLowerCase().includes(filterQuery));
-    if (!orders.length) {
-        tbody.innerHTML = '';
-        document.getElementById('adm-empty').classList.remove('is-hidden');
-        return;
-    }
-    document.getElementById('adm-empty').classList.add('is-hidden');
-    const now = new Date();
-    tbody.innerHTML = orders.map(o => {
-        const dt     = new Date(o.createdAt).toLocaleString('pt-BR', { dateStyle:'short', timeStyle:'short' });
-        const total  = (o.items||[]).length;
-        const active = (o.items||[]).filter(it =>
-            it.link && !it.link.disabled && (!it.link.expiresAt || new Date(it.link.expiresAt) > now)
-        ).length;
-        const hasAny = (o.items||[]).some(it => it.link);
-        const linksCell = hasAny
-            ? `<span class="fw-700 ${active>0?'text-success':'text-error'}">${active}</span><span class="text-xs text-secondary">/${total}</span>`
-            : `<span class="text-secondary">—</span>`;
-
-        // Pagamento
-        const pay = o.payment;
-        let payCell = `<span class="text-tertiary">—</span>`;
-        if (o.externalPayment) {
-            payCell = `<span class="status-pill status-pill--success" title="PayPal"><i></i>Pago · Ext.</span>`;
-        } else if (o.paymentExternal) {
-            payCell = o.paymentAccessGranted
-                ? `<span class="status-pill status-pill--success"><i></i>Liberado</span>`
-                : `<span class="status-pill status-pill--waiting" title="PayPal"><i></i>Ext. pendente</span>`;
-        } else if (pay) {
-            const lbl = { approved: 'Pago', pending: 'Aguardando', cancelled: 'Cancelado' }[pay.status] || pay.status;
-            payCell = payPill(pay.status, lbl);
-        } else if (o.paymentAccessGranted || o.status === 'completed') {
-            payCell = `<span class="status-pill status-pill--success"><i></i>Liberado</span>`;
-        }
-
-        return `<tr>
-            <td class="col-fit"><code class="text-xs text-secondary nowrap">${o.id.replace('ORD-','')}</code></td>
-            <td><div class="fw-600 nowrap">${esc(o.user?.name||'—')}</div></td>
-            <td class="col-fit">${statusPill(o.status)}</td>
-            <td class="col-fit text-center fw-700 text-accent">${total}</td>
-            <td class="col-fit text-center">${linksCell}</td>
-            <td class="col-fit text-center">${payCell}</td>
-            <td class="col-fit text-sm text-secondary">${dt}</td>
-            <td class="col-fit">
-                <button class="action-btn btn-primary btn-xs" onclick="openOrder('${o.id}')">Abrir</button>
-                <button type="button" class="action-btn btn-danger btn-xs" aria-label="Apagar pedido" onclick="deleteOrder('${o.id}')">✕</button>
-            </td>
-        </tr>`;
-    }).join('');
-}
-
-// Pílulas: fundo neutro, bolinha na cor do tema (estilo compartilhado em ui-components.css)
-const ADM_STATUS_KIND = STATUS_KIND;
-const ADM_PAY_KIND    = { approved:'success', pending:'waiting', cancelled:'error' };
-const statusPill = s => pill(ADM_STATUS_KIND[s] || 'off', statusLabel(s));
-const payPill    = (s, label) => pill(ADM_PAY_KIND[s] || 'off', label);
-
-function statusLabel(s) {
-    return {pending:'Pendente',processing:'Em análise',ready:'Pronto',completed:'Concluído',expired:'Expirado',cancelled:'Cancelado'}[s]||s;
-}
-function updateStats() {
-    const c = s => allOrders.filter(o => o.status === s).length;
-    document.getElementById('st-total').textContent      = allOrders.length;
-    document.getElementById('st-pending').textContent    = c('pending');
-    document.getElementById('st-processing').textContent = c('processing');
-    document.getElementById('st-ready').textContent      = c('ready');
-    document.getElementById('st-completed').textContent  = c('completed');
-    document.getElementById('st-expired').textContent    = c('expired');
-}
-
-// ── Modal do pedido ────────────────────────────────────────────────────────
-const admEditor = () => document.getElementById('adm-editor');
-const admEditorOpen = () => !admEditor().classList.contains('is-hidden');
-
-function showOrderView(on) {
-    document.getElementById('adm-list-view').classList.toggle('is-hidden', on);
-    admEditor().classList.toggle('is-hidden', !on);
-}
-
-// Abre o pedido na própria página. Chamado de novo após cada gravação: atualiza no lugar, sem pular a tela.
-async function openOrder(id) {
-    const refresh = admEditorOpen() && admCurrentOrder?.id === id;
-    const body = document.getElementById('adm-editor-body');
-    if (!refresh) {
-        document.getElementById('adm-editor-title').textContent = id;
-        document.getElementById('adm-editor-pill').innerHTML = '';
-        body.innerHTML = '<div class="status-message">Buscando pedido...</div>';
-        showOrderView(true);
-        window.scrollTo(0, 0);
-        history.pushState({ admOrder: id }, '', '#order=' + encodeURIComponent(id));
-    }
-    const y = window.scrollY;
-    try {
-        const res = await admFetch(`${ADM_CFG.apiBase}/orders/${id}/admin`);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const order = await res.json();
-        admCurrentOrder = order;
-        document.getElementById('adm-editor-title').textContent = order.id;
-        document.getElementById('adm-editor-pill').innerHTML = statusPill(order.status);
-        body.innerHTML = buildOrderDetail(order);
-        if (refresh) window.scrollTo(0, y);
-
-        // Calcula e exibe o valor padrão (base × itens) de cada método
-        amtInit(order, 'pix');
-        amtInit(order, 'ext');
-    } catch (e) {
-        body.innerHTML = `<div class="status-message">⚠ Não foi possível carregar o pedido: ${esc(e.message)}</div>`;
-    }
-}
-
-// Volta para a lista (o botão "voltar" do navegador faz o mesmo, pelo histórico)
-function closeOrder() {
-    if (history.state?.admOrder) { history.back(); return; }
-    leaveOrder();
-}
-function leaveOrder() {
-    admCurrentOrder = null;
-    showOrderView(false);
-    window.scrollTo(0, 0);
-}
-window.addEventListener('popstate', () => {
-    const m = location.hash.match(/^#order=(.+)$/);
-    if (m) openOrder(decodeURIComponent(m[1])); else if (admEditorOpen()) leaveOrder();
-});
-
-// ── Detalhes do jogo (por id) + dados coletados no pedido ─────────────────
-const ADM_SPORT_LABEL = { football: 'Futebol', multisport: 'Outros esportes', motor: 'Automobilismo', carnaval: 'Carnaval' };
-
-function buildRequestSection(order, item) {
-    const link = item.link;
-    const now  = new Date();
-    let linkText = 'Sem link';
-    if (link) {
-        const expired = link.expiresAt && new Date(link.expiresAt) < now;
-        linkText = link.disabled ? 'Pausado'
-                 : expired       ? 'Expirado'
-                 : link.expiresAt ? 'Ativo até ' + new Date(link.expiresAt).toLocaleString('pt-BR')
-                 : 'Ativo, sem expiração';
-    }
-    // Tudo isto veio do navegador do usuário: escapa antes de montar HTML.
-    const rows = [
-        { label: 'Pedido',                 value: esc(order.id) },
-        { label: 'ID solicitado',          value: esc(item.id) },
-        { label: '',                       value: esc(ADM_SPORT_LABEL[item.sport] || item.sport), noNewLine: true },
-        { label: 'Evento',                 value: esc(item.meta) },
-        { label: '',                       value: esc(item.label), noNewLine: true },
-        { label: 'Data',                   value: esc(item.date) },
-        { label: 'Emissora',               value: esc(item.station) },
-        { label: 'Link entregue',          value: esc(linkText) },
-    ];
-    return `<div class="modal-division" style="margin-bottom:var(--sp-4)">${Elements.section('Dados coletados no pedido', Elements.setDetailList(rows))}</div>`;
-}
-
-function openItemDetails(idx) {
-    const item = admCurrentOrder?.items?.[idx];
-    if (!item?.id) { Utils.showNotification('Este item não tem ID de jogo.', 'warning'); return; }
-    const sport = Utils.VALID_SPORTS.includes(item.sport) ? item.sport : 'football';
-    MatchModal.fetchAndShow(item.id, sport, { requestHtml: buildRequestSection(admCurrentOrder, item) });
-}
-
-// Escape volta para a lista (se o modal do jogo estiver aberto, ele fecha primeiro e o Escape é dele)
-document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || e.defaultPrevented) return;
-    if (document.getElementById('modal')?.classList.contains('active')) return;
-    if (admEditorOpen() && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) closeOrder();
-});
-
-// ── Render detalhe do pedido ───────────────────────────────────────────────
-// Dados de pagamento de QUALQUER fonte: Pix via Mercado Pago, PayPal automático ou PayPal registrado manualmente
-function buildPaymentData(o) {
-    const pay = o.payment, ep = o.externalPayment;
-    const payLabels = { approved: 'Pago', pending: 'Aguardando pagamento', cancelled: 'Cancelado' };
-    const blocks = [];
-
-    // Pagamento da integração. PayPal aprovado já vem consolidado em externalPayment (evita duplicar).
-    if (pay && !(pay.provider === 'paypal' && pay.status === 'approved' && ep)) {
-        const pp = pay.provider === 'paypal';
-        blocks.push({
-            method:  pp ? 'PayPal' : 'Pix via Mercado Pago',
-            status:  pay.status, paidAt: pay.paidAt,
-            amount:  pay.amount, currency: pay.currency,
-            idLabel: pp ? 'ID PayPal' : 'ID MP',
-            id:      pp ? (pay.captureId || pay.paypalOrderId) : pay.mpPaymentId,
-            cancelLabel: pay.status === 'pending' ? (pp ? '✕ Cancelar pagamento' : '✕ Cancelar Pix') : null,
-        });
-    }
-    if (ep) {
-        blocks.push({
-            method:  ep.recordedBy === 'paypal:auto' ? 'PayPal' : 'PayPal (registro manual)',
-            status:  'approved', paidAt: ep.paidAt,
-            amount:  ep.amount, currency: ep.currency,
-            idLabel: 'ID da transação', id: ep.reference,
-        });
-    }
-    if (!blocks.length) return '';
-
-    return `
-    <div class="adm-sub-title">Dados de pagamento</div>
-    ${blocks.map(b => `
-    <div class="detail-list mb-4">
-        <div class="detail-list-item">
-            <span class="detail-list-label">Método</span>
-            <span class="detail-list-value">${esc(b.method)}</span>
-        </div>
-        <div class="detail-list-item">
-            <span class="detail-list-label">Status do pagamento</span>
-            <span class="detail-list-value">
-                ${payPill(b.status, payLabels[b.status] || esc(b.status))}
-            </span>
-        </div>
-        ${(b.amount != null && b.currency) ? `
-        <div class="detail-list-item">
-            <span class="detail-list-label">Valor</span>
-            <span class="detail-list-value">${extMoney(b.amount, b.currency)}</span>
-        </div>` : ''}
-        ${b.paidAt ? `
-        <div class="detail-list-item">
-            <span class="detail-list-label">Pago em</span>
-            <span class="detail-list-value">${new Date(b.paidAt).toLocaleString('pt-BR')}</span>
-        </div>` : ''}
-        <div class="detail-list-item">
-            <span class="detail-list-label">${esc(b.idLabel)}</span>
-            <span class="detail-list-value mono text-xs">${esc(b.id || '—')}</span>
-        </div>
-        ${b.cancelLabel ? `
-        <div class="detail-list-item">
-            <span class="detail-list-label"></span>
-            <span class="detail-list-value adm-row-actions row-wrap row-wrap--end">
-                <button type="button" class="action-btn btn-danger btn-xs" id="cancel-pay-btn-${o.id}"
-                    onclick="cancelPayment('${o.id}', this)">${b.cancelLabel}</button>
-            </span>
-        </div>` : ''}
-    </div>`).join('')}`;
-}
-
-// ── Pagamento: peças compartilhadas (Pix/Mercado Pago e PayPal) ───────────
-const kvRow = (label, value, cls = '') =>
-    `<div class="detail-list-item ${cls}"><span class="detail-list-label">${label}</span><span class="detail-list-value">${value}</span></div>`;
-
-function toggleRow({ key, id, label, on, onText, offText, handler, title }) {
-    return kvRow(label, `
-        <span class="adm-toggle-label">
-            <span class="text-sm text-secondary" id="${key}-label-${id}">${on ? onText : offText}</span>
-            <button type="button" role="switch" aria-checked="${on}" aria-label="${esc(label)}" title="${esc(title)}"
-                class="adm-toggle ${on ? 'on' : ''}" id="${key}-toggle-${id}" onclick="${handler}('${id}', this)">
-                <span class="adm-toggle-knob"></span>
-            </button>
-        </span>`);
-}
-
-// Os dois métodos usam o mesmo bloco; só mudam a moeda (fixa em BRL no Pix, editável no PayPal),
-// de onde vem o valor padrão e o campo gravado no pedido.
-const AMT = {
-    pix: { editCur: false, allowZero: true,  settings: 'payment-settings',  hintBase: 'Mercado Pago' },
-    ext: { editCur: true,  allowZero: false, settings: 'external-settings', hintBase: 'PayPal' },
-};
-const AMT_CUR_RE = /^[A-Z]{3}$/;
-const amtState = { pix: null, ext: null };
-const amtId  = (kind, f) => `amt-${kind}-${f}`;
-const amtEl  = (kind, f) => document.getElementById(amtId(kind, f));
-const amtNum = (kind, f) => { const v = amtEl(kind, f)?.value ?? ''; return v === '' ? null : parseFloat(v); };
-const amtFix = v => Number(v || 0).toFixed(2);
-const amtCur = kind => AMT[kind].editCur ? (amtEl(kind, 'cur')?.value || '').trim().toUpperCase() : 'BRL';
-// Valor bruto a cobrar para que, descontada a taxa de processamento, sobre o valor base
-const grossFrom = (base, feePct) => { const r = feePct / 100; return Math.round((r >= 1 ? base : base / (1 - r)) * 100) / 100; };
-
-function amtLoadState(o) {
-    const num = v => (v === '' || v == null || isNaN(parseFloat(v))) ? null : parseFloat(v);
-    const ds = o.externalDue || null;
-    // discountSaved: o pedido tem desconto próprio (mesmo 0); senão vale o desconto padrão do usuário
-    amtState.pix = { saved: num(o.paymentAmount), savedCur: 'BRL', discount: num(o.paymentDiscount) || 0, discountSaved: o.paymentDiscount != null,
-                     def: null, defCur: 'BRL', userDefault: false };
-    amtState.ext = { saved: ds ? num(ds.amount) : null, savedCur: ds?.currency || null, discount: num(ds?.discount) || 0, discountSaved: !!ds,
-                     def: null, defCur: o.externalDueEffective?.currency || 'USD', userDefault: false };
-}
-
-function amountBlockHtml(o, kind) {
-    const c = AMT[kind], st = amtState[kind], n = (o.items || []).length;
-    const cur0 = c.editCur ? (st.savedCur || st.defCur) : 'BRL';
-    const oninput = `oninput="amtRender('${kind}')"`;
-    const curField = c.editCur
-        ? `<input class="field field--amount field--currency" id="${amtId(kind, 'cur')}" list="ext-currencies" maxlength="3" placeholder="USD"
-               value="${esc(cur0)}" autocomplete="off" ${oninput}
-               title="Moeda (código ISO: USD, EUR, BRL...). O valor não é convertido automaticamente.">`
-        : `<span class="adm-amount-prefix">R$</span>`;
-    const discPrefix = `<span class="adm-amount-prefix" id="${amtId(kind, 'discprefix')}">${c.editCur ? esc(cur0) : 'R$'}</span>`;
-    return `
-    <div class="detail-list">
-        ${kvRow('Valor aplicado', `<span class="adm-amount-status" id="${amtId(kind, 'applied')}"></span>`)}
-        ${kvRow(`Valor padrão (base × ${n} ${n === 1 ? 'item' : 'itens'})`, `<span id="${amtId(kind, 'default')}">calculando...</span>`)}
-        ${kvRow('Valor personalizado', `<div class="adm-amount-wrap">${curField}
-            <input class="field field--amount" id="${amtId(kind, 'amount')}" type="number" min="0" step="0.01" inputmode="decimal"
-                placeholder="padrão" value="${st.saved != null ? esc(String(st.saved)) : ''}" ${oninput}
-                title="Valor antes do desconto. Deixe o valor padrão para usar base × itens"></div>`)}
-        ${kvRow('Desconto', `<div class="adm-amount-wrap">${discPrefix}
-            <input class="field field--amount" id="${amtId(kind, 'discount')}" type="number" min="0" step="0.01" inputmode="decimal"
-                placeholder="0,00" value="${st.discount > 0 ? st.discount.toFixed(2) : ''}" ${oninput}
-                title="Valor abatido do total a pagar"></div>`)}
-        ${kvRow('Total a pagar', `<strong id="${amtId(kind, 'total')}">—</strong>`, 'adm-total-row')}
-        <div class="detail-list-item adm-msg-row">
-            <span class="detail-list-label"><span class="adm-amount-msg" id="${amtId(kind, 'msg')}" role="status" aria-live="polite"></span></span>
-            <span class="detail-list-value adm-row-actions row-wrap row-wrap--end">
-                <button type="button" class="action-btn btn-primary btn-xs" onclick="amtSave('${o.id}', '${kind}', this)">Salvar valor</button>
-            </span>
-        </div>
-    </div>`;
-}
-
-function buildOrderDetail(o) {
-    const now    = new Date();
-    const items  = o.items || [];
-    const total  = items.length;
-    const active = items.filter(it =>
-        it.link && !it.link.disabled && (!it.link.expiresAt || new Date(it.link.expiresAt) > now)
-    ).length;
-
-    const itemsHtml = items.map((item, idx) => {
-        const link     = item.link;
-        const adminUrl = link ? (link.proxyUrl || '#') : null;
-        const expired  = link && link.expiresAt && new Date(link.expiresAt) < now;
-        const disabled = link?.disabled;
-        const url      = link ? (link.url || '#') : null;
-        const expText  = !link ? '' : (link.expiresAt
-            ? (expired ? 'Expirado' : '') + ' ' + new Date(link.expiresAt).toLocaleString('pt-BR')
-            : '∞ Sem expiração');
-
-        const linkRow = link
-            ? `<div class="adm-item-link-row">
-                <span class="adm-item-link-exp ${expired?'expired':''}">${expText}</span>
-                ${disabled ? '<span class="status-pill status-pill--off text-xs"><i></i>OFF</span>' : ''}
-                ${adminUrl ? `<a href="${adminUrl}" class="action-btn btn-xs adm-btn-warning">
-                    Download
-                </a>` : ''}
-                <button type="button" class="action-btn btn-xs ${disabled?'adm-btn-success':'adm-btn-warning'}"
-                    onclick="toggleItemLink('${o.id}',${idx},${disabled ? 'true' : 'false'})">
-                    ${disabled ? 'Ligar' : 'Pausar'}
-                </button>
-                <button type="button" class="action-btn btn-danger btn-xs" aria-label="Remover link" onclick="removeItemLink('${o.id}',${idx})">✕</button>
-               </div>`
-            : `<div class="adm-item-no-link">Sem link</div>`;
-
-        return `
-        <div class="adm-item" id="adm-item-${idx}">
-            <div class="adm-item-header">
-                <div>
-                    <div class="adm-item-label">${item.id
-                        ? `<button type="button" class="adm-item-name" title="Ver detalhes do jogo" onclick="openItemDetails(${idx})">${esc(item.label)}</button>`
-                        : esc(item.label)}${item.station ? ' · ' + esc(item.station) : ''}</div>
-                    <div class="adm-item-meta">${esc(item.meta||'')}${item.date?' · '+esc(item.date):''}</div>
-                </div>
-                <div>
-                    ${linkRow}
-                </div>
-            </div>
-            <div class="adm-item-fields">
-                <input class="field" id="lnk-url-${idx}" placeholder="https://..." aria-label="URL do link" value="${esc(link?.url||'')}">
-                <select class="field field--end-aligned field--select" id="lnk-expiry-${idx}" aria-label="Expiração">
-                    ${link?.expiresAt ? '<option value="keep" selected>Manter atual</option>' : ''}
-                    <option value="0" ${link?.expiresAt ? '' : 'selected'}>Sem expiração</option>
-                    <option value="168">7 dias</option>
-                    <option value="360">15 dias</option>
-                    <option value="720">30 dias</option>
-                    <option value="1440">60 dias</option>
-                    <option value="2160">90 dias</option>
-                </select>
-                <button type="button" class="action-btn btn-primary btn-xs" onclick="saveItemLink('${o.id}',${idx}, this)">Salvar link</button>
-            </div>
-        </div>`;
-    }).join('') || `<div class="text-secondary text-mdm">Nenhum item.</div>`;
-
-    const bulkHtml = total > 0 ? `
-        <div class="adm-links-bulk">
-            <div class="adm-links-bulk-info">
-                <strong class="${active>0?'text-success':'text-error'}">${active}</strong>
-                de ${total} link(s) ativo(s)
-            </div>
-            <div class="adm-bulk-actions row-wrap row-wrap--loose">
-                <button type="button" class="action-btn btn-xs adm-btn-warning" onclick="disableAllLinks('${o.id}')">Desativar todos</button>
-                <button type="button" class="action-btn btn-xs adm-btn-success" onclick="toggleActivatePanel()">Ativar todos...</button>
-            </div>
-        </div>
-        <div class="adm-expiry-inline" id="activate-panel">
-            <label>Novo prazo:</label>
-            <select class="field" id="activate-expiry">
-                <option value="168">7 dias</option>
-                <option value="360">15 dias</option>
-                <option value="720" selected>30 dias</option>
-                <option value="1440">60 dias</option>
-                <option value="2160">90 dias</option>
-                <option value="0">Sem expiração</option>
-            </select>
-            <button type="button" class="action-btn adm-btn-success" onclick="activateAllLinks('${o.id}')">Confirmar</button>
-            <button type="button" class="action-btn btn-ghost" onclick="toggleActivatePanel()">Cancelar</button>
-        </div>` : '';
-
-    // ── Pagamento ──
-    const granted  = !!o.paymentAccessGranted;
-    const external = !!o.paymentExternal;
-    const ep       = o.externalPayment || null;
-    const autoPaid = ep?.recordedBy === 'paypal:auto';   // identificado automaticamente → sem formulário manual
-    const due      = o.externalDueEffective || null;   // valor aplicado (personalizado ou padrão) — pré-preenche o registro
-    amtLoadState(o);
-    const toLocalInput = iso => {
-        const d = iso ? new Date(iso) : new Date();
-        d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-        return d.toISOString().slice(0, 16);
-    };
-
-    // Registro manual do pagamento externo (PayPal)
-    const recordHtml = `
-                    <div class="adm-sub-title">Pagamento externo (PayPal)</div>
-                    <div class="detail-list mb-4">
-                        <div class="detail-list-item">
-                            <span class="detail-list-label">Status</span>
-                            <span class="detail-list-value">
-                                ${ep ? `<span class="status-pill status-pill--success"><i></i>Pago</span>` : `<span class="status-pill status-pill--waiting"><i></i>Aguardando registro</span>`}
-                            </span>
-                        </div>
-                        <div class="detail-list-item">
-                            <span class="detail-list-label">Moeda</span>
-                            <span class="detail-list-value">
-                                <input class="field field--amount" id="ext-currency" list="ext-currencies" maxlength="3"
-                                    placeholder="USD" value="${esc(ep?.currency || due?.currency || '')}" autocomplete="off"
-                                    style="text-transform:uppercase">
-                            </span>
-                        </div>
-                        <div class="detail-list-item">
-                            <span class="detail-list-label">Valor recebido</span>
-                            <span class="detail-list-value">
-                                <input class="field field--amount" id="ext-amount" type="number" min="0" step="0.01"
-                                    inputmode="decimal" placeholder="0,00" value="${ep ? esc(String(ep.amount)) : (due ? esc(String(due.amount)) : '')}">
-                            </span>
-                        </div>
-                        <div class="detail-list-item">
-                            <span class="detail-list-label">Data e hora do pagamento</span>
-                            <span class="detail-list-value">
-                                <input class="field field--amount" id="ext-paid-at" type="datetime-local"
-                                    style="width:auto" value="${toLocalInput(ep?.paidAt)}">
-                            </span>
-                        </div>
-                        <div class="detail-list-item">
-                            <span class="detail-list-label">ID da transação (opcional)</span>
-                            <span class="detail-list-value">
-                                <input class="field field--amount" id="ext-ref" type="text" maxlength="100"
-                                    style="width:180px" value="${esc(ep?.reference || '')}">
-                            </span>
-                        </div>
-                        ${ep ? `
-                        <div class="detail-list-item">
-                            <span class="detail-list-label text-tertiary">Registrado em</span>
-                            <span class="detail-list-value text-xs text-secondary">
-                                ${new Date(ep.recordedAt).toLocaleString('pt-BR')}${ep.recordedBy ? ' · ' + esc(ep.recordedBy) : ''}
-                            </span>
-                        </div>` : ''}
-                        <div class="detail-list-item adm-msg-row">
-                            <span class="detail-list-label">
-                                <span class="adm-amount-msg" id="ext-msg-${o.id}" role="status" aria-live="polite"></span>
-                            </span>
-                            <span class="detail-list-value adm-row-actions row-wrap row-wrap--end">
-                                ${ep ? `<button type="button" class="action-btn btn-danger btn-xs"
-                                    onclick="clearExternalPayment('${o.id}', this)">Remover registro</button>` : ''}
-                                <button type="button" class="action-btn btn-primary btn-xs"
-                                    onclick="saveExternalPayment('${o.id}', this)">${ep ? 'Atualizar pagamento' : 'Registrar pagamento'}</button>
-                            </span>
-                        </div>
-                    </div>
-`;
-
-    // Coluna 1: formas de pagamento e o que já foi pago
-    const paymentHtml = `
-    <div class="adm-sec">
-        <div class="block-title">Pagamento</div>
-        <div class="adm-payment-section">
-            <div class="detail-list">
-                ${toggleRow({ key: 'access-grant', id: o.id, label: 'Acesso manual', on: granted, onText: 'Liberado', offText: 'Requer pagamento',
-                    handler: 'toggleAccessGrant', title: 'Liberar acesso sem exigir pagamento' })}
-                ${toggleRow({ key: 'external', id: o.id, label: 'Pagamento externo (PayPal)', on: external, onText: 'Ativo', offText: 'Desativado',
-                    handler: 'toggleExternal', title: 'O pagamento é feito fora da integração (PayPal) e registrado manualmente' })}
-            </div>
-            <div id="ext-block-${o.id}" class="${external ? '' : 'is-hidden'}">${autoPaid ? '' : recordHtml}</div>
-            ${buildPaymentData(o)}
-        </div>
-    </div>`;
-
-    // Coluna 2: valor cobrado. Mesmos campos (valor, desconto, total) para Pix e PayPal.
-    const amountHtml = `
-    <div class="adm-sec">
-        <div class="block-title">Valor do pedido</div>
-        <div id="order-access-note-${o.id}" class="adm-access-note ${granted ? '' : 'is-hidden'}">
-            Acesso liberado sem cobrança: nenhum valor será exigido neste pedido.
-        </div>
-        <div id="order-amount-block-${o.id}" class="${(granted || external) ? 'is-hidden' : ''}">${amountBlockHtml(o, 'pix')}</div>
-        <div id="ext-due-block-${o.id}" class="${external ? '' : 'is-hidden'}">${amountBlockHtml(o, 'ext')}</div>
-    </div>`;
-
-    return `
-    <div class="adm-editor-body-grid">
-    <div class="adm-col">
-    <div class="adm-sec">
-        <div class="block-title">Usuário e status</div>
-        <div>
-            <div class="detail-list">
-                <div class="detail-list-item">
-                    <span class="detail-list-label">Nome</span>
-                    <span class="detail-list-value">${esc(o.user?.name||'—')}</span>
-                </div>
-                <div class="detail-list-item">
-                    <span class="detail-list-label">E-mail</span>
-                    <span class="detail-list-value">${esc(o.user?.email||'—')}</span>
-                </div>
-                <div class="detail-list-item">
-                    <span class="detail-list-label">Contato</span>
-                    <span class="detail-list-value">${esc(o.contact?.channel||'—')}: ${esc(o.contact?.value||'')}</span>
-                </div>
-                <div class="detail-list-item">
-                    <span class="detail-list-label">Status</span>
-                    <span class="detail-list-value">
-                        <select id="order-status-sel" class="field field--end-aligned field--select">
-                            ${['pending','processing','ready','completed','expired','cancelled'].map(s =>
-                                `<option value="${s}" ${o.status===s?'selected':''}>${statusLabel(s)}</option>`).join('')}
-                        </select>
-                    </span>
-                </div>
-                ${o.notes ? `<div class="detail-list-item">
-                    <span class="detail-list-label">Obs</span>
-                    <span class="detail-list-value">${esc(o.notes)}</span>
-                </div>` : ''}
-            </div>
-        </div>
-    </div>
-
-    ${paymentHtml}
-    </div>
-    <div class="adm-col">
-    ${amountHtml}
-    </div>
-    </div>
-
-    <div class="adm-sec">
-        <div class="block-title">Itens e links <span class="counter">${total}</span></div>
-        ${bulkHtml}
-        <div class="adm-items-list">${itemsHtml}</div>
-    </div>
-
-    <div class="adm-editor-actions">
-        <button type="button" class="action-btn btn-ghost" onclick="closeOrder()">Voltar</button>
-        <button type="button" class="action-btn btn-primary" onclick="saveStatus('${o.id}', this)">Salvar status</button>
-    </div>`;
-}
-
-// ── Valor do pedido (Pix/Mercado Pago e PayPal) ───────────────────────────
-let admCurrentOrder = null;
-const notify = (message, type = 'error') => Utils.showNotification(message, type);
-
-function amtMsg(kind, text, cls = '') {
-    const el = amtEl(kind, 'msg');
-    if (!el) return;
-    el.textContent = text;
-    el.className = 'adm-amount-msg' + (cls ? ' ' + cls : '');
-}
-
-// Busca o valor base e a taxa configurados e calcula o valor padrão (base × itens)
-async function amtInit(order, kind) {
-    const c = AMT[kind], st = amtState[kind];
-    const defEl = amtEl(kind, 'default');
-    if (!defEl) return;
-    try {
-        const email = (order.user?.email || '').trim().toLowerCase();
-        const [res, upData] = await Promise.all([
-            admFetch(`${ADM_CFG.paymentsBase}/admin/${c.settings}`),
-            email ? admFetch(`${ADM_CFG.paymentsBase}/admin/user-pricing/${encodeURIComponent(email)}`).then(r => r.ok ? r.json() : null).catch(() => null) : null
-        ]);
-        const data = await res.json();
-        // valores padrão do usuário (Valores por usuário) sobrepõem o valor base e a moeda globais
-        const up = upData?.pricing?.[kind === 'pix' ? 'mp' : 'paypal'] || null;
-        const userBase = parseFloat(up?.base_amount) || 0;
-        // o desconto do usuário é por item: no pedido vale desconto × quantidade de itens
-        const userDisc = Math.round((parseFloat(up?.discount) || 0) * ((order.items || []).length || 1) * 100) / 100;
-        const base = userBase > 0 ? userBase : (parseFloat(data.base_amount) || 0);
-        const fee  = parseFloat(data.fee_percent)  || 0;
-        st.userDefault = !!(userBase > 0 || userDisc > 0 || (c.editCur && up?.currency));
-        if (!st.discountSaved && st.saved === null && userDisc > 0) {
-            st.discount = userDisc;
-            const discInput = amtEl(kind, 'discount');
-            if (discInput) discInput.value = userDisc.toFixed(2);
-        }
-        if (c.editCur) {
-            st.defCur = up?.currency || data.currency || 'USD';
-            const curInput = amtEl(kind, 'cur');
-            if (st.saved === null && curInput) curInput.value = st.defCur;
-        }
-        const n = (order.items || []).length || 1;
-        if (base <= 0) {
-            defEl.textContent = 'não configurado'; st.def = null;
-        } else {
-            st.def = grossFrom(base * n, fee);
-            defEl.textContent = extMoney(st.def, st.defCur) + (st.userDefault ? ' · valor do usuário' : '');
-            const input = amtEl(kind, 'amount');
-            if (st.saved === null && input) input.value = st.def.toFixed(2);   // pré-preenche com o padrão
-        }
-    } catch {
-        defEl.textContent = '—';
-    }
-    amtRender(kind);
-}
-
-// Mostra SEMPRE qual valor está valendo, o total já com desconto e se há alteração não salva.
-function amtRender(kind) {
-    const c = AMT[kind], st = amtState[kind];
-    const appliedEl = amtEl(kind, 'applied');
-    if (!appliedEl) return;
-    const cur   = amtCur(kind);
-    const curOk = !c.editCur || AMT_CUR_RE.test(cur);
-    if (c.editCur && curOk) { const dp = amtEl(kind, 'discprefix'); if (dp) dp.textContent = cur; }
-
-    const typed     = amtNum(kind, 'amount');
-    const disc      = amtNum(kind, 'discount') || 0;
-    const effective = st.saved ?? st.def;
-    const effCur    = st.saved !== null ? (st.savedCur || st.defCur) : st.defCur;
-    const hasTyped  = typed !== null && !isNaN(typed);
-    const base      = hasTyped ? typed : effective;
-    const money     = v => extMoney(v, curOk ? cur : effCur);
-    const total     = base === null ? null : Math.max(0, base - disc);
-
-    const totalEl = amtEl(kind, 'total');
-    if (totalEl) totalEl.textContent = total === null ? '—' : money(total);
-
-    const dirty = (hasTyped && (effective === null || amtFix(typed) !== amtFix(effective)))
-               || (c.editCur && curOk && cur !== effCur)
-               || amtFix(disc) !== amtFix(st.discount);
-    let pill, hint = '';
-    if (!curOk) {
-        pill = `<span class="status-pill status-pill--error"><i></i>Moeda inválida</span>`;
-        hint = 'Use o código ISO de 3 letras (ex.: USD, EUR, BRL)';
-    } else if (base !== null && disc > base) {
-        pill = `<span class="status-pill status-pill--error"><i></i>Desconto maior que o valor</span>`;
-    } else if (dirty && base !== null) {
-        pill = `<span class="status-pill status-pill--waiting"><i></i>Alteração não salva · ${money(total)}</span>`;
-        if (c.editCur && cur !== effCur) hint = 'Moeda alterada — o valor não é convertido automaticamente';
-    } else if (st.saved !== null) {
-        pill = `<span class="status-pill status-pill--success"><i></i>Salvo · ${money(Math.max(0, st.saved - st.discount))}</span>`;
-        hint = 'Valor personalizado' + (st.discount > 0 ? ` · desconto de ${money(st.discount)}` : '');
-    } else if (st.def !== null && st.def > 0) {
-        pill = `<span class="status-pill"><i></i>Padrão · ${money(Math.max(0, st.def - st.discount))}</span>`;
-        hint = st.userDefault ? 'Valores padrão deste usuário (Valores por usuário)' : 'Nenhum valor personalizado salvo';
-    } else {
-        pill = `<span class="status-pill status-pill--error"><i></i>Nenhum valor definido</span>`;
-        hint = `Configure o valor base em ${c.hintBase}`;
-    }
-    appliedEl.innerHTML = pill + (hint ? `<span class="text-xs text-tertiary">${hint}</span>` : '');
-}
-
-// Grava valor + desconto. Pix: paymentAmount/paymentDiscount. PayPal: externalDue {amount, currency, discount}
-// (valor personalizado vazio e sem desconto no PayPal = volta ao padrão).
-async function amtSave(orderId, kind, btn) {
-    const c = AMT[kind], st = amtState[kind];
-    const cur = amtCur(kind);
-    amtMsg(kind, '');
-    if (c.editCur && !AMT_CUR_RE.test(cur)) return amtMsg(kind, 'Moeda inválida: use o código ISO de 3 letras (ex.: USD, EUR, BRL).', 'err');
-
-    const discRaw = amtNum(kind, 'discount');
-    const disc = discRaw === null ? 0 : discRaw;
-    if (isNaN(disc) || disc < 0) return amtMsg(kind, 'Informe um desconto válido (0 ou maior).', 'err');
-
-    let amount = amtNum(kind, 'amount');
-    const reset = c.editCur && amount === null && disc === 0;
-    if (!reset) {
-        if (amount === null && c.editCur && st.def !== null) amount = st.def;
-        if (amount === null || isNaN(amount) || amount < 0 || (!c.allowZero && amount <= 0))
-            return amtMsg(kind, c.allowZero ? 'Informe um valor válido (0 ou maior).' : 'Informe um valor maior que zero.', 'err');
-        if (disc > amount) return amtMsg(kind, 'O desconto não pode ser maior que o valor.', 'err');
-    }
-    const body = kind === 'pix'
-        ? { paymentAmount: amount, paymentDiscount: disc }
-        : { externalDue: reset ? null : { amount, currency: cur, discount: disc } };
-
-    const label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Salvando...';
-    try {
-        const r = await putOrder(orderId, body);
-        if (!r.ok) return amtMsg(kind, r.data.error || `Não foi possível salvar (HTTP ${r.status}).`, 'err');
-        notify(reset ? 'Voltou ao valor padrão.' : `Valor salvo: ${extMoney(Math.max(0, amount - disc), cur)}`, 'success');
-        if (kind === 'pix') {
-            st.saved = amount; st.discount = disc;
-            amtRender(kind);
-            amtMsg(kind, `Valor salvo: ${extMoney(Math.max(0, amount - disc), cur)}`, 'ok');
-        } else {
-            openOrder(orderId);
-        }
-        loadOrders();
-    } catch (e) {
-        amtMsg(kind, 'Falha de conexão: ' + e.message, 'err');
-    } finally {
-        btn.disabled = false; btn.textContent = label;
-    }
-}
-
-// ── Operações de link ─────────────────────────────────────────────────────
-async function saveItemLink(orderId, itemIdx, btn) {
-    const url    = document.getElementById(`lnk-url-${itemIdx}`)?.value.trim();
-    const gdriveEl = document.getElementById(`lnk-gdrive-${itemIdx}`);
-    const gdrive = gdriveEl?.value.trim();
-    const expSel = document.getElementById(`lnk-expiry-${itemIdx}`)?.value ?? '0';
-    if (!url && !gdrive) { notify('Informe a URL ou o ID do arquivo no Google Drive.', 'warning'); return; }
-
-    // Expiração é independente do estado ligado/pausado: "Sem expiração" (0) = link que não vence, NÃO desativado.
-    // O estado (disabled) nunca é enviado aqui; só o botão Pausar/Ligar muda isso.
-    const body = { url: url||null };
-    if (gdriveEl) body.gdrive_id = gdrive||null;                       // sem campo na tela, preserva o existente
-    if (expSel !== 'keep') body.expiry_hours = Math.max(0, parseInt(expSel) || 0);   // 0 = sem expiração
-    btn.disabled = true; btn.textContent = 'Salvando...';
-    const res = await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}/item/${itemIdx}/link`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-    });
-    const data = await res.json();
-    if (data.success) { notify('Link salvo.', 'success'); openOrder(orderId); loadOrders(); }
-    else { notify(data.error || 'Erro ao salvar o link.'); btn.disabled = false; btn.textContent = 'Salvar link'; }
-}
-
-// enable = estado DESEJADO (true = ligar/ativar o compartilhamento, false = pausar)
-async function toggleItemLink(orderId, itemIdx, enable) {
-    const res = await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}/item/${itemIdx}/link`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ disabled: !enable }),
-    });
-    if (!res.ok) { const d = await res.json().catch(() => ({})); notify(d.error || `Erro ao ${enable ? 'ligar' : 'pausar'} o link.`); return; }
-    openOrder(orderId); loadOrders();
-}
-
-async function removeItemLink(orderId, itemIdx) {
-    if (!confirm('Remover o link deste item?')) return;
-    await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}/item/${itemIdx}/link`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ remove: true }),
-    });
-    openOrder(orderId); loadOrders();
-}
-
-function toggleActivatePanel() { document.getElementById('activate-panel').classList.toggle('open'); }
-
-async function disableAllLinks(orderId) {
-    if (!confirm('Desativar todos os links?')) return;
-    await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}/links/disable-all`, {
-        method: 'PUT',
-    });
-    openOrder(orderId); loadOrders();
-}
-
-async function activateAllLinks(orderId) {
-    const hours = parseInt(document.getElementById('activate-expiry').value);
-    await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}/links/activate-all`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ expiry_hours: hours || null }),
-    });
-    openOrder(orderId); loadOrders();
-}
-
-async function saveStatus(id, btn) {
-    const status = document.getElementById('order-status-sel').value;
-    btn.disabled = true;
-    try {
-        const res = await admFetch(`${ADM_CFG.apiBase}/orders/${id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ status }),
-        });
-        if (!res.ok) { const d = await res.json().catch(() => ({})); notify(d.error || `Erro ao salvar o status (HTTP ${res.status}).`); return; }
-        notify('Status salvo.', 'success');
-        closeOrder(); loadOrders();
-    } catch (e) {
-        notify('Falha de conexão: ' + e.message);
-    } finally {
-        btn.disabled = false;
-    }
-}
-
-async function deleteOrder(id) {
-    if (!confirm(`Apagar permanentemente o pedido ${id}?`)) return;
-    await admFetch(`${ADM_CFG.apiBase}/orders/${id}`, {
-        method: 'DELETE',
-    });
-    loadOrders();
-}
-
-// ── Configurações do PayPal (credenciais por ambiente + modo ativo) ───────
-// O Client Secret só SAI daqui: o servidor nunca o devolve (só "configurado" e IDs mascarados).
-let admPp = null;   // última visão pública devolvida pelo servidor
-
-function ppSetMsg(id, text, kind = '') {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = text;
-    el.className = 'adm-amount-msg' + (kind ? ' ' + kind : '');
-}
-async function ppRequest(method, path, body) {
-    const res  = await admFetch(`${ADM_CFG.paymentsBase}${path}`, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: body ? JSON.stringify(body) : undefined,
-    });
-    const data = await res.json().catch(() => ({}));
-    return { res, data };
-}
-
-function renderPaypalSettings(d) {
-    admPp = d;
-    const live = d.mode === 'live';
-    document.getElementById('pp-mode-pill').innerHTML =
-        `<span class="status-pill status-pill--${live ? 'success' : 'waiting'}"><i></i>${live ? 'LIVE' : 'SANDBOX'}</span>`;
-    for (const m of ['sandbox', 'live']) {
-        const btn = document.getElementById(`pp-mode-${m}`);
-        const on  = d.mode === m;
-        btn.className = 'action-btn btn-xs ' + (on ? 'btn-primary' : 'btn-ghost');
-        btn.disabled  = on;
-        btn.title     = on ? 'Ambiente em operação' : (d[m].configured ? `Ativar ${m}` : `Configure as credenciais ${m} primeiro`);
-
-        const v = d[m];
-        const dot = document.getElementById(`pp-dot-${m}`);
-        dot.className = 'mp-status-dot ' + (v.configured ? 'ok' : 'err');
-        dot.title     = v.configured ? 'Configurado' : 'Não configurado';
-        // Campos de credencial NUNCA são preenchidos com valores do servidor — só placeholders.
-        const idEl = document.getElementById(`pp-${m}-client-id`);
-        const scEl = document.getElementById(`pp-${m}-secret`);
-        const whEl = document.getElementById(`pp-${m}-webhook`);
-        idEl.value = ''; scEl.value = ''; whEl.value = '';
-        idEl.placeholder = v.configured ? `${v.client_id_masked} (configurado)` : 'Client ID';
-        scEl.placeholder = v.configured ? '••••••• (configurado)' : 'Client Secret';
-        whEl.placeholder = v.webhook_id_set ? `${v.webhook_id_masked} (definido)` : `Webhook ID (${m})`;
-    }
-    const site = document.getElementById('pp-site-url');
-    site.value       = d.site_url || '';
-    site.placeholder = location.origin;
-    document.getElementById('pp-webhook-url').textContent = d.webhook_url || '—';
-    document.getElementById('pp-updated').textContent =
-        d.updated_at ? `${new Date(d.updated_at).toLocaleString('pt-BR')} · ${d.updated_by || ''}` : '—';
-}
-
-async function loadPaypalSettings() {
-    try {
-        const { res, data } = await ppRequest('GET', '/admin/paypal-settings');
-        if (!res.ok) return ppSetMsg('pp-msg', data.error || `Erro (HTTP ${res.status})`, 'err');
-        renderPaypalSettings(data);
-    } catch (e) {
-        ppSetMsg('pp-msg', 'Falha de conexão: ' + e.message, 'err');
-    }
-}
-
-async function savePaypalSite() {
-    const site = document.getElementById('pp-site-url').value.trim() || location.origin;
-    ppSetMsg('pp-msg', '');
-    try {
-        const { res, data } = await ppRequest('PUT', '/admin/paypal-settings', { site_url: site });
-        if (!res.ok) return ppSetMsg('pp-msg', data.error || `Erro (HTTP ${res.status})`, 'err');
-        renderPaypalSettings(data);
-        ppSetMsg('pp-msg', data.unchanged ? 'Nada a alterar.' : 'URL salva.', 'ok');
-    } catch (e) { ppSetMsg('pp-msg', 'Falha de conexão: ' + e.message, 'err'); }
-}
-
-async function savePaypalEnv(mode) {
-    const id = document.getElementById(`pp-${mode}-client-id`).value.trim();
-    const sc = document.getElementById(`pp-${mode}-secret`).value.trim();
-    const wh = document.getElementById(`pp-${mode}-webhook`).value.trim();
-    const msg = `pp-${mode}-msg`;
-    const env = {};
-    if (id) env.client_id     = id;
-    if (sc) env.client_secret = sc;
-    if (wh) env.webhook_id    = wh;
-    if (!Object.keys(env).length) return ppSetMsg(msg, 'Preencha algum campo para salvar.', 'err');
-
-    ppSetMsg(msg, sc ? 'Validando no PayPal...' : 'Salvando...');
-    try {
-        const { res, data } = await ppRequest('PUT', '/admin/paypal-settings', { [mode]: env });
-        if (!res.ok) return ppSetMsg(msg, data.error || `Erro (HTTP ${res.status})`, 'err');
-        renderPaypalSettings(data);                       // também limpa os campos (inclusive o secret)
-        ppSetMsg(msg, data.unchanged ? 'Nada a alterar.' : (sc ? 'Salvo — credenciais validadas no PayPal.' : 'Salvo.'), 'ok');
-    } catch (e) { ppSetMsg(msg, 'Falha de conexão: ' + e.message, 'err'); }
-}
-
-async function removePaypalEnv(mode) {
-    if (!admPp?.[mode]?.configured) return ppSetMsg(`pp-${mode}-msg`, 'Nada configurado neste ambiente.', 'err');
-    if (admPp.mode === mode) return ppSetMsg(`pp-${mode}-msg`, 'Este é o ambiente ativo: alterne para o outro antes de remover.', 'err');
-    if (!confirm(`Remover as credenciais do PayPal (${mode})?`)) return;
-    try {
-        const { res, data } = await ppRequest('PUT', '/admin/paypal-settings', { [mode]: { remove: true } });
-        if (!res.ok) return ppSetMsg(`pp-${mode}-msg`, data.error || `Erro (HTTP ${res.status})`, 'err');
-        renderPaypalSettings(data);
-        ppSetMsg(`pp-${mode}-msg`, 'Credenciais removidas.', 'ok');
-    } catch (e) { ppSetMsg(`pp-${mode}-msg`, 'Falha de conexão: ' + e.message, 'err'); }
-}
-
-async function testPaypal(mode) {
-    const msg = `pp-${mode}-msg`;
-    ppSetMsg(msg, 'Testando...');
-    try {
-        const { res, data } = await ppRequest('POST', '/admin/paypal-settings/test', { mode });
-        if (!res.ok) return ppSetMsg(msg, data.error || `Erro (HTTP ${res.status})`, 'err');
-        if (!data.ok) return ppSetMsg(msg, '⚠ ' + data.error, 'err');
-        const parts = ['✓ Credenciais aceitas pelo PayPal'];
-        if (data.webhook === 'ok') {
-            parts.push(data.missing_events?.length ? `⚠ webhook sem os eventos: ${data.missing_events.join(', ')}` : '✓ webhook encontrado');
-        } else if (data.webhook === 'not_found') {
-            parts.push(`⚠ Webhook ID não existe no ambiente ${mode} (foi criado no app/ambiente certo?)`);
-        } else {
-            parts.push('⚠ sem Webhook ID: o pagamento só é confirmado se o usuário voltar à página');
-        }
-        ppSetMsg(msg, parts.join(' · '), data.webhook === 'ok' && !data.missing_events?.length ? 'ok' : 'err');
-    } catch (e) { ppSetMsg(msg, 'Falha de conexão: ' + e.message, 'err'); }
-}
-
-async function setPaypalMode(mode) {
-    if (!admPp || admPp.mode === mode) return;
-    if (!admPp[mode].configured) return ppSetMsg('pp-msg', `Configure e salve as credenciais ${mode} antes de ativar.`, 'err');
-    const body = { mode };
-    if (mode === 'live') {
-        if (!confirm('ATIVAR O MODO LIVE?\n\nA partir de agora os pagamentos serão REAIS, com as credenciais de produção.')) return;
-        if ((prompt('Digite LIVE para confirmar:') || '').trim().toUpperCase() !== 'LIVE') return ppSetMsg('pp-msg', 'Ativação cancelada.', 'err');
-        body.confirm_live = true;
-    } else if (!confirm('Voltar para o modo SANDBOX? Novos pagamentos deixarão de ser reais.')) return;
-    try {
-        const { res, data } = await ppRequest('PUT', '/admin/paypal-settings', body);
-        if (!res.ok) return ppSetMsg('pp-msg', data.error || `Erro (HTTP ${res.status})`, 'err');
-        renderPaypalSettings(data);
-        ppSetMsg('pp-msg', `Ambiente ativo: ${mode}. Pagamentos já iniciados continuam no ambiente em que foram criados.`, 'ok');
-    } catch (e) { ppSetMsg('pp-msg', 'Falha de conexão: ' + e.message, 'err'); }
-}
-
-// ── Configurações do Mercado Pago ─────────────────────────────────────────
-async function loadMpSettings() {
-    try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/payment-settings`, {
-        });
-        const data = await res.json();
-
-        document.getElementById('mp-base-amount').value  = data.base_amount || '';
-        document.getElementById('mp-fee-percent').value  = data.fee_percent || '';
-        document.getElementById('mp-public-key').value   = data.mp_public_key || '';
-        // Access token não retorna (segredo); deixa placeholder indicativo
-        document.getElementById('mp-access-token').placeholder = data.mp_configured ? '••••••• (configurado)' : 'APP_USR-...';
-
-        const dot = document.getElementById('mp-status-dot');
-        dot.className = 'mp-status-dot ' + (data.mp_configured ? 'ok' : 'err');
-        dot.title     = data.mp_configured ? 'Configurado' : 'Não configurado';
-
-        recalcSettingsTotal('mp');
-    } catch(e) {
-        console.error('[loadMpSettings]', e);
-    }
-}
-
-async function saveMpSettings() {
-    const body = {};
-    const at = document.getElementById('mp-access-token').value.trim();
-    const pk = document.getElementById('mp-public-key').value.trim();
-    const ba = document.getElementById('mp-base-amount').value;
-    const fp = document.getElementById('mp-fee-percent').value;
-
-    if (at) body.mp_access_token = at;
-    if (pk) body.mp_public_key   = pk;
-    if (ba !== '') body.base_amount = parseFloat(ba);
-    if (fp !== '') body.fee_percent = parseFloat(fp);
-
-    const msg = document.getElementById('mp-save-msg');
-    msg.classList.add('is-hidden');
-
-    try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/payment-settings`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-            msg.classList.remove('is-hidden');
-            msg.innerHTML = `<span class="status-pill status-pill--success"><i></i>Configurações salvas. Valor total: R$ ${(data.total_amount||0).toFixed(2).replace('.',',')}</span>`;
-            document.getElementById('mp-access-token').value = '';
-            loadMpSettings();
-        } else {
-            msg.classList.remove('is-hidden');
-            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ Erro: ${esc(data.error||'desconhecido')}</span>`;
-        }
-    } catch(e) {
-        msg.classList.remove('is-hidden');
-        msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ ${esc(e.message)}</span>`;
-    }
-}
-
-// Total (valor base com a taxa embutida) das configurações: p = 'mp' (Pix) ou 'ext' (PayPal)
-function recalcSettingsTotal(p) {
-    const val  = id => document.getElementById(id)?.value || '';
-    const base = parseFloat(val(`${p}-base-amount`)) || 0;
-    const fee  = parseFloat(val(`${p}-fee-percent`)) || 0;
-    const cur  = p === 'ext' ? (val('ext-currency-setting').trim().toUpperCase() || 'USD') : 'BRL';
-    const pre  = document.getElementById('ext-base-prefix');
-    if (p === 'ext' && pre) pre.textContent = cur;
-    const el = document.getElementById(`${p}-total-preview`);
-    if (!el) return;
-    el.textContent = base <= 0 ? '—' : extMoney(grossFrom(base, fee), AMT_CUR_RE.test(cur) ? cur : 'USD');
-}
-
-// ── Health check ──────────────────────────────────────────────────────────
-async function checkHealth() {
-    const statusEl = document.getElementById('mp-health-status');
-    const subEl    = document.getElementById('mp-health-sub');
-    statusEl.textContent = 'Verificando...';
-    subEl.textContent    = '';
-    try {
-        const res  = await fetch(`${ADM_CFG.paymentsBase}/health`);
-        const data = await res.json();
-        statusEl.textContent = res.ok ? 'Worker online' : '⚠ Worker com erro';
-        subEl.textContent    = `MP: ${data.mercadopago} · PayPal: ${data.paypal} · ${data.timestamp ? new Date(data.timestamp).toLocaleString('pt-BR') : ''}`;
-        document.getElementById('mp-health-card').style.borderColor = res.ok ? 'var(--success-color)' : 'var(--error-color)';
-    } catch(e) {
-        statusEl.textContent = 'Worker inacessível';
-        subEl.textContent    = e.message;
-        document.getElementById('mp-health-card').style.borderColor = 'var(--error-color)';
-    }
-}
-
-// ── Toggle de acesso manual ───────────────────────────────────────────────
-function applyAccessGrantUI(orderId, toggleEl, granted) {
-    toggleEl.classList.toggle('on', granted);
-    toggleEl.setAttribute('aria-checked', String(granted));
-    const labelEl = document.getElementById(`access-grant-label-${orderId}`);
-    if (labelEl) labelEl.textContent = granted ? 'Liberado' : 'Requer pagamento';
-    // Liberado: nenhuma informação de valor faz sentido, então some.
-    const ext = document.getElementById(`external-toggle-${orderId}`)?.classList.contains('on');
-    document.getElementById(`order-amount-block-${orderId}`)?.classList.toggle('is-hidden', granted || !!ext);
-    document.getElementById(`order-access-note-${orderId}`)?.classList.toggle('is-hidden', !granted);
-}
-
-async function toggleAccessGrant(orderId, toggleEl) {
-    const wasOn  = toggleEl.classList.contains('on');
-    const newVal = !wasOn;
-    applyAccessGrantUI(orderId, toggleEl, newVal);   // feedback imediato
-    toggleEl.disabled = true;
-
-    try {
-        const res = await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ paymentAccessGranted: newVal }),
-        });
-        const d = await res.json().catch(() => ({}));
-        if (!res.ok) {
-            applyAccessGrantUI(orderId, toggleEl, wasOn);   // reverte
-            notify('Erro ao salvar o acesso: ' + (d.error || `HTTP ${res.status}`));
-        } else {
-            notify(newVal ? 'Acesso liberado sem pagamento.' : 'Pagamento voltou a ser exigido.', 'success');
-            loadOrders();
-        }
-    } catch (e) {
-        applyAccessGrantUI(orderId, toggleEl, wasOn);
-        notify('Falha de conexão: ' + e.message);
-    } finally {
-        toggleEl.disabled = false;
-    }
-}
-
-// ── Pagamento externo (PayPal) ────────────────────────────────────────────
-function extMsg(orderId, text, kind = '') {
-    const el = document.getElementById(`ext-msg-${orderId}`);
-    if (!el) return;
-    el.textContent = text;
-    el.className = 'adm-amount-msg' + (kind ? ' ' + kind : '');
-}
-
-function applyExternalUI(orderId, toggleEl, on) {
-    toggleEl.classList.toggle('on', on);
-    toggleEl.setAttribute('aria-checked', String(on));
-    const labelEl = document.getElementById(`external-label-${orderId}`);
-    if (labelEl) labelEl.textContent = on ? 'Ativo' : 'Desativado';
-    document.getElementById(`ext-block-${orderId}`)?.classList.toggle('is-hidden', !on);
-    const granted = document.getElementById(`access-grant-toggle-${orderId}`)?.classList.contains('on');
-    document.getElementById(`order-amount-block-${orderId}`)?.classList.toggle('is-hidden', on || !!granted);
-    document.getElementById(`ext-due-block-${orderId}`)?.classList.toggle('is-hidden', !on);
-}
-
-async function putOrder(orderId, body) {
-    const res = await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-    });
-    const d = await res.json().catch(() => ({}));
-    return { ok: res.ok, status: res.status, data: d };
-}
-
-async function toggleExternal(orderId, toggleEl) {
-    const wasOn  = toggleEl.classList.contains('on');
-    const newVal = !wasOn;
-    applyExternalUI(orderId, toggleEl, newVal);
-    toggleEl.disabled = true;
-    try {
-        const r = await putOrder(orderId, { paymentExternal: newVal });
-        if (!r.ok) {
-            applyExternalUI(orderId, toggleEl, wasOn);
-            notify('Erro ao salvar: ' + (r.data.error || `HTTP ${r.status}`));
-        } else {
-            notify(newVal ? 'Pagamento externo ativado.' : 'Pagamento externo desativado.', 'success');
-            loadOrders();
-        }
-    } catch (e) {
-        applyExternalUI(orderId, toggleEl, wasOn);
-        notify('Falha de conexão: ' + e.message);
-    } finally {
-        toggleEl.disabled = false;
-    }
-}
-
-// ── Formatação de moeda ───────────────────────────────────────────────────
-const extMoney = (v, cur) => {
-    try { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: cur }).format(v); }
-    catch { return `${cur} ${Number(v).toFixed(2)}`; }
-};
-
-// ── Configurações do pagamento externo (valor base, taxa, moeda) ──────────
-async function loadExternalSettings() {
-    try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/external-settings`);
-        const data = await res.json();
-        document.getElementById('ext-base-amount').value      = data.base_amount || '';
-        document.getElementById('ext-fee-percent').value      = data.fee_percent || '';
-        document.getElementById('ext-currency-setting').value = data.currency || 'USD';
-        recalcSettingsTotal('ext');
-    } catch (e) {
-        console.error('[loadExternalSettings]', e);
-    }
-}
-
-async function saveExternalSettings() {
-    const ba  = document.getElementById('ext-base-amount').value;
-    const fp  = document.getElementById('ext-fee-percent').value;
-    const cur = document.getElementById('ext-currency-setting').value.trim().toUpperCase();
-    const body = {};
-    if (ba !== '')  body.base_amount = parseFloat(ba);
-    if (fp !== '')  body.fee_percent = parseFloat(fp);
-    if (cur !== '') body.currency    = cur;
-
-    const msg = document.getElementById('ext-save-msg');
-    try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/external-settings`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        const data = await res.json();
-        msg.classList.remove('is-hidden');
-        if (res.ok && data.success) {
-            msg.innerHTML = `<span class="status-pill status-pill--success"><i></i>Salvo. Valor total: ${extMoney(data.total_amount || 0, data.currency)}</span>`;
-            loadExternalSettings();
-        } else {
-            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ Erro: ${esc(data.error || 'desconhecido')}</span>`;
-        }
-    } catch (e) {
-        msg.classList.remove('is-hidden');
-        msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ ${esc(e.message)}</span>`;
-    }
-}
-
-async function saveExternalPayment(orderId, btn) {
-    const amount   = parseFloat(document.getElementById('ext-amount')?.value);
-    const currency = (document.getElementById('ext-currency')?.value || '').trim().toUpperCase();
-    const paidRaw  = document.getElementById('ext-paid-at')?.value;
-    const ref      = (document.getElementById('ext-ref')?.value || '').trim();
-    extMsg(orderId, '');
-    if (isNaN(amount) || amount <= 0)      return extMsg(orderId, 'Informe um valor maior que zero.', 'err');
-    if (!/^[A-Z]{3}$/.test(currency))      return extMsg(orderId, 'Informe a moeda (ex.: USD).', 'err');
-    if (!paidRaw)                          return extMsg(orderId, 'Informe a data e hora do pagamento.', 'err');
-
-    const paidAt = new Date(paidRaw);       // datetime-local é interpretado no fuso do navegador
-    btn.disabled = true;
-    try {
-        const r = await putOrder(orderId, { externalPayment: { amount, currency, paidAt: paidAt.toISOString(), reference: ref } });
-        if (r.ok) {
-            notify('Pagamento externo registrado.', 'success');
-            openOrder(orderId);
-            loadOrders();
-        } else {
-            extMsg(orderId, r.data.error || `Não foi possível salvar (HTTP ${r.status}).`, 'err');
-        }
-    } catch (e) {
-        extMsg(orderId, 'Falha de conexão: ' + e.message, 'err');
-    } finally {
-        btn.disabled = false;
-    }
-}
-
-async function clearExternalPayment(orderId, btn) {
-    if (!confirm('Remover o registro de pagamento externo deste pedido?\nO pedido voltará a exigir pagamento.')) return;
-    btn.disabled = true;
-    try {
-        const r = await putOrder(orderId, { externalPayment: null });
-        if (r.ok) {
-            notify('Registro removido.', 'success');
-            openOrder(orderId);
-            loadOrders();
-        } else {
-            btn.disabled = false;
-            notify('Erro: ' + (r.data.error || `HTTP ${r.status}`));
-        }
-    } catch (e) {
-        btn.disabled = false;
-        notify('Falha de conexão: ' + e.message);
-    }
-}
-
-// ── Cancelar pagamento pendente ───────────────────────────────────────────
-async function cancelPayment(orderId, btn) {
-    if (!confirm('Cancelar o pagamento pendente deste pedido?\nO usuário precisará iniciar um novo pagamento.')) return;
-    const label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Cancelando...';
-    try {
-        const res = await admFetch(`${ADM_CFG.paymentsBase}/payments/${orderId}/cancel`, { method: 'DELETE' });
-        const d = await res.json().catch(() => ({}));
-        if (res.ok && d.success) {
-            notify('Pagamento cancelado.', 'success');
-            openOrder(orderId);
-            loadOrders();
-        } else {
-            btn.disabled = false; btn.textContent = label;
-            notify('Erro: ' + (d.error || `HTTP ${res.status}`));
-        }
-    } catch (e) {
-        btn.disabled = false; btn.textContent = label;
-        notify('Falha de conexão: ' + e.message);
-    }
-}
-
-function esc(s) { return Utils.escapeHtml(s); }
-</script>
+    <script src="js/admin-downloads.js"></script>
+    <script src="js/admin-pricing.js"></script>
+    <script src="js/admin-orders.js"></script>
+    <script src="js/admin-settings.js"></script>
 </body>
 </html>

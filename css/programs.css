@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
-   ENTRETENIMENTO — hub (carrosséis de capas) e página do programa
+   PROGRAMAS — hub (carrosséis de capas) e página do programa
    Tokens e componentes do projeto (chips, .button, .counter, key-value, modal, skeleton).
-   Tema próprio: body.theme-entertainment (css/theme.css).
+   Tema próprio: body.theme-programs (css/theme.css).
 ═══════════════════════════════════════════════════════════════ */
 .page-ent .ent-page { max-width: var(--page-width-size); margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-9); }
 
@@ -123,3 +123,32 @@
 .page-directory .dir-avatar[data-shape="poster"] { width: 2.5rem; height: 3.75rem; border-radius: var(--border-radius-size-md); --pad: 0; }
 .page-directory .dir-avatar[data-shape="poster"] img { object-fit: cover; }
 .page-directory .dir-skel-avatar[data-shape="poster"] { width: 2.5rem; height: 3.75rem; }
+
+/* ── Lista: textos longos quebram em até 2 linhas ── */
+.page-ent .ent-open { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--sp-4); align-items: center; min-width: 0; grid-column: 1 / 3;
+    padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.page-ent .ent-open:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.page-ent .ent-row { grid-template-columns: 10rem minmax(0, 1fr) auto; cursor: default; }
+.page-ent .ent-row-body { display: flex; align-items: stretch; }
+.page-ent .ent-row .tech-badges { justify-content: flex-start; }
+.page-ent .item-name { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.page-ent .ent-poster .ent-poster-title { -webkit-line-clamp: 3; }
+.page-ent .ent-add-icon { display: none; }
+/* espaço para o botão flutuante do carrinho não cobrir "Adicionar" */
+@media (min-width: 601px) and (max-width: 1560px) { .page-ent .ent-list { padding-right: 4.5rem; } }
+@media (max-width: 600px) {
+    .page-ent .ent-row { grid-template-columns: 7rem minmax(0, 1fr) 2.5rem; align-items: center; }
+    .page-ent .ent-open { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--sp-3); }
+    .page-ent .ent-add { grid-column: 3; width: 2.5rem; height: 2.5rem; padding: 0; font-size: var(--font-size-xl); }
+    .page-ent .ent-add-text { display: none; }
+    .page-ent .ent-add-icon { display: inline; }
+}
+/* ── Topo no celular: fundo neutro, como o restante da interface ── */
+@media (max-width: 768px) {
+    .page-ent .ent-stage:not(.ent-stage--no-image) { background: var(--soft-bg); }
+    .page-ent .ent-stage:not(.ent-stage--no-image) .ent-stage-text,
+    .page-ent .ent-stage:not(.ent-stage--no-image) :is(.ent-hero-title, .ent-synopsis, .modal-title-phase) { color: var(--text-primary); }
+    .page-ent .ent-stage:not(.ent-stage--no-image) .section-title.modal-title-competition { color: var(--accent-color); }
+    .page-ent .ent-stage:not(.ent-stage--no-image) .match-tag { background: var(--soft-bg-hover); color: var(--text-primary); }
+}
+.page-directory[data-kind="ent-category"] .item-name { white-space: normal; overflow-wrap: anywhere; }

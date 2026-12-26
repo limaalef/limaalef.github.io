@@ -69,9 +69,9 @@ const AdminBanners = (() => {
                 </div>
                 ${pill(kind, label)}
                 <div class="bn-actions row-wrap row-wrap--end">
-                    <button type="button" class="action-btn btn-ghost btn-xs" data-act="edit">Editar</button>
-                    <button type="button" class="action-btn btn-ghost btn-xs" data-act="toggle">${b.enabled ? 'Desativar' : 'Ativar'}</button>
-                    <button type="button" class="action-btn btn-danger btn-xs" data-act="delete">Excluir</button>
+                    <button type="button" class="button button--small" data-act="edit">Editar</button>
+                    <button type="button" class="button button--small" data-act="toggle">${b.enabled ? 'Desativar' : 'Ativar'}</button>
+                    <button type="button" class="button button--danger button--small" data-act="delete">Excluir</button>
                 </div>
             </div>`;
         }).join('');
@@ -231,5 +231,5 @@ const AdminBanners = (() => {
         });
     }
 
-    return { init, load };
+    return { init, load, closeEditor };
 })();

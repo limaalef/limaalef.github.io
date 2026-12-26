@@ -11,7 +11,7 @@ const Directory = (() => {
         teams:        { type: 'team',        shape: 'emblem'   },
         competitions: { type: 'competition', shape: 'emblem'   },
         commentary:   { type: 'commentary',  shape: 'portrait' },
-        // "Ver todos" de uma categoria de entretenimento (category.html?id=…): os itens vêm de entertainment.js
+        // "Ver todos" de uma categoria de programas (category.html?id=…): os itens vêm de programs.js
         'ent-category': { shape: 'poster', load: () => loadEntCategory() },
     };
     const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
@@ -92,7 +92,7 @@ const Directory = (() => {
             </section>`).join('');
 
         const present = new Set(grouped.map(([k]) => k));
-        index.hidden = false;
+        index.hidden = state.kind === 'ent-category' && state.items.length < 20;
         index.innerHTML = [...LETTERS, ...(present.has(OTHER) ? [OTHER] : [])]
             .map(k => `<button type="button" class="dir-index-btn" data-letter="${k}"${present.has(k) ? '' : ' disabled'}>${k}</button>`).join('');
         measure();
@@ -168,7 +168,7 @@ const Directory = (() => {
         }
     }
 
-    // Categoria de entretenimento: mesmo index.json da home; título da página = nome da categoria
+    // Categoria de programas: mesmo index.json da home; título da página = nome da categoria
     async function loadEntCategory() {
         const id = new URLSearchParams(location.search).get('id');
         const data = await Ent.getJson('');
@@ -179,7 +179,7 @@ const Directory = (() => {
             generated_at: data.generated_at,
             items: (cat.programs || []).map(p => ({
                 name: Ent.L(p.title), image: Ent.img(p.cover), href: `program.html?id=${encodeURIComponent(p.id)}`,
-                sub: [p.years, p.channel].filter(Boolean).join(' · '),
+                sub: [Ent.period(p.years), p.channel].filter(Boolean).join(' · '),
             })),
         };
     }
@@ -188,7 +188,7 @@ const Directory = (() => {
         if (!state.title) return;
         const name = state.title();
         $('dirTitleText').textContent = name;
-        document.title = `${name} — The Sports Archive`;
+        document.title = `${name} — ${document.body.dataset.kind === 'ent-category' ? 'Archive @limaalef' : 'The Sports Archive'}`;
     }
 
     function init() {

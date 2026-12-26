@@ -89,7 +89,7 @@ const TodayInHistory = {
             this.render();
             
         } catch (err) {
-            container.innerHTML = `<div class="status-message">${LanguageManager.t('errorChanges')}</div>`;
+            container.innerHTML = `<div class="status-message">${LanguageManager.t('errorHistory')}</div>`;
             console.error('TodayInHistory error:', err);
         }
     },

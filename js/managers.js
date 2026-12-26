@@ -8,7 +8,7 @@ const AppState = {
 
 const noFilterLogos = [
     "channel_logos/sbt.svg",
-    "channel_logos/record.svg",,
+    "channel_logos/record.svg",
     "channel_logos/band.svg",
     "channel_logos/fox_sports.svg",
     "channel_logos/band_sports.svg"

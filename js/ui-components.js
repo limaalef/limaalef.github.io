@@ -116,3 +116,15 @@ const ModalFoot = {
 
     },
 };
+
+// Mantém o foco do teclado dentro do modal aberto
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const modal = [...document.querySelectorAll('.modal.active')].pop();
+    if (!modal) return;
+    const items = [...modal.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (!modal.contains(document.activeElement) || (!e.shiftKey && document.activeElement === last)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+});

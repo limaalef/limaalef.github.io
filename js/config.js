@@ -41,13 +41,14 @@ const AppNav = {
         about:      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>'
     },
     ITEMS: [
-        { id: 'home',       href: 'index.html',       key: 'navHome',       pages: ['index'] },
-        { id: 'about',      href: 'about.html',       key: 'navAbout',      pages: ['about'] },
-        { id: 'collection', href: 'collection.html',  key: 'navCollection', pages: ['collection', 'detail', 'match', 'watch', 'event', 'storage', 'changelog', 'teams', 'competitions', 'commentators'] },
-        { id: 'requests',   href: 'my-requests.html', key: 'myrequests',    pages: ['my-requests', 'request-detail'] }
+        { id: 'home',       href: '/index.html',       key: 'navHome',       pages: ['index'] },
+        { id: 'about',      href: '/about.html',       key: 'navAbout',      pages: ['about'] },
+        { id: 'collection', href: '/collection.html',  key: 'navCollection', pages: ['collection', 'programs', 'detail', 'match', 'watch', 'event', 'storage', 'changelog', 'teams', 'competitions', 'commentators'] },
+        { id: 'requests',   href: '/my-requests.html', key: 'myrequests',    pages: ['my-requests', 'request-detail'] }
     ],
 
     currentPage() {
+        if (location.pathname.startsWith('/programs')) return 'programs';
         const name = location.pathname.split('/').pop().replace(/\.html$/, '');
         return name || 'index';
     },
@@ -69,6 +70,8 @@ const AppNav = {
         nav.innerHTML = `<div class="bottom-nav-side bottom-nav-side--start">${this.ITEMS.slice(0, mid).map(link).join('')}</div>`
             + link(this.ITEMS[mid])
             + `<div class="bottom-nav-side bottom-nav-side--end">${this.ITEMS.slice(mid + 1).map(link).join('')}</div>`;
+        // item já selecionado: o clique não faz nada (sem recarregar nem navegar)
+        nav.addEventListener('click', e => { if (e.target.closest('a.bottom-nav-item.active')) e.preventDefault(); });
         document.body.appendChild(nav);
         document.body.classList.add('has-bottom-nav');
         // O módulo de pedidos (request.js) insere o carrinho nesta barra, como faz com o botão flutuante
@@ -144,8 +147,8 @@ CONFIG._setupHeader = function (container, isMobile) {
 
     if (container.dataset.reqbtn === 'false') requestBtn.hidden = true;
 
-    // Ambiente com identidade própria (ex.: Entretenimento): logo e destino do logo definidos pela página
-    //   <div id="header" data-logo="logo-entertainment.svg" data-logo-href="entertainment.html" data-logo-label="...">
+    // Ambiente com identidade própria (ex.: Programas): logo e destino do logo definidos pela página
+    //   <div id="header" data-logo="logo-programs.svg" data-logo-href="index.html" data-logo-label="...">
     if (container.dataset.logo) {
         const img = logo.querySelector('img');
         if (img) { img.src = container.dataset.logo; img.alt = container.dataset.logoLabel || ''; img.classList.add('site-logo-img--own'); }
@@ -153,7 +156,7 @@ CONFIG._setupHeader = function (container, isMobile) {
         if (container.dataset.logoLabel) logo.setAttribute('aria-label', container.dataset.logoLabel);
     }
 
-    // Nome exibido no #headerTitle (padrão "Sports Archive") e no selo "Admin"; ex.: data-header-name="Entretenimento"
+    // Nome exibido no #headerTitle (padrão "Sports Archive") e no selo "Admin"; ex.: data-header-name="Programas"
     if (container.dataset.headerName) document.getElementById('headerTitle').textContent = container.dataset.headerName;
     if (container.dataset.headerAdminName) document.getElementById('headerTitleAdmin').textContent = container.dataset.headerAdminName;
 
@@ -172,12 +175,13 @@ CONFIG._setupHeader = function (container, isMobile) {
     // Botão voltar
     if (isMobile && container.dataset.back === 'true') {
         const backBtn = document.createElement('a');
-        backBtn.href = 'index.html';
+        backBtn.href = '/index.html';
         backBtn.className = 'btn back-btn';
         backBtn.setAttribute('aria-label', 'Voltar');
         backBtn.onclick = e => {
             e.preventDefault();
-            history.length > 1 ? history.back() : location.href = 'index.html';
+            if (window.AdmNav) return AdmNav.up();   // admin: sempre sobe um nível
+            history.length > 1 ? history.back() : location.href = '/index.html';
         };
         backBtn.innerHTML = `<span class="button-text">‹</span>`;
         document.getElementById('logo-header').prepend(backBtn);
@@ -245,7 +249,7 @@ CONFIG._setupHeaderUser = async function (container) {
             <div class="hu-pop" hidden>
                 <div class="hu-menu" role="menu">
                     <div class="hu-name">${esc(name)}</div>
-                    <a role="menuitem" class="hu-item" href="my-requests.html">${tr('myrequests')}</a>
+                    <a role="menuitem" class="hu-item" href="/my-requests.html">${tr('myrequests')}</a>
                     <button type="button" role="menuitem" class="hu-item hu-logout">${tr('requestLogout')}</button>
                 </div>
             </div>`;

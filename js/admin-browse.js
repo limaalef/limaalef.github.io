@@ -45,9 +45,9 @@ const AdminBrowse = (() => {
                         <input class="field field--on-surface" data-f="image" value="${esc(it.image)}" placeholder="Caminho da imagem" maxlength="200" aria-label="Caminho da imagem">
                     </div>
                     <div class="br-actions">
-                        <button type="button" class="action-btn btn-ghost btn-xs" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Subir">▲</button>
-                        <button type="button" class="action-btn btn-ghost btn-xs" data-act="down" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Descer">▼</button>
-                        <button type="button" class="action-btn btn-danger btn-xs" data-act="remove">Remover</button>
+                        <button type="button" class="button button--small" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Subir">▲</button>
+                        <button type="button" class="button button--small" data-act="down" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Descer">▼</button>
+                        <button type="button" class="button button--danger button--small" data-act="remove">Remover</button>
                     </div>
                 </div>`).join('');
         }

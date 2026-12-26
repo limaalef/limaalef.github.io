@@ -436,3 +436,8 @@
     .page-home .tih-card.has-media:hover :is(.tih-card-comp, .tih-team-name, .tih-score, .tih-score-sep) { color: var(--on-media-muted); }
     .page-home .tih-card.has-media:hover :is(.tih-team.winner .tih-team-name, .tih-score.winner) { color: var(--white); }
 }
+
+.page-home .sport-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.page-home .sport-nav-card.programs .nav-icon { color: var(--mode-programs); }
+@media (hover: hover) { .page-home .sport-nav-card.programs:hover { background-color: var(--mode-programs); color: var(--black); } .page-home .sport-nav-card.programs:hover .nav-icon { color: inherit; } }
+@media (max-width: 768px) { .page-home .sport-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .page-home .sport-nav-card.programs { grid-column: 1 / -1; } }

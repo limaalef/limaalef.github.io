@@ -35,7 +35,7 @@ const RequestModule = (() => {
     function saveCart() {
         localStorage.setItem('sa_cart', JSON.stringify(cart));
         _renderBadge();
-        document.dispatchEvent(new CustomEvent('cartchange'));   // páginas com botões próprios (Entretenimento) se atualizam
+        document.dispatchEvent(new CustomEvent('cartchange'));   // páginas com botões próprios (Programas) se atualizam
     }
 
     // ══════════════════════════════════════════════════════════
@@ -55,7 +55,7 @@ const RequestModule = (() => {
             _renderCartList();
         },
 
-        // Itens que não são partidas (Entretenimento): já chegam no formato do carrinho
+        // Itens que não são partidas (Programas): já chegam no formato do carrinho
         //   { id, sport, label, date, meta, station, ... }. Devolve quantos foram de fato incluídos.
         addCustom(items) {
             const added = (Array.isArray(items) ? items : [items]).filter(it => it?.id && it.sport && !API.isInCart(it.id, it.sport));
@@ -305,7 +305,7 @@ const RequestModule = (() => {
 
         footer.innerHTML = `
             <div class="om-footer-top">
-                <a href="my-requests.html" class="om-my-requests-link">
+                <a href="/my-requests.html" class="om-my-requests-link">
                     <span data-i18n="requestMyRequests">${LanguageManager.t('requestMyRequests')}</span>
                 </a>
             </div>
@@ -313,10 +313,10 @@ const RequestModule = (() => {
                 ${cart.length} <span data-i18n="requestItemsSelected">${LanguageManager.t('requestItemsSelected')}</span>
             </div>
             <div class="om-footer-actions">
-                <button class="action-btn btn-ghost"
+                <button class="button"
                     data-i18n="requestClear"
                     onclick="RequestModule.clearCart()">${LanguageManager.t('requestClear')}</button>
-                <button class="action-btn btn-primary"
+                <button class="button button--solid"
                     onclick="RequestModule.openCheckout()">
                     <span data-i18n="requestSubmit">${LanguageManager.t('requestSubmit')}</span> →
                 </button>
@@ -359,7 +359,7 @@ const RequestModule = (() => {
             </div>`;
 
         footer.innerHTML = `
-            <button class="action-btn btn-ghost"
+            <button class="button"
                 data-i18n="requestBack"
                 onclick="RequestModule._backToCart()">← ${LanguageManager.t('requestBack')}</button>`;
 
@@ -422,10 +422,10 @@ const RequestModule = (() => {
 
         footer.innerHTML = `
             <div class="om-footer-actions">
-                <button class="action-btn btn-ghost"
+                <button class="button"
                     data-i18n="requestBack"
                     onclick="RequestModule._backToCart()">← ${LanguageManager.t('requestBack')}</button>
-                <button class="action-btn btn-primary" id="om-submit-btn">
+                <button class="button button--solid" id="om-submit-btn">
                     <span data-i18n="requestSend">${LanguageManager.t('requestSend')}</span>
                 </button>
             </div>`;
@@ -542,9 +542,9 @@ const RequestModule = (() => {
                 </div>`;
             footer.innerHTML = `
                 <div class="om-footer-actions">
-                    <button class="action-btn btn-ghost" data-i18n="requestClose"
+                    <button class="button" data-i18n="requestClose"
                         onclick="RequestModule.closePanel()">${LanguageManager.t('requestClose')}</button>
-                    <a class="action-btn btn-primary" href="request-detail.html?id=${encodeURIComponent(requestId)}"
+                    <a class="button button--solid" href="/request-detail.html?id=${encodeURIComponent(requestId)}"
                         data-i18n="requestOpenOrder">${LanguageManager.t('requestOpenOrder')}</a>
                 </div>`;
             return;
@@ -556,7 +556,7 @@ const RequestModule = (() => {
                 <p class="om-hint" data-i18n="requestSuccessHint">${LanguageManager.t('requestSuccessHint')}</p>
             </div>`;
         footer.innerHTML = `
-            <button class="action-btn btn-primary"
+            <button class="button button--solid"
                 data-i18n="requestClose"
                 onclick="RequestModule.closePanel()">${LanguageManager.t('requestClose')}</button>`;
     }

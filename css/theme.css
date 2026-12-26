@@ -51,7 +51,7 @@
     --mode-multisport: #f59e0b;
     --mode-motor: #ef4444;
     --mode-carnaval: #bd10ae;
-    --mode-entertainment: #14b8a6;
+    --mode-programs: #14b8a6;
     
     /* Max sizes */
     --page-width-size: 1400px;
@@ -222,8 +222,8 @@ body.theme-motor {
     --text-accent-color: #ffffff;
 }
 
-/* TEMA: ENTRETENIMENTO */
-body.theme-entertainment {
+/* TEMA: PROGRAMAS */
+body.theme-programs {
     --bg-accent-color: color-mix(in srgb, var(--accent-color) 34%, var(--bg-primary));
     --accent-color: rgb(20, 184, 166);
     --accent-color-rgb: 20, 184, 166;

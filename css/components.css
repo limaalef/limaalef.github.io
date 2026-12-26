@@ -648,69 +648,6 @@ input[type="text"]:focus {
 
 /* Cabeçalho do Modal */
 
-.action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--sp-2);
-    padding: var(--sp-3) var(--sp-5);
-    border-radius: var(--border-radius-size-md);
-    border: 1px solid transparent;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: var(--font-size-mdm);
-    font-weight: 600;
-    line-height: 1.2;
-    text-decoration: none;
-    transition: background 0.3s ease, transform 0.3s, filter 0.3s;
-    white-space: nowrap;
-}
-
-@media (hover: hover) {
-    .action-btn:hover { filter:brightness(1.15); }
-}
-.action-btn:active   { transform: scale(.97); }
-.action-btn:disabled { opacity: .5; cursor: not-allowed; }
-
-.btn-primary {
-    background: var(--accent-color);
-    color: var(--text-accent-color);
-}
-
-@media (hover: hover) {
-    .btn-primary:hover { filter: brightness(1.12); }
-}
-
-.btn-danger {
-    background: var(--bg-error);
-    color: var(--text-error);
-    border-color: var(--error-color);
-}
-@media (hover: hover) {
-    .btn-danger:hover { filter: brightness(1.12); }
-}
-
-.btn-ghost {
-    background: var(--bg-secondary);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-}
-@media (hover: hover) {
-    .btn-ghost:hover {
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-}
-}
-
-.btn-xs {
-    padding: var(--sp-2) var(--sp-3);
-    font-size: var(--font-size-mds);
-}
-
-/* Variantes semânticas: mesmo formato do primário/ghost, cor por significado */
-.adm-btn-success { background: var(--bg-success); color: var(--text-success); border-color: var(--success-color); }
-.adm-btn-warning { background: var(--bg-warning); color: var(--text-warning); border-color: var(--warning-color); }
-
 .btn {
     background: var(--bg-secondary);
     color: var(--text-secondary);

@@ -42,6 +42,10 @@
 .button--solid { background:var(--text-primary); color:var(--bg-primary); }
 @media (hover:hover) { .button--solid:hover { background:var(--text-primary); opacity:.88; } }
 .button--large { padding:var(--sp-4) var(--sp-5); border-radius:var(--border-radius-size-lg); }
+.button--small { padding:var(--sp-2) var(--sp-3); font-size:var(--font-size-mds); }
+.button--primary { background:var(--accent-color); color:var(--text-accent-color); }
+@media (hover:hover) { .button--primary:hover { background:var(--accent-color); filter:brightness(1.1); } }
+.button--danger { color:var(--error-color); }
 
 .icon-button { display:inline-grid; place-items:center; width:28px; height:28px; border:0; cursor:pointer;
     border-radius:var(--border-radius-size-sm); background:transparent; color:var(--text-muted);
