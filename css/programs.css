@@ -139,7 +139,7 @@
 @media (max-width: 600px) {
     .page-ent .ent-row { grid-template-columns: 7rem minmax(0, 1fr) 2.5rem; align-items: center; }
     .page-ent .ent-open { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--sp-3); }
-    .page-ent .ent-add { grid-column: 3; width: 2.5rem; height: 2.5rem; padding: 0; font-size: var(--font-size-xl); }
+    .page-ent .ent-add { grid-column: 3; width: 1.75rem; height: 1.75rem; padding: 0; font-size: var(--font-size-mds); }
     .page-ent .ent-add-text { display: none; }
     .page-ent .ent-add-icon { display: inline; }
 }

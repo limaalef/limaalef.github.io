@@ -631,6 +631,8 @@ const RequestModule = (() => {
             btn.title     = inCart ? LanguageManager.t('requestAlreadyAdded') : LanguageManager.t('requestAddBtn');
             btn.setAttribute('aria-label', btn.title);
             btn.textContent = _cardButtonLabel(inCart);
+            btn.dataset.cartId    = id;      // usados por _syncAddButtons()
+            btn.dataset.cartSport = sport;
 
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -638,10 +640,7 @@ const RequestModule = (() => {
                     Utils.showNotification(LanguageManager.t('requestAlreadyInCart'), 'info');
                     return;
                 }
-                API.addItem(match);
-                btn.textContent = _cardButtonLabel(true);
-                btn.title       = LanguageManager.t('requestAlreadyAdded');
-                btn.classList.add('om-added');
+                API.addItem(match);   // o botão se repinta pelo 'cartchange'
             });
 
             card.appendChild(btn);
@@ -686,7 +685,9 @@ const RequestModule = (() => {
         }
 
         const btn = document.getElementById('modalAddBtn');
-        _updateModalButtonState(btn, match, sport);
+        btn.dataset.cartId    = _requestId(match);
+        btn.dataset.cartSport = sport;
+        _paintAddButton(btn);
 
         btn.onclick = () => {
             if (API.isInCart(_requestId(match), sport)) {
@@ -694,17 +695,28 @@ const RequestModule = (() => {
                 return;
             }
             API.addItem(match);
-            _updateModalButtonState(btn, match, sport);
         };
     }
 
-    function _updateModalButtonState(btn, match, sport) {
-        const inCart = API.isInCart(_requestId(match), sport);
-        const label  = inCart ? LanguageManager.t('requestAlreadyAdded') : LanguageManager.t('requestAddBtnText');
-        btn.querySelector('span').textContent = label;
+    // ══════════════════════════════════════════════════════════
+    //  ESTADO DOS BOTÕES "ADICIONAR" (cards, modal e páginas de detalhe)
+    // ══════════════════════════════════════════════════════════
+    function _paintAddButton(btn) {
+        const inCart = API.isInCart(btn.dataset.cartId, btn.dataset.cartSport);
+        const span   = btn.querySelector('span');     // botão do modal; o do card é só texto
+        const label  = inCart ? LanguageManager.t('requestAlreadyAdded') : LanguageManager.t(span ? 'requestAddBtnText' : 'requestAddBtn');
+        if (span) span.textContent = label;
+        else btn.textContent = _cardButtonLabel(inCart);
         btn.title = label;
+        btn.setAttribute('aria-label', label);
         btn.classList.toggle('om-added', inCart);
     }
+
+    function _syncAddButtons() {
+        document.querySelectorAll('[data-cart-id]').forEach(_paintAddButton);
+    }
+    document.addEventListener('cartchange', _syncAddButtons);      // adicionou, removeu, limpou ou enviou
+    document.addEventListener('languagechange', _syncAddButtons);
 
     // Modal único: injeta o botão de pedido depois que o adaptador da categoria montou o conteúdo
     function _patchModal() {
