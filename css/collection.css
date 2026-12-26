@@ -3,29 +3,6 @@
    Só tokens do tema; cards e modal não são alterados aqui.
    ============================================================ */
 
-/* Seletor de esporte (header): chips com ícone; abaixo de 640px só o ícone */
-.page-collection .sport-selector {
-    flex-wrap: nowrap;
-}
-
-.page-collection .sport-chip {
-    white-space: nowrap;
-}
-
-.page-collection .sport-chip .inline-icon {
-    flex: none;
-}
-
-@media (max-width: 640px) {
-    .page-collection .sport-chip {
-        padding: var(--sp-3);
-    }
-
-    .page-collection .sport-chip-name {
-        display: none;
-    }
-}
-
 /* Indicadores */
 /* Só o container do conteúdo: o header também tem um .container e não pode virar coluna/ganhar padding */
 body.page-collection>.container {

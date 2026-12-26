@@ -100,6 +100,27 @@ const Ent = (() => {
             sync();
         },
 
+        // Totais no topo: mesmos campos que o collection recebe da API
+        updateStats() {
+            const d = this.data, box = $('stats');
+            const count = d.pagination?.total_items || d.total_registros || d.total_records
+                || (d.categories || []).reduce((n, c) => n + (c.programs?.length || 0), 0);
+            const size = Number(d.total_size), tb = 1024 ** 4;
+            const hours = d.total_hours || (d.total_duration ? d.total_duration / 3600 : 0);
+            const values = {
+                totalPrograms: count,
+                totalFiles: d.total_files,
+                totalSize: size ? (size < tb ? (size / 1024 ** 3).toFixed(2) + ' GB' : (size / tb).toFixed(2) + ' TB') : null,
+                totalDuration: hours ? Math.round(hours) + 'h' : null,
+            };
+            Object.entries(values).forEach(([id, v]) => {
+                $(id).textContent = v ?? '';
+                $(id).parentElement.hidden = v == null;
+            });
+            // sem nenhum total na resposta, o bloco não aparece
+            box.style.display = (values.totalFiles ?? values.totalSize ?? values.totalDuration) == null ? 'none' : 'flex';
+        },
+
         skeleton() {
             $('entCategories').innerHTML = [1, 2].map(() => `<section class="ent-section">
                 <div class="ent-section-head"><span class="skeleton skeleton--line" style="max-width:10rem"></span></div>
@@ -108,7 +129,7 @@ const Ent = (() => {
 
         async load() {
             this.skeleton();
-            try { this.data = await getJson(''); this.render(); }
+            try { this.data = await getJson(''); this.render(); this.updateStats(); }
             catch { $('entCategories').innerHTML = errorHtml(); $('entRetry').addEventListener('click', () => this.load()); }
         },
 

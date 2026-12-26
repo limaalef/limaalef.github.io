@@ -57,11 +57,36 @@
         <div class="header-frame" id="header"
             data-header-name="archive.limaalef.com" data-logo="logo-programs.png" data-logo-href="index.html" data-logo-label="archive.limaalef.com"
             data-title-key="entTitle"
-            data-back="true">
+            data-back="true"
+            data-actions='
+                <div class="chip-group sport-selector" role="group" aria-label="Esporte">
+                    <a class="chip sport-chip football" href="/collection.html?sport=football" id="footballBtn" aria-pressed="false">
+                        <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3.5v4.7M15.4 10.7l4.3-1.4M14.1 14.7l2.7 3.6M9.9 14.7l-2.7 3.6M8.6 10.7L4.3 9.3"/></svg><span class="sport-chip-name" data-i18n="football">Futebol</span>
+                    </a>
+                    <a class="chip sport-chip multisport" href="/collection.html?sport=multisport" id="multisportBtn" aria-pressed="false">
+                        <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17"/><path d="M6 6.2c3 2.6 3 8.9 0 11.6M18 6.2c-3 2.6-3 8.9 0 11.6"/></svg><span class="sport-chip-name" data-i18n="otherSports">Outros esportes</span>
+                    </a>
+                    <a class="chip sport-chip motor" href="/collection.html?sport=motor" id="motorBtn" aria-pressed="false">
+                        <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.5V4"/><path d="M5 5h14l-2.5 4 2.5 4H5"/></svg><span class="sport-chip-name" data-i18n="motorSports">Automobilismo</span>
+                    </a>
+                    <a class="chip sport-chip carnaval" href="/collection.html?sport=carnaval" id="carnavalBtn" aria-pressed="false">
+                        <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5c4-1.5 11-1.5 15 0v5.2a7.5 7.5 0 0 1-15 0z"/><path d="M8.5 10.2h.01M15.5 10.2h.01"/><path d="M9 14.5c1.7 1.5 4.3 1.5 6 0"/></svg><span class="sport-chip-name">Carnaval</span>
+                    </a>
+                    <a class="chip sport-chip entertainment active" href="index.html" id="entertainmentBtn" aria-pressed="true">
+                        <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8M12 17v4"/></svg><span class="sport-chip-name" data-i18n="entTitle">Entretenimento</span>
+                    </a>
+                </div>
+            '>
         </div>
     </header>
 
     <main class="ent-page">
+        <div class="stat-tile-grid collection-stats" id="stats" style="display: none;">
+            <div class="stat-tile stat-tile--highlight"><div class="stat-tile-value" id="totalPrograms">0</div><div class="stat-tile-label" data-i18n="entTitle">Programas</div></div>
+            <div class="stat-tile"><div class="stat-tile-value" id="totalFiles">0</div><div class="stat-tile-label" data-i18n="totalfiles">Itens totais</div></div>
+            <div class="stat-tile"><div class="stat-tile-value" id="totalSize">0</div><div class="stat-tile-label" data-i18n="totalSize">Tamanho Total</div></div>
+            <div class="stat-tile"><div class="stat-tile-value" id="totalDuration">0</div><div class="stat-tile-label" data-i18n="totalDuration">Duração Total</div></div>
+        </div>
         <div id="entCategories" aria-live="polite"></div>
     </main>
 

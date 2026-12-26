@@ -78,6 +78,29 @@
 .chip.active { background:var(--accent-color); color:var(--text-accent-color); }
 .chip:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
 
+/* Seletor de esporte (header): chips com ícone; abaixo de 640px só o ícone */
+.sport-selector {
+    flex-wrap: nowrap;
+}
+
+.sport-chip {
+    white-space: nowrap;
+}
+
+.sport-chip .inline-icon {
+    flex: none;
+}
+
+@media (max-width: 640px) {
+    .sport-chip {
+        padding: var(--sp-3);
+    }
+
+    .sport-chip-name {
+        display: none !important;
+    }
+}
+
 /* ── Section title: título de bloco (pode levar um .counter) ── */
 .block-title { display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-4);
     font-size:var(--font-size-md); font-weight:600; color:var(--text-primary); }
