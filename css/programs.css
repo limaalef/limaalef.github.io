@@ -84,6 +84,7 @@
 .page-ent .ent-thumb:not(.has-image) .ent-thumb-num { position: static; background: transparent; color: var(--text-muted); font-size: var(--font-size-lg); }
 .page-ent .ent-row-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; }
 .page-ent .ent-row-title { font-size: var(--font-size-md); font-weight: 600; color: var(--text-primary); }
+.page-ent .ent-row-titlesub { display: flex; gap: var(--sp-1); align-items: center; flex-wrap: wrap; }
 .page-ent .ent-row-meta { font-size: var(--font-size-sm); color: var(--text-muted); }
 .page-ent .ent-row .tech-badges { margin-top: var(--sp-1); }
 .page-ent .ent-add { padding: var(--sp-2) var(--sp-4); font-size: var(--font-size-sm); white-space: nowrap; }
@@ -120,7 +121,7 @@
 }
 
 /* ── Página "Ver todos" (usa o layout do directory): avatar em formato de pôster 2:3 ── */
-.page-directory .dir-avatar[data-shape="poster"] { width: 2.5rem; height: 3.75rem; border-radius: var(--border-radius-size-md); --pad: 0; }
+.page-directory .dir-avatar[data-shape="poster"] { width: 2.5rem; height: 3.75rem; border-radius: var(--border-radius-size-md); --pad: 0px; }
 .page-directory .dir-avatar[data-shape="poster"] img { object-fit: cover; }
 .page-directory .dir-skel-avatar[data-shape="poster"] { width: 2.5rem; height: 3.75rem; }
 
@@ -157,3 +158,9 @@
 .page-ent .collection-stats { flex-wrap: wrap; gap: var(--sp-4); margin-bottom: var(--sp-6); }
 .page-ent .collection-stats .stat-tile { flex: 1 1 10rem; min-width: 0; }
 .page-ent .collection-stats .stat-tile[hidden] { display: none; }
+
+/* ── Subtítulo (campo "subtitle" da API) ── */
+.page-ent .ent-subtitle { font-size: var(--font-size-mdm); line-height: 1.35; color: var(--text-secondary); overflow-wrap: anywhere; }
+.page-ent .ent-stage .ent-subtitle { font-size: var(--font-size-lg); }
+/* sobre o cabeçalho colorido do modal, o destaque vem do peso, não da cor */
+.ent-modal .modal-title .ent-subtitle { font-size: var(--font-size-mds); font-weight: 600; font-style: italic; margin-top: var(--sp-1); color: inherit; overflow-wrap: anywhere; }
