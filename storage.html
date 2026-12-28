@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <!--head {"title": "Storage — The Sports Archive", "appTitle": "The Sports Archive", "description": "Gerenciamento de armazenamento do arquivo esportivo pessoal.", "robots": "noindex", "ogTitle": "The Sports Archive", "ogDescription": "Gerenciamento de armazenamento do arquivo esportivo pessoal.", "ogUrl": "https://thesportsarchive.org/", "ogImage": "https://thesportsarchive.org/banner.png", "css": ["css/theme.css", "css/components.css", "css/ui-components.css", "css/storage.css"], "noZoom": true, "analytics": true}-->
     <meta charset="UTF-8">
@@ -41,14 +42,13 @@
     <link rel="stylesheet" href="css/ui-components.css">
     <link rel="stylesheet" href="css/storage.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JJZTBEGJ91"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-JJZTBEGJ91');</script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-JJZTBEGJ91');</script>
     <!--/head-->
 </head>
+
 <body class="page-storage">
     <header>
-        <div class="header-frame" id="header"
-            data-title-key="sdTitle"
-            data-back="true">
+        <div class="header-frame" id="header" data-title-key="sdTitle" data-back="true">
         </div>
 
     </header>
@@ -63,15 +63,20 @@
         <!-- Discos físicos -->
         <section class="sd-section">
             <div class="sd-section-head">
-                <h2 class="sd-section-title"><span data-i18n="sdDisks">Discos</span> <span class="counter" id="sdDiskCount"></span></h2>
+                <h2 class="sd-section-title"><span data-i18n="sdDisks">Discos</span> <span class="counter"
+                        id="sdDiskCount"></span></h2>
                 <span class="sd-updated" id="sdUpdated"></span>
             </div>
 
             <div class="sd-toolbar">
-                <div class="chip-group" id="sdChips" role="group" aria-label="Filtrar por situação" data-i18n-aria="sdFilterAria"></div>
+                <div class="chip-group" id="sdChips" role="group" aria-label="Filtrar por situação"
+                    data-i18n-aria="sdFilterAria"></div>
                 <div class="sd-tools row-wrap row-wrap--loose">
-                    <input type="search" class="field field--comfortable sd-search" id="sdSearch" placeholder="Buscar disco, modelo ou serial..." data-i18n-placeholder="sdSearchPh" aria-label="Buscar disco" data-i18n-aria="sdSearchAria">
-                    <select class="field field--comfortable" id="sdSort" aria-label="Ordenar" data-i18n-aria="sdSortAria">
+                    <input type="search" class="field field--comfortable sd-search" id="sdSearch"
+                        placeholder="Buscar disco, modelo ou serial..." data-i18n-placeholder="sdSearchPh"
+                        aria-label="Buscar disco" data-i18n-aria="sdSearchAria">
+                    <select class="field field--comfortable" id="sdSort" aria-label="Ordenar"
+                        data-i18n-aria="sdSortAria">
                         <option value="free" data-i18n="sdSortFree">Mais espaço livre</option>
                         <option value="pct" data-i18n="sdSortPct">Maior uso (%)</option>
                         <option value="total" data-i18n="sdSortTotal">Maior capacidade</option>
@@ -97,7 +102,8 @@
     <!-- Ficha técnica do disco -->
     <div class="sd-modal" id="sdModal" hidden>
         <div class="sd-modal-card" role="dialog" aria-modal="true" aria-labelledby="sdModalTitle">
-            <button type="button" class="sd-modal-close" id="sdModalClose" aria-label="Fechar" data-i18n-aria="sdClose">×</button>
+            <button type="button" class="sd-modal-close" id="sdModalClose" aria-label="Fechar"
+                data-i18n-aria="sdClose">×</button>
             <div id="sdModalBody"></div>
         </div>
     </div>
@@ -111,4 +117,5 @@
     <script src="js/ui-components.js"></script>
     <script src="js/storage.js"></script>
 </body>
+
 </html>

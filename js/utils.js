@@ -25,13 +25,13 @@ const Utils = {
         }
         return new Date(dateStr);
     },
-    
+
     formatDateTime(ts) {
         if (!ts) return '';
         try {
             const d = new Date(ts + (ts.endsWith('Z') ? '' : ''));
             const pad = n => String(n).padStart(2, '0');
-            return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
         } catch { return ts.slice(0, 16).replace('T', ' '); }
     },
 
@@ -47,18 +47,18 @@ const Utils = {
         if (!date) return 'N/A';
         const d = this.parseDate(date);
         if (!d || isNaN(d)) return date;
-        
+
         const day = String(d.getDate()).padStart(2, '0');
         const month = String(d.getMonth() + 1).padStart(2, '0');
         const year = d.getFullYear();
         const hours = String(d.getHours()).padStart(2, '0');
         const minutes = String(d.getMinutes()).padStart(2, '0');
-        
+
         // Se tem horário válido (diferente de 00:00), mostra
         if (hours !== '00' || minutes !== '00') {
             return `${day}/${month}/${year} ${hours}:${minutes}`;
         }
-        
+
         // Se não tem horário, mostra só a data
         return `${day}/${month}/${year}`;
     },
@@ -72,7 +72,7 @@ const Utils = {
 
     modeLabelName(mode) {
         const map = {
-            football:   { slug: 'football', key: 'modeFootball', },
+            football: { slug: 'football', key: 'modeFootball', },
             multisport: { slug: 'multisport', key: 'modeMultisport' },
             motorsport: { slug: 'motor', key: 'modeMotorsport' },
             carnaval: { slug: 'carnaval', key: 'modeCarnaval' }
@@ -81,9 +81,9 @@ const Utils = {
         const modeName = LanguageManager.t(map[mode].key) || mode;
         const slug = map[mode].slug;
 
-        return {mode, slug, modeName}
+        return { mode, slug, modeName }
     },
-    
+
     getMatchStatus(match) {
         const filled = v => v !== undefined && v !== null && v !== '';
         const homeGoals = match.home_team?.goals ?? match.score?.fullTime?.home ?? match['Gols mandante'];
@@ -235,9 +235,9 @@ const Utils = {
 
     parseGoals(value) {
         const goalValue = value !== '' &&
-                          value !== null &&
-                          value !== undefined ? Math.round(parseFloat(value)) : '';
-    
+            value !== null &&
+            value !== undefined ? Math.round(parseFloat(value)) : '';
+
         return goalValue
     },
 
@@ -252,24 +252,24 @@ const Utils = {
         const homeLoser = hasWinner && !homeWinner;
         const awayLoser = hasWinner && !awayWinner;
 
-        return {homeGoals, homeWinner, homeLoser, awayGoals, awayWinner, awayLoser, hasWinner}
+        return { homeGoals, homeWinner, homeLoser, awayGoals, awayWinner, awayLoser, hasWinner }
     },
-    
+
     showNotification(message, type = 'info') {
         const notification = document.createElement('div');
         notification.className = 'notification';
         const colors = { success: 'var(--success-color)', error: 'var(--error-color)', warning: 'var(--warning-color)', info: 'var(--info-color)' };
         const icons = { success: '', error: '', warning: '⚠', info: 'ℹ' };
         notification.style.border = `1px solid ${colors[type]}`;
-        
+
         // Tentar traduzir a mensagem se o LanguageManager estiver disponível
         const translatedMsg = window.LanguageManager ? (LanguageManager.t(message) || message) : message;
-        
+
         notification.innerHTML = `
             <span style="font-size: 1.2em; margin-right: 10px;">${icons[type]}</span>
             <span>${translatedMsg}</span>
         `;
-        
+
         document.body.appendChild(notification);
         setTimeout(() => {
             notification.style.animation = 'slideOutCenter 0.25s ease forwards';
@@ -283,35 +283,35 @@ const Utils = {
 
     formatMotorDateRange(startDate, endDate) {
         if (!startDate || !endDate) return '';
-        
+
         const start = this.parseDate(startDate);
         const end = this.parseDate(endDate);
-        
+
         if (!start || isNaN(start) || !end || isNaN(end)) return '';
-        
+
         const startDay = String(start.getDate()).padStart(2, '0');
         const startMonth = String(start.getMonth() + 1).padStart(2, '0');
         const startYear = start.getFullYear();
-        
+
         const endDay = String(end.getDate()).padStart(2, '0');
         const endMonth = String(end.getMonth() + 1).padStart(2, '0');
         const endYear = end.getFullYear();
-        
+
         // Se for a mesma data
         if (startDay === endDay && startMonth === endMonth && startYear === endYear) {
             return `${startDay}/${startMonth}/${startYear}`;
         }
-        
+
         // Se ano e mês iguais: 10 a 11/11/2020
         if (startYear === endYear && startMonth === endMonth) {
             return `${startDay} a ${endDay}/${endMonth}/${endYear}`;
         }
-        
+
         // Se ano igual e mês diferente: 10/10 a 11/11/2020
         if (startYear === endYear) {
             return `${startDay}/${startMonth} a ${endDay}/${endMonth}/${endYear}`;
         }
-        
+
         // Se tudo diferente: 10/10/2020 a 01/01/2021
         return `${startDay}/${startMonth}/${startYear} a ${endDay}/${endMonth}/${endYear}`;
     },
@@ -332,10 +332,10 @@ const Utils = {
     getUrlParams() {
         const params = new URLSearchParams(window.location.search);
         return {
-            sport : this.parseSport(params.get('sport')),
-            id    : parseInt(params.get('id'))   || 0,
-            page  : parseInt(params.get('page')) || 0,
-            raw   : params,
+            sport: this.parseSport(params.get('sport')),
+            id: parseInt(params.get('id')) || 0,
+            page: parseInt(params.get('page')) || 0,
+            raw: params,
         };
     },
 
@@ -345,25 +345,25 @@ const Utils = {
 }
 
 const STATS_ORDER = [
-        'ballPossession', 'goalFinish', 'wrongFinish', 'blockedFinish',
-        'ballOnThePost', 'cornerKick', 'foulMade', 'offSide',
-        'yellowCardReceived', 'redCardReceived', 'tackle', 'defense',
-        'totalPasses', 'rightPasses', 'wrongPasses', 'penaltyReceived',
-    ];
+    'ballPossession', 'goalFinish', 'wrongFinish', 'blockedFinish',
+    'ballOnThePost', 'cornerKick', 'foulMade', 'offSide',
+    'yellowCardReceived', 'redCardReceived', 'tackle', 'defense',
+    'totalPasses', 'rightPasses', 'wrongPasses', 'penaltyReceived',
+];
 
 const Elements = {
     // Tags pré-definidas (detectadas no campo Obs)
     TAG_RULES: [
-        { pattern: /recorde|record/i,        label: 'Recorde histórico', key: 'tagRecord', cls: 'record'   },
-        { pattern: /hat.trick|hat trick/i,   label: 'Hat-trick', key: 'tagHatTrick',         cls: 'scorer'   },
-        { pattern: /prorrogação|aet/i,       label: 'Prorrogação', key: 'tagExtraTime',       cls: 'default'  },
-        { pattern: /pênaltis|penalties/i,    label: 'Pênaltis', key: 'tagPenalties',          cls: 'default'  },
-        { pattern: /despedida/i,             label: 'Despedida', key: 'tagFarewell',         cls: 'historic' },
-        { pattern: /estreia/i,               label: 'Estreia', key: 'tagDebut',           cls: 'historic' },
-        { pattern: /final/i,                 label: 'Final', key: 'tagFinal',             cls: 'record'   },
-        { pattern: /artilheiro/i,            label: 'Artilheiro', key: 'tagTopScorer',        cls: 'scorer'   },
-        { pattern: /virada/i,                label: 'Virada', key: 'tagComeback',            cls: 'historic' },
-        { pattern: /goleada/i,               label: 'Goleada', key: 'tagRout',           cls: 'default'  },
+        { pattern: /recorde|record/i, label: 'Recorde histórico', key: 'tagRecord', cls: 'record' },
+        { pattern: /hat.trick|hat trick/i, label: 'Hat-trick', key: 'tagHatTrick', cls: 'scorer' },
+        { pattern: /prorrogação|aet/i, label: 'Prorrogação', key: 'tagExtraTime', cls: 'default' },
+        { pattern: /pênaltis|penalties/i, label: 'Pênaltis', key: 'tagPenalties', cls: 'default' },
+        { pattern: /despedida/i, label: 'Despedida', key: 'tagFarewell', cls: 'historic' },
+        { pattern: /estreia/i, label: 'Estreia', key: 'tagDebut', cls: 'historic' },
+        { pattern: /final/i, label: 'Final', key: 'tagFinal', cls: 'record' },
+        { pattern: /artilheiro/i, label: 'Artilheiro', key: 'tagTopScorer', cls: 'scorer' },
+        { pattern: /virada/i, label: 'Virada', key: 'tagComeback', cls: 'historic' },
+        { pattern: /goleada/i, label: 'Goleada', key: 'tagRout', cls: 'default' },
     ],
 
     // Seção de modal: título + conteúdo. Sem conteúdo, a seção inteira não é exibida.
@@ -394,17 +394,17 @@ const Elements = {
         if (!items.length) return '';
 
         return items.map(i => `
-            <div class="detail-list-item ${i.noNewLine === true ? 'no-new-line' : i.warning === true ? 'warning-line' : '' }">
+            <div class="detail-list-item ${i.noNewLine === true ? 'no-new-line' : i.warning === true ? 'warning-line' : ''}">
                 ${i.progressBar === true ? `
                     <div class="detail-list-progress-bar">
                         <div style="height:100%; width:${i.value}%; background:var(--accent-color); border-radius:3px;"></div>
                     </div>
-                    <div class="detail-list-progress-bar-value">${i.label}</div>`: 
-                    `<div class="detail-list-label${i.warning === true ? ' text-warning' : ''}">
+                    <div class="detail-list-progress-bar-value">${i.label}</div>` :
+                `<div class="detail-list-label${i.warning === true ? ' text-warning' : ''}">
                         ${i.svg || ''}
                         ${LanguageManager.t(i.label)}
                     </div>
-                    <div class="detail-list-value ${i.smallColored ? '" style="color:' + i.smallColored + ';font-size:var(--font-size-xs);font-weight: 400;margin-top:-0.25rem' : ''}">${i.value}</div>` }
+                    <div class="detail-list-value ${i.smallColored ? '" style="color:' + i.smallColored + ';font-size:var(--font-size-xs);font-weight: 400;margin-top:-0.25rem' : ''}">${i.value}</div>`}
             </div>
         `).join('');
     },
@@ -435,11 +435,11 @@ const Elements = {
     // Recebe o technical_details completo, ou (local, cloud) por compatibilidade.
     storagePlaces(localOrTech, cloud) {
         const isTech = localOrTech && typeof localOrTech === 'object';
-        const local  = isTech ? localOrTech.local : localOrTech;
+        const local = isTech ? localOrTech.local : localOrTech;
         const inCloud = this.isCloud(isTech ? localOrTech : cloud);
         const esc = Utils.escapeHtml.bind(Utils);
         const places = [];
-        if (local)   places.push(`<span class="match-storage-place match-storage-place--local">${icon('disk', 14)}${esc(local)}</span>`);
+        if (local) places.push(`<span class="match-storage-place match-storage-place--local">${icon('disk', 14)}${esc(local)}</span>`);
         if (inCloud) places.push(`<span class="match-storage-place match-storage-place--cloud">${icon('cloud', 14)}${esc(LanguageManager.t('cloud'))}</span>`);
         return places;
     },
@@ -499,9 +499,9 @@ const Elements = {
             return `<div class="plays-header-names"><div class="plays-header-grid">${cell(info.home_team, 'home')}${cell(info.away_team, 'away')}</div></div>`;
         }
         const homeColor = info.home_team?.colors?.primary;
-        const homeName  = info.home_team?.name;
+        const homeName = info.home_team?.name;
         const awayColor = info.away_team?.colors?.primary;
-        const awayName  = info.away_team.name;
+        const awayName = info.away_team.name;
 
         return `<div class="plays-header-names">
             <div class="plays-header-grid">
@@ -517,7 +517,7 @@ const Elements = {
 
     goalTypeBadge(type) {
         if (!type || type === 'REGULAR') return '';
-        if (type === 'PENALTY')  return `<span class="goals-type-badge goals-type-penalty"  title="Pênalti">P</span>`;
+        if (type === 'PENALTY') return `<span class="goals-type-badge goals-type-penalty"  title="Pênalti">P</span>`;
         if (type === 'OWN_GOAL') return `<span class="goals-type-badge goals-type-own-goal" title="Gol contra">C</span>`;
         return '';
     },
@@ -588,14 +588,14 @@ const Elements = {
 
     renderTvInfo(match, divId = true, showType = true) {
         const rows = [
-            { label: 'broadcaster', value: match.station?.name,                           svg: '<svg viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.0254 8.40554C20.7987 8.20998 20.5218 8.09678 20.3141 8.02584C20.0833 7.94703 19.8184 7.88184 19.5383 7.82624C18.9764 7.71473 18.2727 7.62624 17.4908 7.55704C15.9221 7.41822 13.955 7.34998 12 7.34998C10.045 7.34997 8.0779 7.41821 6.50923 7.55704C5.7273 7.62623 5.02357 7.71473 4.46174 7.82624C4.18161 7.88184 3.91672 7.94703 3.68594 8.02583C3.4782 8.09677 3.20126 8.20998 2.97462 8.40553C2.76112 8.58976 2.63916 8.81815 2.56971 8.97159C2.49263 9.14189 2.43333 9.32752 2.38581 9.50895C2.29052 9.87283 2.21854 10.3144 2.16365 10.7872C2.05319 11.7386 2 12.9242 2 14.1032C2 15.283 2.05326 16.4858 2.16311 17.4726C2.21784 17.9643 2.28883 18.4229 2.38053 18.807C2.46043 19.1416 2.59126 19.5854 2.85131 19.906C3.08981 20.2 3.43086 20.3352 3.60561 20.3981C3.82965 20.4789 4.09015 20.5429 4.36115 20.596C4.90739 20.703 5.60964 20.7873 6.39637 20.853C7.97657 20.9851 9.99449 21.05 12 21.05C14.0055 21.05 16.0234 20.9851 17.6036 20.853C18.3904 20.7873 19.0926 20.703 19.6388 20.596C19.9098 20.5429 20.1703 20.4789 20.3944 20.3981C20.5691 20.3352 20.9102 20.2 21.1487 19.906C21.4087 19.5854 21.5396 19.1416 21.6195 18.807C21.7112 18.4229 21.7822 17.9643 21.8369 17.4726C21.9467 16.4858 22 15.283 22 14.1032C22 12.9242 21.9468 11.7386 21.8363 10.7872C21.7815 10.3144 21.7095 9.87284 21.6142 9.50896C21.5667 9.32752 21.5074 9.14189 21.4303 8.9716C21.3608 8.81815 21.2389 8.58976 21.0254 8.40554Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="11.4858" y1="6.44995" x2="8.39999" y2="3.36416" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="1" y1="-1" x2="5.36396" y2="-1" transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 11.1 6.44995)" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-            { label: 'narration',   value: match.station?.commentary,                     svg: '<svg viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 10V12C19 15.866 15.866 19 12 19M5 10V12C5 15.866 8.13401 19 12 19M12 19V22M8 22H16M12 15C10.3431 15 9 13.6569 9 12V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V12C15 13.6569 13.6569 15 12 15Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-            { label: 'origin',      value: LanguageManager.t(match.station?.source_type), svg: '<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentcolor" class="cf-icon-svg"><path d="M13.27 14.91a.554.554 0 0 1-.392-.946 6.201 6.201 0 1 0-8.763 0 .554.554 0 1 1-.784.784 7.31 7.31 0 1 1 10.331 0 .55.55 0 0 1-.392.162zm-2.16-2.159a.554.554 0 0 1-.392-.946 3.142 3.142 0 1 0-4.444 0 .554.554 0 0 1-.783.784 4.25 4.25 0 1 1 6.011 0 .553.553 0 0 1-.391.162zm-1.117 3.32H9.05V10.99a1.511 1.511 0 1 0-1.108 0v5.081H7a.554.554 0 0 0 0 1.109h2.993a.554.554 0 0 0 0-1.109z"/></svg>' },
-            ...(showType ? [{ label: 'type',        value: LanguageManager.t(match.type) }] : []),
+            { label: 'broadcaster', value: match.station?.name, svg: '<svg viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.0254 8.40554C20.7987 8.20998 20.5218 8.09678 20.3141 8.02584C20.0833 7.94703 19.8184 7.88184 19.5383 7.82624C18.9764 7.71473 18.2727 7.62624 17.4908 7.55704C15.9221 7.41822 13.955 7.34998 12 7.34998C10.045 7.34997 8.0779 7.41821 6.50923 7.55704C5.7273 7.62623 5.02357 7.71473 4.46174 7.82624C4.18161 7.88184 3.91672 7.94703 3.68594 8.02583C3.4782 8.09677 3.20126 8.20998 2.97462 8.40553C2.76112 8.58976 2.63916 8.81815 2.56971 8.97159C2.49263 9.14189 2.43333 9.32752 2.38581 9.50895C2.29052 9.87283 2.21854 10.3144 2.16365 10.7872C2.05319 11.7386 2 12.9242 2 14.1032C2 15.283 2.05326 16.4858 2.16311 17.4726C2.21784 17.9643 2.28883 18.4229 2.38053 18.807C2.46043 19.1416 2.59126 19.5854 2.85131 19.906C3.08981 20.2 3.43086 20.3352 3.60561 20.3981C3.82965 20.4789 4.09015 20.5429 4.36115 20.596C4.90739 20.703 5.60964 20.7873 6.39637 20.853C7.97657 20.9851 9.99449 21.05 12 21.05C14.0055 21.05 16.0234 20.9851 17.6036 20.853C18.3904 20.7873 19.0926 20.703 19.6388 20.596C19.9098 20.5429 20.1703 20.4789 20.3944 20.3981C20.5691 20.3352 20.9102 20.2 21.1487 19.906C21.4087 19.5854 21.5396 19.1416 21.6195 18.807C21.7112 18.4229 21.7822 17.9643 21.8369 17.4726C21.9467 16.4858 22 15.283 22 14.1032C22 12.9242 21.9468 11.7386 21.8363 10.7872C21.7815 10.3144 21.7095 9.87284 21.6142 9.50896C21.5667 9.32752 21.5074 9.14189 21.4303 8.9716C21.3608 8.81815 21.2389 8.58976 21.0254 8.40554Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="11.4858" y1="6.44995" x2="8.39999" y2="3.36416" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="1" y1="-1" x2="5.36396" y2="-1" transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 11.1 6.44995)" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+            { label: 'narration', value: match.station?.commentary, svg: '<svg viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 10V12C19 15.866 15.866 19 12 19M5 10V12C5 15.866 8.13401 19 12 19M12 19V22M8 22H16M12 15C10.3431 15 9 13.6569 9 12V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V12C15 13.6569 13.6569 15 12 15Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+            { label: 'origin', value: LanguageManager.t(match.station?.source_type), svg: '<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentcolor" class="cf-icon-svg"><path d="M13.27 14.91a.554.554 0 0 1-.392-.946 6.201 6.201 0 1 0-8.763 0 .554.554 0 1 1-.784.784 7.31 7.31 0 1 1 10.331 0 .55.55 0 0 1-.392.162zm-2.16-2.159a.554.554 0 0 1-.392-.946 3.142 3.142 0 1 0-4.444 0 .554.554 0 0 1-.783.784 4.25 4.25 0 1 1 6.011 0 .553.553 0 0 1-.391.162zm-1.117 3.32H9.05V10.99a1.511 1.511 0 1 0-1.108 0v5.081H7a.554.554 0 0 0 0 1.109h2.993a.554.554 0 0 0 0-1.109z"/></svg>' },
+            ...(showType ? [{ label: 'type', value: LanguageManager.t(match.type) }] : []),
         ];
-        
+
         const result = this.setDetailList(rows);
-        
+
         if (!divId) {
             return result;
         } else {
@@ -606,16 +606,16 @@ const Elements = {
     renderTechInfo(match, divId) {
         const items = [
             ...((match.station?.name).toLowerCase().includes("dtv+") ? [{ label: 'alertTitle', value: LanguageManager.t('VVCAlert'), svg: '<svg viewBox="0 0 512 512" version="1.1"><g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g id="add" fill="currentColor" transform="translate(32.000000, 42.666667)"><path d="M246.312928,5.62892705 C252.927596,9.40873724 258.409564,14.8907053 262.189374,21.5053731 L444.667042,340.84129 C456.358134,361.300701 449.250007,387.363834 428.790595,399.054926 C422.34376,402.738832 415.04715,404.676552 407.622001,404.676552 L42.6666667,404.676552 C19.1025173,404.676552 7.10542736e-15,385.574034 7.10542736e-15,362.009885 C7.10542736e-15,354.584736 1.93772021,347.288125 5.62162594,340.84129 L188.099293,21.5053731 C199.790385,1.04596203 225.853517,-6.06216498 246.312928,5.62892705 Z M225.144334,42.6739678 L42.6666667,362.009885 L407.622001,362.009885 L225.144334,42.6739678 Z M224,272 C239.238095,272 250.666667,283.264 250.666667,298.624 C250.666667,313.984 239.238095,325.248 224,325.248 C208.415584,325.248 197.333333,313.984 197.333333,298.282667 C197.333333,283.264 208.761905,272 224,272 Z M245.333333,106.666667 L245.333333,234.666667 L202.666667,234.666667 L202.666667,106.666667 L245.333333,106.666667 Z" id="Combined-Shape"></path></g></g></svg>', warning: true }] : []),
-            { label: 'ID',          value: match.id,                                             svg: '<svg viewBox="0 0 512 532" fill="currentcolor" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve"><g><g><g><path d="M362.669,42.671h-50.815l5.896-11.793c5.269-10.538,0.998-23.353-9.541-28.622s-23.353-0.998-28.622,9.541 l-15.437,30.874h-16.297l-15.437-30.874c-5.269-10.538-18.083-14.81-28.622-9.541s-14.81,18.083-9.541,28.622l5.896,11.793 h-50.815c-35.355,0-64,28.645-64,64v341.333c0,35.355,28.645,64,64,64h213.333c35.355,0,64-28.645,64-64V106.671 C426.669,71.316,398.024,42.671,362.669,42.671z M384.002,448.005c0,11.791-9.542,21.333-21.333,21.333H149.336 c-11.791,0-21.333-9.542-21.333-21.333V106.671c0-11.791,9.542-21.333,21.333-21.333h72.149l15.437,30.874 c0.071,0.143,0.159,0.272,0.233,0.413c0.19,0.36,0.39,0.713,0.6,1.062c0.159,0.263,0.32,0.523,0.489,0.777 c0.214,0.323,0.439,0.637,0.671,0.949c0.193,0.26,0.388,0.516,0.592,0.765c0.23,0.281,0.471,0.554,0.716,0.824 c0.231,0.254,0.463,0.505,0.704,0.746c0.242,0.242,0.493,0.474,0.748,0.706c0.27,0.245,0.542,0.485,0.823,0.715 c0.249,0.204,0.506,0.399,0.766,0.593c0.311,0.232,0.625,0.456,0.948,0.67c0.255,0.169,0.515,0.331,0.779,0.49 c0.348,0.21,0.701,0.409,1.06,0.599c0.141,0.074,0.27,0.162,0.414,0.234c0.135,0.068,0.275,0.116,0.411,0.18 c0.35,0.166,0.704,0.319,1.062,0.465c0.315,0.129,0.629,0.254,0.947,0.367c0.316,0.112,0.635,0.212,0.956,0.309 c0.361,0.109,0.721,0.215,1.083,0.305c0.293,0.072,0.589,0.131,0.885,0.19c0.385,0.077,0.768,0.153,1.154,0.208 c0.302,0.044,0.605,0.072,0.908,0.103c0.374,0.038,0.747,0.075,1.121,0.092c0.337,0.016,0.675,0.015,1.014,0.015 c0.339,0,0.676,0.001,1.013-0.015c0.374-0.018,0.747-0.055,1.121-0.092c0.304-0.031,0.607-0.059,0.908-0.103 c0.386-0.056,0.769-0.131,1.154-0.208c0.296-0.06,0.592-0.118,0.885-0.191c0.363-0.089,0.723-0.195,1.083-0.304 c0.321-0.097,0.641-0.197,0.957-0.309c0.317-0.113,0.632-0.237,0.946-0.366c0.358-0.146,0.712-0.3,1.062-0.466 c0.136-0.064,0.275-0.112,0.41-0.18c0.143-0.072,0.272-0.159,0.413-0.233c0.359-0.189,0.712-0.389,1.061-0.599 c0.264-0.159,0.523-0.32,0.778-0.489c0.323-0.214,0.637-0.439,0.949-0.67c0.26-0.193,0.516-0.388,0.765-0.592 c0.281-0.23,0.554-0.471,0.824-0.716c0.254-0.231,0.505-0.463,0.747-0.704c0.242-0.242,0.474-0.493,0.705-0.747 c0.245-0.27,0.485-0.542,0.715-0.823c0.204-0.249,0.399-0.506,0.592-0.766c0.232-0.311,0.456-0.626,0.67-0.949 c0.169-0.254,0.33-0.514,0.489-0.778c0.21-0.349,0.41-0.702,0.599-1.061c0.074-0.141,0.162-0.27,0.233-0.413l15.437-30.874 h72.149c11.791,0,21.333,9.542,21.333,21.333V448.005z"/><path d="M320.002,149.338h-128c-11.782,0-21.333,9.551-21.333,21.333c0,11.782,9.551,21.333,21.333,21.333h128 c11.782,0,21.333-9.551,21.333-21.333C341.336,158.889,331.784,149.338,320.002,149.338z"/></g></g></g></svg>' },
-            { label: 'quality',     value: match.technical_details?.video_quality,               svg: '<svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 5V19M17 5V19M3 8H7M17 8H21M3 16H7M17 16H21M3 12H7M17 12H21M6.2 20H17.8C18.9201 20 19.4802 20 19.908 19.782C20.2843 19.5903 20.5903 19.2843 20.782 18.908C21 18.4802 21 17.9201 21 16.8V7.2C21 6.0799 21 5.51984 20.782 5.09202C20.5903 4.71569 20.2843 4.40973 19.908 4.21799C19.4802 4 18.9201 4 17.8 4H6.2C5.0799 4 4.51984 4 4.09202 4.21799C3.71569 4.40973 3.40973 4.71569 3.21799 5.09202C3 5.51984 3 6.07989 3 7.2V16.8C3 17.9201 3 18.4802 3.21799 18.908C3.40973 19.2843 3.71569 19.5903 4.09202 19.782C4.51984 20 5.07989 20 6.2 20Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+            { label: 'ID', value: match.id, svg: '<svg viewBox="0 0 512 532" fill="currentcolor" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve"><g><g><g><path d="M362.669,42.671h-50.815l5.896-11.793c5.269-10.538,0.998-23.353-9.541-28.622s-23.353-0.998-28.622,9.541 l-15.437,30.874h-16.297l-15.437-30.874c-5.269-10.538-18.083-14.81-28.622-9.541s-14.81,18.083-9.541,28.622l5.896,11.793 h-50.815c-35.355,0-64,28.645-64,64v341.333c0,35.355,28.645,64,64,64h213.333c35.355,0,64-28.645,64-64V106.671 C426.669,71.316,398.024,42.671,362.669,42.671z M384.002,448.005c0,11.791-9.542,21.333-21.333,21.333H149.336 c-11.791,0-21.333-9.542-21.333-21.333V106.671c0-11.791,9.542-21.333,21.333-21.333h72.149l15.437,30.874 c0.071,0.143,0.159,0.272,0.233,0.413c0.19,0.36,0.39,0.713,0.6,1.062c0.159,0.263,0.32,0.523,0.489,0.777 c0.214,0.323,0.439,0.637,0.671,0.949c0.193,0.26,0.388,0.516,0.592,0.765c0.23,0.281,0.471,0.554,0.716,0.824 c0.231,0.254,0.463,0.505,0.704,0.746c0.242,0.242,0.493,0.474,0.748,0.706c0.27,0.245,0.542,0.485,0.823,0.715 c0.249,0.204,0.506,0.399,0.766,0.593c0.311,0.232,0.625,0.456,0.948,0.67c0.255,0.169,0.515,0.331,0.779,0.49 c0.348,0.21,0.701,0.409,1.06,0.599c0.141,0.074,0.27,0.162,0.414,0.234c0.135,0.068,0.275,0.116,0.411,0.18 c0.35,0.166,0.704,0.319,1.062,0.465c0.315,0.129,0.629,0.254,0.947,0.367c0.316,0.112,0.635,0.212,0.956,0.309 c0.361,0.109,0.721,0.215,1.083,0.305c0.293,0.072,0.589,0.131,0.885,0.19c0.385,0.077,0.768,0.153,1.154,0.208 c0.302,0.044,0.605,0.072,0.908,0.103c0.374,0.038,0.747,0.075,1.121,0.092c0.337,0.016,0.675,0.015,1.014,0.015 c0.339,0,0.676,0.001,1.013-0.015c0.374-0.018,0.747-0.055,1.121-0.092c0.304-0.031,0.607-0.059,0.908-0.103 c0.386-0.056,0.769-0.131,1.154-0.208c0.296-0.06,0.592-0.118,0.885-0.191c0.363-0.089,0.723-0.195,1.083-0.304 c0.321-0.097,0.641-0.197,0.957-0.309c0.317-0.113,0.632-0.237,0.946-0.366c0.358-0.146,0.712-0.3,1.062-0.466 c0.136-0.064,0.275-0.112,0.41-0.18c0.143-0.072,0.272-0.159,0.413-0.233c0.359-0.189,0.712-0.389,1.061-0.599 c0.264-0.159,0.523-0.32,0.778-0.489c0.323-0.214,0.637-0.439,0.949-0.67c0.26-0.193,0.516-0.388,0.765-0.592 c0.281-0.23,0.554-0.471,0.824-0.716c0.254-0.231,0.505-0.463,0.747-0.704c0.242-0.242,0.474-0.493,0.705-0.747 c0.245-0.27,0.485-0.542,0.715-0.823c0.204-0.249,0.399-0.506,0.592-0.766c0.232-0.311,0.456-0.626,0.67-0.949 c0.169-0.254,0.33-0.514,0.489-0.778c0.21-0.349,0.41-0.702,0.599-1.061c0.074-0.141,0.162-0.27,0.233-0.413l15.437-30.874 h72.149c11.791,0,21.333,9.542,21.333,21.333V448.005z"/><path d="M320.002,149.338h-128c-11.782,0-21.333,9.551-21.333,21.333c0,11.782,9.551,21.333,21.333,21.333h128 c11.782,0,21.333-9.551,21.333-21.333C341.336,158.889,331.784,149.338,320.002,149.338z"/></g></g></g></svg>' },
+            { label: 'quality', value: match.technical_details?.video_quality, svg: '<svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 5V19M17 5V19M3 8H7M17 8H21M3 16H7M17 16H21M3 12H7M17 12H21M6.2 20H17.8C18.9201 20 19.4802 20 19.908 19.782C20.2843 19.5903 20.5903 19.2843 20.782 18.908C21 18.4802 21 17.9201 21 16.8V7.2C21 6.0799 21 5.51984 20.782 5.09202C20.5903 4.71569 20.2843 4.40973 19.908 4.21799C19.4802 4 18.9201 4 17.8 4H6.2C5.0799 4 4.51984 4 4.09202 4.21799C3.71569 4.40973 3.40973 4.71569 3.21799 5.09202C3 5.51984 3 6.07989 3 7.2V16.8C3 17.9201 3 18.4802 3.21799 18.908C3.40973 19.2843 3.71569 19.5903 4.09202 19.782C4.51984 20 5.07989 20 6.2 20Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
             { label: 'audioFormat', value: match.technical_details?.audio_format, svg: '<svg viewBox="0 0 22 22" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"><polyline class="cls-1" points="23.45 11.04 21.55 11.04 18.68 17.73 17.73 17.73 17.73 6.27 16.77 6.27 12.96 22.5 12 22.5 12 1.5 11.04 1.5 7.23 17.73 6.27 17.73 6.27 6.27 6.27 6.27 5.32 6.27 2.46 11.04 0.55 11.04"  stroke="currentcolor" stroke-width="2" stroke-linecap="round"/></svg>' },
-            { label: 'bitrate',     value: (match.technical_details?.video_bitrate ? match.technical_details.video_bitrate + ' Mbps' : ''),   svg: '<svg viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 11V8.5C17 7.67157 16.3284 7 15.5 7H5.5C4.67157 7 4 7.67157 4 8.5V16.5C4 17.3284 4.67157 18 5.5 18H15.5C16.3284 18 17 17.3284 17 16.5V14.5" stroke="currentcolor" stroke-width="2" stroke-linecap="round"/><path d="M17 11L20.2764 9.3618C20.6088 9.19558 21 9.43733 21 9.80902V15.2785C21 15.6276 20.6513 15.8692 20.3244 15.7467L17 14.5" stroke="currentcolor" stroke-width="2" stroke-linecap="round"/></svg>' },
-            { label: 'duration',    value: match.technical_details?.duration,                    svg: '<svg viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12ZM3.00683 12C3.00683 16.9668 7.03321 20.9932 12 20.9932C16.9668 20.9932 20.9932 16.9668 20.9932 12C20.9932 7.03321 16.9668 3.00683 12 3.00683C7.03321 3.00683 3.00683 7.03321 3.00683 12Z" fill="currentcolor"/><path d="M12 5C11.4477 5 11 5.44771 11 6V12.4667C11 12.4667 11 12.7274 11.1267 12.9235C11.2115 13.0898 11.3437 13.2343 11.5174 13.3346L16.1372 16.0019C16.6155 16.278 17.2271 16.1141 17.5032 15.6358C17.7793 15.1575 17.6155 14.5459 17.1372 14.2698L13 11.8812V6C13 5.44772 12.5523 5 12 5Z" fill="currentcolor"/></svg>' },
-            { label: 'fileSize',    value: Utils.formatSize(match.technical_details?.file_size), svg: '<svg viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 9V17.8C19 18.9201 19 19.4802 18.782 19.908C18.5903 20.2843 18.2843 20.5903 17.908 20.782C17.4802 21 16.9201 21 15.8 21H8.2C7.07989 21 6.51984 21 6.09202 20.782C5.71569 20.5903 5.40973 20.2843 5.21799 19.908C5 19.4802 5 18.9201 5 17.8V6.2C5 5.07989 5 4.51984 5.21799 4.09202C5.40973 3.71569 5.71569 3.40973 6.09202 3.21799C6.51984 3 7.0799 3 8.2 3H13M19 9L13 3M19 9H14C13.4477 9 13 8.55228 13 8V3" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+            { label: 'bitrate', value: (match.technical_details?.video_bitrate ? match.technical_details.video_bitrate + ' Mbps' : ''), svg: '<svg viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 11V8.5C17 7.67157 16.3284 7 15.5 7H5.5C4.67157 7 4 7.67157 4 8.5V16.5C4 17.3284 4.67157 18 5.5 18H15.5C16.3284 18 17 17.3284 17 16.5V14.5" stroke="currentcolor" stroke-width="2" stroke-linecap="round"/><path d="M17 11L20.2764 9.3618C20.6088 9.19558 21 9.43733 21 9.80902V15.2785C21 15.6276 20.6513 15.8692 20.3244 15.7467L17 14.5" stroke="currentcolor" stroke-width="2" stroke-linecap="round"/></svg>' },
+            { label: 'duration', value: match.technical_details?.duration, svg: '<svg viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12ZM3.00683 12C3.00683 16.9668 7.03321 20.9932 12 20.9932C16.9668 20.9932 20.9932 16.9668 20.9932 12C20.9932 7.03321 16.9668 3.00683 12 3.00683C7.03321 3.00683 3.00683 7.03321 3.00683 12Z" fill="currentcolor"/><path d="M12 5C11.4477 5 11 5.44771 11 6V12.4667C11 12.4667 11 12.7274 11.1267 12.9235C11.2115 13.0898 11.3437 13.2343 11.5174 13.3346L16.1372 16.0019C16.6155 16.278 17.2271 16.1141 17.5032 15.6358C17.7793 15.1575 17.6155 14.5459 17.1372 14.2698L13 11.8812V6C13 5.44772 12.5523 5 12 5Z" fill="currentcolor"/></svg>' },
+            { label: 'fileSize', value: Utils.formatSize(match.technical_details?.file_size), svg: '<svg viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 9V17.8C19 18.9201 19 19.4802 18.782 19.908C18.5903 20.2843 18.2843 20.5903 17.908 20.782C17.4802 21 16.9201 21 15.8 21H8.2C7.07989 21 6.51984 21 6.09202 20.782C5.71569 20.5903 5.40973 20.2843 5.21799 19.908C5 19.4802 5 18.9201 5 17.8V6.2C5 5.07989 5 4.51984 5.21799 4.09202C5.40973 3.71569 5.71569 3.40973 6.09202 3.21799C6.51984 3 7.0799 3 8.2 3H13M19 9L13 3M19 9H14C13.4477 9 13 8.55228 13 8V3" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
         ];
 
         const result = this.setDetailList(items);
-        
+
         if (!divId) {
             return result;
         } else {
@@ -625,13 +625,13 @@ const Elements = {
 
     renderRefereeInfo(detail, divId, section) {
         const rows = [
-            { label: 'referee',       value: detail.referees?.referee,                 svg: '<svg viewBox="0 0 480 480" xml:space="preserve" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style type="text/css">.st0{fill:currentcolor;}</style><g><path class="st0" d="M314.022,167.059c-21.788,0-41.358,0-60.564,0H0v91.268l122.43,21.778c23.356,4.153,43.101,19.682,52.644,41.4 c0,0,4.585,8.504,7.837,17.85c19.608,56.341,68.563,99.722,131.111,99.722c75.117,0,136.009-60.897,136.009-136.01 C450.031,227.956,389.139,167.059,314.022,167.059z M314.022,355.472c-28.945,0-52.408-23.464-52.408-52.404 c0-28.939,23.464-52.413,52.408-52.413c28.944,0,52.408,23.474,52.408,52.413C366.43,332.008,342.966,355.472,314.022,355.472z"/><path class="st0" d="M375.991,72.922c-40.945,0-274.535,0-274.535,0L2.008,144.233h145.575h125.84h40.94 c86.056,0,156.068,70.772,156.068,156.828c0,4.428-0.299,8.787-0.666,13.127l18.839-28.988c0.166-0.245,0.318-0.5,0.48-0.744 l3.478-5.721C504.824,258.307,512,234.491,512,208.932C512,133.82,451.108,72.922,375.991,72.922z M291.391,130.821h-62.66 l55.66-46.662h62.66L291.391,130.821z"/></g></svg>'},
-            { label: 'refereeAssis',  value: detail.referees?.assistants?.join(' · '), svg: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 21V3.90002C5 3.90002 5.875 3 8.5 3C11.125 3 12.875 4.8 15.5 4.8C18.125 4.8 19 3.9 19 3.9V14.7C19 14.7 18.125 15.6 15.5 15.6C12.875 15.6 11.125 13.8 8.5 13.8C5.875 13.8 5 14.7 5 14.7" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
-            { label: 'refereeFourth', value: detail.referees?.fourth_official,         svg: '<svg viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.1299 13.2539H14.002V7.04688H12.0059L7.85645 13.6025L7.94531 14.8467H12.0264V17H14.002V14.8467H15.1299V13.2539ZM12.0264 13.2539H9.8252L11.8965 9.96582L12.0264 9.74023V13.2539Z" fill="currentcolor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" fill="currentcolor"/></svg>'},
+            { label: 'referee', value: detail.referees?.referee, svg: '<svg viewBox="0 0 480 480" xml:space="preserve" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style type="text/css">.st0{fill:currentcolor;}</style><g><path class="st0" d="M314.022,167.059c-21.788,0-41.358,0-60.564,0H0v91.268l122.43,21.778c23.356,4.153,43.101,19.682,52.644,41.4 c0,0,4.585,8.504,7.837,17.85c19.608,56.341,68.563,99.722,131.111,99.722c75.117,0,136.009-60.897,136.009-136.01 C450.031,227.956,389.139,167.059,314.022,167.059z M314.022,355.472c-28.945,0-52.408-23.464-52.408-52.404 c0-28.939,23.464-52.413,52.408-52.413c28.944,0,52.408,23.474,52.408,52.413C366.43,332.008,342.966,355.472,314.022,355.472z"/><path class="st0" d="M375.991,72.922c-40.945,0-274.535,0-274.535,0L2.008,144.233h145.575h125.84h40.94 c86.056,0,156.068,70.772,156.068,156.828c0,4.428-0.299,8.787-0.666,13.127l18.839-28.988c0.166-0.245,0.318-0.5,0.48-0.744 l3.478-5.721C504.824,258.307,512,234.491,512,208.932C512,133.82,451.108,72.922,375.991,72.922z M291.391,130.821h-62.66 l55.66-46.662h62.66L291.391,130.821z"/></g></svg>' },
+            { label: 'refereeAssis', value: detail.referees?.assistants?.join(' · '), svg: '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 21V3.90002C5 3.90002 5.875 3 8.5 3C11.125 3 12.875 4.8 15.5 4.8C18.125 4.8 19 3.9 19 3.9V14.7C19 14.7 18.125 15.6 15.5 15.6C12.875 15.6 11.125 13.8 8.5 13.8C5.875 13.8 5 14.7 5 14.7" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+            { label: 'refereeFourth', value: detail.referees?.fourth_official, svg: '<svg viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.1299 13.2539H14.002V7.04688H12.0059L7.85645 13.6025L7.94531 14.8467H12.0264V17H14.002V14.8467H15.1299V13.2539ZM12.0264 13.2539H9.8252L11.8965 9.96582L12.0264 9.74023V13.2539Z" fill="currentcolor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" fill="currentcolor"/></svg>' },
         ];
-        
+
         const result = this.setDetailList(rows);
-        
+
         if (!divId) {
             return result;
         } else {
@@ -669,7 +669,7 @@ const Elements = {
         const attendance = (Array.isArray(detail.attendance) ? detail.attendance : [detail.attendance])
             .filter(item => item && item.value != null);
         const hasAttendance = attendance.length > 0;
-        const hasRevenue    = detail.revenue?.value != null;
+        const hasRevenue = detail.revenue?.value != null;
 
         if (!hasAttendance && !hasRevenue) {
             if (divId) {
@@ -768,7 +768,7 @@ const Elements = {
         ];
 
         const result = Elements.setDetailList(rows);
-        
+
         if (!divId) {
             return result;
         } else {
@@ -795,8 +795,8 @@ const Elements = {
     // do time (tla): ex. tla "AFE" no time e "FER" nos lances. Ordem: sigla do mandante → sigla do visitante
     // (o outro time é o mandante) → slug do time no lance. Sem nenhuma pista, mantém a comparação antiga.
     makeSideResolver(detail, homeTla) {
-        const items  = [...(detail.plays || []), ...(detail.penalties || [])];
-        const abbrs  = [...new Set(items.map(i => i.teamAbbr).filter(Boolean))];
+        const items = [...(detail.plays || []), ...(detail.penalties || [])];
+        const abbrs = [...new Set(items.map(i => i.teamAbbr).filter(Boolean))];
         const awayTla = detail.away_team?.tla;
         const norm = v => Utils.slugify(v || '');
         const homeSlug = norm(detail.home_team?.name);
@@ -818,10 +818,10 @@ const Elements = {
     },
 
     renderPlays(detail, homeTeamAbbr) {
-        const plays   = detail.plays;
+        const plays = detail.plays;
         const isHomePlay = this.makeSideResolver(detail, homeTeamAbbr);
         const section = document.getElementById('mePlaysSection');
-        const list    = document.getElementById('mePlaysList');
+        const list = document.getElementById('mePlaysList');
 
         if (!plays?.length) return;
 
@@ -842,10 +842,10 @@ const Elements = {
             if (entry.type === 'period') {
                 return `<div class="plays-period-label">${entry.label}</div>`;
             }
-            const play   = entry.data;
+            const play = entry.data;
             const isHome = isHomePlay(play);
-            const badge  = this.goalTypeBadge(play.playType);
-            const icon   = this.playTypeBadge(play.playType);
+            const badge = this.goalTypeBadge(play.playType);
+            const icon = this.playTypeBadge(play.playType);
             const minute = `${play.minute}<span class="plays-minute-mark">'</span>`;
 
             const nameContent = this.getPlayerNameContent(play, isHome);
@@ -874,11 +874,11 @@ const Elements = {
 
     getPlayerNameContent(play, isHome) {
         if (play.playType === 'SUBSTITUTION') {
-            const inName  = play.playerIn?.popularName  || play.playerIn?.name  || '—';
+            const inName = play.playerIn?.popularName || play.playerIn?.name || '—';
             const outName = play.playerOut?.popularName || play.playerOut?.name || '—';
             const sideClass = isHome ? 'plays-sub--home' : 'plays-sub--away';
 
-            const lineIn  = isHome
+            const lineIn = isHome
                 ? `<span class="plays-sub-line">${inName} <span class="plays-sub-in">▲</span></span>`
                 : `<span class="plays-sub-line"><span class="plays-sub-in">▲</span> ${inName}</span>`;
 
@@ -899,35 +899,35 @@ const Elements = {
     renderPenalties(detail, homeTla) {
         const penalties = detail.penalties;
         if (!penalties?.length) return;
- 
+
         const container = document.getElementById('mePenaltiesSection');
-        const list      = document.getElementById('mePenaltiesList');
+        const list = document.getElementById('mePenaltiesList');
         if (!container || !list) return;
- 
+
         const homeTeam = detail.home_team;
         const awayTeam = detail.away_team;
         const penScore = detail.score?.penalties; // { home: N, away: N } ou null
- 
+
         // Quem bateu primeiro
-        const isHomeKick  = this.makeSideResolver(detail, homeTla);
+        const isHomeKick = this.makeSideResolver(detail, homeTla);
         const firstIsHome = isHomeKick(penalties[0]);
- 
+
         // Separa cobranças por time, mantendo índice de rodada
         const home = [], away = [];
         penalties.forEach(p => {
             if (isHomeKick(p)) home.push(p);
-            else                        away.push(p);
+            else away.push(p);
         });
         const rounds = Math.max(home.length, away.length);
- 
+
         // ── Header: escudos, nomes e placar ──────────────────────────────────
         const scoreDisplay = penScore
             ? `<span class="pen-score">${penScore.home} × ${penScore.away}</span>`
             : '';
- 
+
         const homeLogo = homeTeam?.escudo_svg || homeTeam?.escudo_png || '';
         const awayLogo = awayTeam?.escudo_svg || awayTeam?.escudo_png || '';
- 
+
         let html = `
             ${this.getTeamHeaderList(detail)}
             <div class="pen-score-row">
@@ -939,14 +939,14 @@ const Elements = {
                 <span style="text-align: left;">${!firstIsHome ? '↓' : ''} </span>
             </div>
         `;
- 
+
         // ── Linhas de cobranças ───────────────────────────────────────────────
         for (let i = 0; i < rounds; i++) {
             // Se firstIsHome: linha = [home[i] | rodada | away[i]]
             // Se firstIsAway: linha = [away[i] | rodada | home[i]] — mas home sempre na esquerda visualmente
             const h = home[i];
             const a = away[i];
- 
+
             const homeCell = h
                 ? `<div class="pen-cell home ${h.scored ? 'scored' : 'missed'}">
                        <span class="pen-icon">${h.scored ? `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="var(--text-primary)" width="12px" height="12px" viewBox="0 0 122.88 122.88" version="1.1" id="Layer_1" style="enable-background:new 0 0 122.88 122.88" xml:space="preserve">
@@ -956,7 +956,7 @@ const Elements = {
                        <span class="pen-name">${h.popularName || h.name || '—'}</span>
                    </div>`
                 : `<div class="pen-cell home empty"></div>`;
- 
+
             const awayCell = a
                 ? `<div class="pen-cell away ${a.scored ? 'scored' : 'missed'}">
                        <span class="pen-name">${a.popularName || a.name || '—'}</span>
@@ -966,12 +966,12 @@ const Elements = {
                     </svg>` : '✕'}</span>
                    </div>`
                 : `<div class="pen-cell away empty"></div>`;
- 
+
             // Destaque visual na rodada que o time que bate primeiro vai
             const roundMark = firstIsHome
                 ? (h ? 'first' : '')
                 : (a ? 'first' : '');
- 
+
             html += `
                 <div class="pen-row">
                     ${homeCell}
@@ -979,7 +979,7 @@ const Elements = {
                     ${awayCell}
                 </div>`;
         }
- 
+
         list.innerHTML = html;
         container.style.display = 'block';
     },
@@ -992,10 +992,10 @@ const Elements = {
             .filter(key => home[key] !== undefined || away[key] !== undefined)
             .map(key => ({
                 label: LanguageManager.t(key),
-                home:  home[key]?.total ?? '—',
-                away:  away[key]?.total ?? '—',
+                home: home[key]?.total ?? '—',
+                away: away[key]?.total ?? '—',
             }));
-        
+
         if (!rows.length) return;
 
         const section = document.getElementById('meStatisticsSection');
@@ -1008,7 +1008,7 @@ const Elements = {
             statsList.innerHTML = this.buildMatchStatistics(detail, home, away);
             return;
         }
-        
+
         statsList.innerHTML = this.getTeamHeaderList(detail);
         statsList.innerHTML += rows
             .filter(s => !(parseFloat(s.home) === 0 && parseFloat(s.away) === 0))
@@ -1017,7 +1017,7 @@ const Elements = {
                 const av = parseFloat(s.away);
                 const total = hv + av;
                 const homePct = total > 0 ? Math.round((hv / total) * 100) : 50;
-                const hasBar  = !isNaN(hv) && !isNaN(av);
+                const hasBar = !isNaN(hv) && !isNaN(av);
                 let percentSignal = '';
                 if (s.label.includes(' (%)')) {
                     s.label = s.label.replace(' (%)', '');
@@ -1179,8 +1179,8 @@ const Elements = {
 
         const resultIcon = r => {
             const v = (r || '').toUpperCase();
-            if (v === 'VICTORY' || v === 'WIN')  return `<span class="me-form-win">${LanguageManager.t('formWin')}</span>`;
-            if (v === 'DEFEAT'  || v === 'LOSS') return `<span class="me-form-loss">${LanguageManager.t('formLoss')}</span>`;
+            if (v === 'VICTORY' || v === 'WIN') return `<span class="me-form-win">${LanguageManager.t('formWin')}</span>`;
+            if (v === 'DEFEAT' || v === 'LOSS') return `<span class="me-form-loss">${LanguageManager.t('formLoss')}</span>`;
             return `<span class="me-form-draw">${LanguageManager.t('formDraw')}</span>`;
         };
 
@@ -1226,7 +1226,7 @@ const Elements = {
                         <span>${LanguageManager.t(team.name) || ''}</span>
                     </div>
                     ${formation ? `<div class="me-lineup-formation">${formation}</div>` : ''}
-                    ${coach     ? `<div class="me-lineup-coach">${LanguageManager.t('coach')}: ${coach}</div>` : ''}
+                    ${coach ? `<div class="me-lineup-coach">${LanguageManager.t('coach')}: ${coach}</div>` : ''}
                 </div>
             </div>
             ${startingXI.map(p => `
@@ -1320,25 +1320,25 @@ const ArchiveStatus = {
     START: { h: 1, s: 0 },
     END: { h: 5, s: 0 },
     _RE: {
-        token:   /(\d{1,3}):(\d{2})|\b(in[ií]cio|come[cç]o|kick-?off|start|fim|final|t[eé]rmino|end)\b/gi,
+        token: /(\d{1,3}):(\d{2})|\b(in[ií]cio|come[cç]o|kick-?off|start|fim|final|t[eé]rmino|end)\b/gi,
         isStart: /^(?:in[ií]cio|come[cç]o|kick-?off|start)$/i,
-        h1:      /(?:1\s*[ºo°ª]?\s*(?:t\b|tempo)|primeiro\s+tempo|1st\s+half|first\s+half)/i,
-        h2:      /(?:2\s*[ºo°ª]?\s*(?:t\b|tempo)|segundo\s+tempo|2nd\s+half|second\s+half)/i,
-        et:      /prorroga[cç][aã]o|extra[\s-]?time|\bET\b/i,
+        h1: /(?:1\s*[ºo°ª]?\s*(?:t\b|tempo)|primeiro\s+tempo|1st\s+half|first\s+half)/i,
+        h2: /(?:2\s*[ºo°ª]?\s*(?:t\b|tempo)|segundo\s+tempo|2nd\s+half|second\s+half)/i,
+        et: /prorroga[cç][aã]o|extra[\s-]?time|\bET\b/i,
         quality: /\b(4k|2160p|1440p|1080[pi]|720p|576p|480p|360p|full\s?hd|hd|sd)\b/i,
-        origin:  /(?:origem|origin|fonte|source)\s*:?\s*([^.;,\n]+)/i,
+        origin: /(?:origem|origin|fonte|source)\s*:?\s*([^.;,\n]+)/i,
         missing: /falt|sem\b|ausen|indispon|cortad|corte|missing|without|no\s+(?:content|video)/i,
-        from:    /a\s+partir\s+d[eo]|desde|come[cç]a|inicia|starts?\s+(?:at|from)|from\b/i,
-        until:   /\bat[eé](?![a-zà-ú])|termina|acaba|ends?\s+at|until/i,
-        guard:   /dispon|apenas|somente|s[oó]\b|only|available|sem\b|falt|entre|between|a\s+partir|from/i,
-        avail:   /dispon[ií]vel|available|possui|inclui|includes|\bhas\b|\bwith\b/i,
-        neg:     /\bsem\b|n[aã]o\s+(?:tem|possui|h[aá])|ausen|without|\bno\s+(?:pre|post)/i,
-        pre:     /pr[eé][\s-]?jogo|pre[\s-]?game|pre[\s-]?match/i,
-        post:    /p[oó]s[\s-]?jogo|post[\s-]?game|post[\s-]?match/i,
-        both:    /pr[eé]\s*\/\s*p[oó]s/i,
-        pens:    /p[eê]naltis|penalt(?:y|ies)|shoot-?out/i,
-        prize:   /premia[cç][aã]o|awards?\b|medal/i,
-        trophy:  /ta[cç]a|trophy|levantamento/i,
+        from: /a\s+partir\s+d[eo]|desde|come[cç]a|inicia|starts?\s+(?:at|from)|from\b/i,
+        until: /\bat[eé](?![a-zà-ú])|termina|acaba|ends?\s+at|until/i,
+        guard: /dispon|apenas|somente|s[oó]\b|only|available|sem\b|falt|entre|between|a\s+partir|from/i,
+        avail: /dispon[ií]vel|available|possui|inclui|includes|\bhas\b|\bwith\b/i,
+        neg: /\bsem\b|n[aã]o\s+(?:tem|possui|h[aá])|ausen|without|\bno\s+(?:pre|post)/i,
+        pre: /pr[eé][\s-]?jogo|pre[\s-]?game|pre[\s-]?match/i,
+        post: /p[oó]s[\s-]?jogo|post[\s-]?game|post[\s-]?match/i,
+        both: /pr[eé]\s*\/\s*p[oó]s/i,
+        pens: /p[eê]naltis|penalt(?:y|ies)|shoot-?out/i,
+        prize: /premia[cç][aã]o|awards?\b|medal/i,
+        trophy: /ta[cç]a|trophy|levantamento/i,
     },
 
     // Tempo (1–4: 1º, 2º, 1º e 2º da prorrogação) citado perto de um marcador
@@ -1371,7 +1371,7 @@ const ArchiveStatus = {
     _pos(t, inherited) {
         const half = t.half || inherited;
         if (t.kind === 'start') return { h: half || 1, s: 0 };
-        if (t.kind === 'end')   return half ? { h: half + 1, s: 0 } : this.END;
+        if (t.kind === 'end') return half ? { h: half + 1, s: 0 } : this.END;
         if (half) return { h: half, s: t.sec };
         if (t.sec < 3000) return { h: 1, s: t.sec };
         if (t.sec < 5700) return { h: 2, s: t.sec - 2700 };
@@ -1407,11 +1407,11 @@ const ArchiveStatus = {
                     if (hasPost) setPart('post', v, true);
                     used = true;
                 }
-                if (avail && !neg && R.et.test(s))   { out.et = true;   used = true; }
+                if (avail && !neg && R.et.test(s)) { out.et = true; used = true; }
                 if (avail && !neg && R.pens.test(s)) { out.pens = true; used = true; }
                 // Indicativos opcionais (só quando explícitos e sem negação)
                 if (!neg && !hasPre && !hasPost && !R.et.test(s) && !R.pens.test(s)) {
-                    if (R.prize.test(s))  { out.prize = true;  used = true; }
+                    if (R.prize.test(s)) { out.prize = true; used = true; }
                     if (R.trophy.test(s)) { out.trophy = true; used = true; }
                 }
             }
@@ -1464,7 +1464,7 @@ const ArchiveStatus = {
         const D = Math.max(base, ...events.flatMap(e => [e.a, e.b].filter(p => p.h === half).map(p => Math.ceil(p.s / 60) * 60)));
         const clip = e => {
             const from = e.a.h < half ? 0 : e.a.h > half ? null : e.a.s;
-            const to   = e.b.h > half ? D : e.b.h < half ? null : e.b.s;
+            const to = e.b.h > half ? D : e.b.h < half ? null : e.b.s;
             return from === null || to === null || to <= from ? null : { from, to, state: e.state, label: e.label || '' };
         };
         const parts = events.map(clip).filter(Boolean);

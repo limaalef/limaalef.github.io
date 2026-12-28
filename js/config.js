@@ -13,7 +13,7 @@ const CONFIG = {
         carnaval: 'https://api-archive.limaalef.com/matches/carnaval'
     },
     // API administrativa (busca de times/narradores no admin). Exige "Authorization: Bearer <token da sessão admin>".
-    ADMIN_API_BASE:    'https://api-archive.limaalef.com/v2/admin',
+    ADMIN_API_BASE: 'https://api-archive.limaalef.com/v2/admin',
 
     // A edição do matchdata fica em um site próprio; o botão da página do jogo leva para lá com as mesmas queries.
     MATCHDATA_EDIT_URL: 'https://admin-archive.limaalef.com/matchdata/',
@@ -21,12 +21,12 @@ const CONFIG = {
     HOME_BROWSE_API_BASE: 'https://api-archive.limaalef.com/browse',
     ENTERTAINMENT_API_BASE: 'https://api-archive.limaalef.com/v2/entertainment/',   // /index e /programs/<id> (KV)
     DIRECTORY_API_BASE: 'https://api-archive.limaalef.com/directory',   // /teams, /competitions, /commentary (KV)
-    BANNERS_API_BASE:  'https://api-archive.limaalef.com/banners',
-    REQUEST_API_BASE:  'https://api-archive.limaalef.com',
+    BANNERS_API_BASE: 'https://api-archive.limaalef.com/banners',
+    REQUEST_API_BASE: 'https://api-archive.limaalef.com',
     PAYMENTS_API_BASE: 'https://api-archive.limaalef.com',
-    GOOGLE_CLIENT_ID:  '879308026481-pl1bc6q5vrdng493omm4i40nddavgt6a.apps.googleusercontent.com',
-    CHANGELOG_URL:     'https://api-archive.limaalef.com/changelog',
-    CONTEXT_API_URL:   'https://api.limaalef.com/archive/matches?', 
+    GOOGLE_CLIENT_ID: '879308026481-pl1bc6q5vrdng493omm4i40nddavgt6a.apps.googleusercontent.com',
+    CHANGELOG_URL: 'https://api-archive.limaalef.com/changelog',
+    CONTEXT_API_URL: 'https://api.limaalef.com/archive/matches?',
     IMAGE_CONTENT_URL: 'https://img.limaalef.com/',
     DEFAULT_ITEMS_PER_PAGE: 52,
     currentSport: 'football',
@@ -35,16 +35,16 @@ const CONFIG = {
 // ── Navegação inferior (modo webapp / celular) ─────────────────────────────
 const AppNav = {
     ICONS: {
-        home:       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
+        home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
         collection: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>',
-        requests:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg>',
-        about:      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>'
+        requests: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h7"/></svg>',
+        about: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>'
     },
     ITEMS: [
-        { id: 'home',       href: '/index.html',       key: 'navHome',       pages: ['index'] },
-        { id: 'about',      href: '/about.html',       key: 'navAbout',      pages: ['about'] },
-        { id: 'collection', href: '/collection.html',  key: 'navCollection', pages: ['collection', 'programs', 'detail', 'match', 'watch', 'event', 'storage', 'changelog', 'teams', 'competitions', 'commentators'] },
-        { id: 'requests',   href: '/my-requests.html', key: 'myrequests',    pages: ['my-requests', 'request-detail'] }
+        { id: 'home', href: '/index.html', key: 'navHome', pages: ['index'] },
+        { id: 'about', href: '/about.html', key: 'navAbout', pages: ['about'] },
+        { id: 'collection', href: '/collection.html', key: 'navCollection', pages: ['collection', 'programs', 'detail', 'match', 'watch', 'event', 'storage', 'changelog', 'teams', 'competitions', 'commentators'] },
+        { id: 'requests', href: '/my-requests.html', key: 'myrequests', pages: ['my-requests', 'request-detail'] }
     ],
 
     currentPage() {

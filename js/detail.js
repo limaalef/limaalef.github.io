@@ -184,12 +184,12 @@ const SidebarManager = {
         // Detalhes específicos
         const pairs = [];
         if (info.type === 'club') {
-            if (info.country)       pairs.push(['País',     info.country]);
-            if (info.founded_year)  pairs.push(['Fundação', info.founded_year]);
+            if (info.country) pairs.push(['País', info.country]);
+            if (info.founded_year) pairs.push(['Fundação', info.founded_year]);
         } else if (info.type === 'competition') {
             if (info.organizer) pairs.push(['Organização', info.organizer]);
-            if (info.format)    pairs.push(['Sistema',     info.format]);
-            if (info.scope)     pairs.push(['Âmbito',      info.scope]);
+            if (info.format) pairs.push(['Sistema', info.format]);
+            if (info.scope) pairs.push(['Âmbito', info.scope]);
         }
 
         // Pares extras opcionais vindos do CollectionsDB (campo details[])
@@ -266,7 +266,7 @@ const CollectionApp = {
             const apiResponse = this._prefetched || await APIService.fetchByTeam(AppState.currentPage, AppState.itemsPerPage);
             this._prefetched = null;
             PaginationManager.update(apiResponse);
-            AppState.matches         = APIService.transformData(apiResponse);
+            AppState.matches = APIService.transformData(apiResponse);
             AppState.filteredMatches = AppState.matches;
             Renderer.populateYearFilter();
             Renderer.render();
@@ -276,9 +276,9 @@ const CollectionApp = {
             document.getElementById('mainControls').style.display = '';
 
             const totalRecords = apiResponse?.pagination?.total_items ||
-                                 apiResponse?.total_registros ||
-                                 apiResponse?.total_records ||
-                                 AppState.matches.length;
+                apiResponse?.total_registros ||
+                apiResponse?.total_records ||
+                AppState.matches.length;
 
             const message = `${AppState.matches.length} ${LanguageManager.t('games').toLowerCase()} ${LanguageManager.t('loadedText')} (${totalRecords} total) - ${LanguageManager.t('page')} ${AppState.currentPage}/${AppState.totalPages}`;
             Utils.showNotification(message, 'success');
@@ -364,14 +364,14 @@ const CollectionApp = {
 
     init() {
         const _origPaginationUpdate = PaginationManager.update.bind(PaginationManager);
-        PaginationManager.update = function(apiResponse) {
+        PaginationManager.update = function (apiResponse) {
             _origPaginationUpdate(apiResponse);
             const pagination = document.getElementById('pagination');
             if (pagination) pagination.hidden = AppState.totalPages < 2;
         };
 
         const _origFilterApply = FilterManager.apply.bind(FilterManager);
-        FilterManager.apply = function() {
+        FilterManager.apply = function () {
             const query = document.getElementById('searchInput').value;
             const year = CollectionState.yearFilter;
             AppState.filteredMatches = AppState.matches.filter(match =>
@@ -401,12 +401,12 @@ const CollectionApp = {
         document.getElementById('searchInput').addEventListener('input', () => FilterManager.apply());
 
         document.getElementById('firstPage').addEventListener('click', () => PaginationManager.goToFirst());
-        document.getElementById('prevPage').addEventListener('click',  () => PaginationManager.goToPrevious());
-        document.getElementById('nextPage').addEventListener('click',  () => PaginationManager.goToNext());
-        document.getElementById('lastPage').addEventListener('click',  () => PaginationManager.goToLast());
+        document.getElementById('prevPage').addEventListener('click', () => PaginationManager.goToPrevious());
+        document.getElementById('nextPage').addEventListener('click', () => PaginationManager.goToNext());
+        document.getElementById('lastPage').addEventListener('click', () => PaginationManager.goToLast());
 
         document.addEventListener('keydown', (e) => {
-            const modalOpen    = document.getElementById('modal').classList.contains('active');
+            const modalOpen = document.getElementById('modal').classList.contains('active');
             const searchFocused = document.activeElement === document.getElementById('searchInput');
 
             if (e.key === 'f' && !modalOpen && !searchFocused) {
@@ -418,10 +418,10 @@ const CollectionApp = {
 };
 
 // Patch: PaginationManager chama CollectionApp.loadData em vez de App.loadData
-PaginationManager.goToFirst    = function () { if (AppState.currentPage > 1) { AppState.currentPage = 1; CollectionApp.loadData(); } };
+PaginationManager.goToFirst = function () { if (AppState.currentPage > 1) { AppState.currentPage = 1; CollectionApp.loadData(); } };
 PaginationManager.goToPrevious = function () { if (AppState.currentPage > 1) { AppState.currentPage--; CollectionApp.loadData(); } };
-PaginationManager.goToNext     = function () { if (AppState.currentPage < AppState.totalPages) { AppState.currentPage++; CollectionApp.loadData(); } };
-PaginationManager.goToLast     = function () { if (AppState.currentPage < AppState.totalPages) { AppState.currentPage = AppState.totalPages; CollectionApp.loadData(); } };
+PaginationManager.goToNext = function () { if (AppState.currentPage < AppState.totalPages) { AppState.currentPage++; CollectionApp.loadData(); } };
+PaginationManager.goToLast = function () { if (AppState.currentPage < AppState.totalPages) { AppState.currentPage = AppState.totalPages; CollectionApp.loadData(); } };
 
 window.addEventListener('DOMContentLoaded', async () => {
     await window._headerPromise;

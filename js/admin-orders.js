@@ -1,25 +1,25 @@
 // ── Configuração ───────────────────────────────────────────────────────────
 const ADM_CFG = {
-    apiBase:        CONFIG.REQUEST_API_BASE,
-    paymentsBase:   CONFIG.PAYMENTS_API_BASE || 'https://payments.limaalef.com',
+    apiBase: CONFIG.REQUEST_API_BASE,
+    paymentsBase: CONFIG.PAYMENTS_API_BASE || 'https://payments.limaalef.com',
 };
 
 AdmNav.layer('match', () => !!document.querySelector('#modal.active:not(.closing)'), () => MatchModal.close());
 AdmNav.layer('ent', () => !!document.querySelector('#ent-modal.active'), () => Ent.closeModal());
 AdmNav.layer('banner', () => !document.getElementById('bn-editor').classList.contains('is-hidden'), () => AdminBanners.closeEditor());
-const session   = Auth.admin;
+const session = Auth.admin;
 AdminBanners.init();
 AdminBrowse.init();
 AdminDownloads.init({
-    fetch:     (url, options) => admFetch(url, options),
-    apiBase:   ADM_CFG.apiBase,
+    fetch: (url, options) => admFetch(url, options),
+    apiBase: ADM_CFG.apiBase,
     openOrder: id => AdmNav.go('orders', id)
 });
 AdminUserPricing.init({
-    fetch:   (url, options) => admFetch(url, options),
+    fetch: (url, options) => admFetch(url, options),
     apiBase: ADM_CFG.paymentsBase,
     // usuários que já fizeram pedidos (para sugerir o e-mail)
-    users:   () => {
+    users: () => {
         const byEmail = new Map();
         allOrders.forEach(o => {
             const email = (o.user?.email || '').trim().toLowerCase();
@@ -31,9 +31,9 @@ AdminUserPricing.init({
         return [...byEmail.values()];
     }
 });
-let allOrders    = [];
+let allOrders = [];
 let filterStatus = '';
-let filterQuery  = '';
+let filterQuery = '';
 
 // ── Navegação da sidebar ───────────────────────────────────────────────────
 function switchPanel(name) {
@@ -106,14 +106,14 @@ function showDashboard() {
 async function loadOrders() {
     document.getElementById('adm-loading').classList.remove('is-hidden');
     document.getElementById('adm-empty').classList.add('is-hidden');
-    document.getElementById('adm-tbody').innerHTML       = '';
+    document.getElementById('adm-tbody').innerHTML = '';
     try {
         const res = await admFetch(`${ADM_CFG.apiBase}/admin/orders`);
         if (res.status === 401 || res.status === 403) return; // sessão encerrada pelo Auth
         const d = await res.json();
         allOrders = d.orders || [];
         renderTable(); updateStats();
-    } catch(e) { document.getElementById('adm-loading').textContent = '⚠ Erro: ' + e.message; }
+    } catch (e) { document.getElementById('adm-loading').textContent = '⚠ Erro: ' + e.message; }
 }
 document.getElementById('adm-refresh').addEventListener('click', loadOrders);
 
@@ -135,10 +135,10 @@ function renderTable() {
     if (filterStatus) orders = orders.filter(o => o.status === filterStatus);
     const type = document.getElementById('adm-type').value;
     if (type) orders = orders.filter(o => (o.items || []).some(it => it.sport === type));
-    if (filterQuery)  orders = orders.filter(o =>
+    if (filterQuery) orders = orders.filter(o =>
         o.id.toLowerCase().includes(filterQuery) ||
-        (o.user?.name||'').toLowerCase().includes(filterQuery) ||
-        (o.user?.email||'').toLowerCase().includes(filterQuery));
+        (o.user?.name || '').toLowerCase().includes(filterQuery) ||
+        (o.user?.email || '').toLowerCase().includes(filterQuery));
     if (!orders.length) {
         tbody.innerHTML = '';
         document.getElementById('adm-empty').classList.remove('is-hidden');
@@ -147,14 +147,14 @@ function renderTable() {
     document.getElementById('adm-empty').classList.add('is-hidden');
     const now = new Date();
     tbody.innerHTML = orders.map(o => {
-        const dt     = new Date(o.createdAt).toLocaleString('pt-BR', { dateStyle:'short', timeStyle:'short' });
-        const total  = (o.items||[]).length;
-        const active = (o.items||[]).filter(it =>
+        const dt = new Date(o.createdAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        const total = (o.items || []).length;
+        const active = (o.items || []).filter(it =>
             it.link && !it.link.disabled && (!it.link.expiresAt || new Date(it.link.expiresAt) > now)
         ).length;
-        const hasAny = (o.items||[]).some(it => it.link);
+        const hasAny = (o.items || []).some(it => it.link);
         const linksCell = hasAny
-            ? `<span class="fw-700 ${active>0?'text-success':'text-error'}">${active}</span><span class="text-xs text-secondary">/${total}</span>`
+            ? `<span class="fw-700 ${active > 0 ? 'text-success' : 'text-error'}">${active}</span><span class="text-xs text-secondary">/${total}</span>`
             : `<span class="text-secondary">—</span>`;
 
         // Pagamento
@@ -174,8 +174,8 @@ function renderTable() {
         }
 
         return `<tr>
-            <td class="col-fit"><code class="text-xs text-secondary nowrap">${o.id.replace('ORD-','')}</code></td>
-            <td><div class="fw-600 nowrap">${esc(o.user?.name||'—')}</div></td>
+            <td class="col-fit"><code class="text-xs text-secondary nowrap">${o.id.replace('ORD-', '')}</code></td>
+            <td><div class="fw-600 nowrap">${esc(o.user?.name || '—')}</div></td>
             <td class="col-fit">${statusPill(o.status)}</td>
             <td class="col-fit text-center fw-700 text-accent">${total}</td>
             <td class="col-fit text-center">${linksCell}</td>
@@ -191,21 +191,21 @@ function renderTable() {
 
 // Pílulas: fundo neutro, bolinha na cor do tema (estilo compartilhado em ui-components.css)
 const ADM_STATUS_KIND = STATUS_KIND;
-const ADM_PAY_KIND    = { approved:'success', pending:'waiting', cancelled:'error' };
+const ADM_PAY_KIND = { approved: 'success', pending: 'waiting', cancelled: 'error' };
 const statusPill = s => pill(ADM_STATUS_KIND[s] || 'off', statusLabel(s));
-const payPill    = (s, label) => pill(ADM_PAY_KIND[s] || 'off', label);
+const payPill = (s, label) => pill(ADM_PAY_KIND[s] || 'off', label);
 
 function statusLabel(s) {
-    return {pending:'Pendente',processing:'Em análise',ready:'Pronto',completed:'Concluído',expired:'Expirado',cancelled:'Cancelado'}[s]||s;
+    return { pending: 'Pendente', processing: 'Em análise', ready: 'Pronto', completed: 'Concluído', expired: 'Expirado', cancelled: 'Cancelado' }[s] || s;
 }
 function updateStats() {
     const c = s => allOrders.filter(o => o.status === s).length;
-    document.getElementById('st-total').textContent      = allOrders.length;
-    document.getElementById('st-pending').textContent    = c('pending');
+    document.getElementById('st-total').textContent = allOrders.length;
+    document.getElementById('st-pending').textContent = c('pending');
     document.getElementById('st-processing').textContent = c('processing');
-    document.getElementById('st-ready').textContent      = c('ready');
-    document.getElementById('st-completed').textContent  = c('completed');
-    document.getElementById('st-expired').textContent    = c('expired');
+    document.getElementById('st-ready').textContent = c('ready');
+    document.getElementById('st-completed').textContent = c('completed');
+    document.getElementById('st-expired').textContent = c('expired');
 }
 
 // ── Modal do pedido ────────────────────────────────────────────────────────
@@ -260,25 +260,25 @@ const ADM_SPORT_LABEL = { football: 'Futebol', multisport: 'Outros esportes', mo
 
 function buildRequestSection(order, item) {
     const link = item.link;
-    const now  = new Date();
+    const now = new Date();
     let linkText = 'Sem link';
     if (link) {
         const expired = link.expiresAt && new Date(link.expiresAt) < now;
         linkText = link.disabled ? 'Pausado'
-                 : expired       ? 'Expirado'
-                 : link.expiresAt ? 'Ativo até ' + new Date(link.expiresAt).toLocaleString('pt-BR')
-                 : 'Ativo, sem expiração';
+            : expired ? 'Expirado'
+                : link.expiresAt ? 'Ativo até ' + new Date(link.expiresAt).toLocaleString('pt-BR')
+                    : 'Ativo, sem expiração';
     }
     // Tudo isto veio do navegador do usuário: escapa antes de montar HTML.
     const rows = [
-        { label: 'Pedido',                 value: esc(order.id) },
-        { label: 'ID solicitado',          value: esc(item.id) },
-        { label: '',                       value: esc(ADM_SPORT_LABEL[item.sport] || item.sport), noNewLine: true },
-        { label: 'Evento',                 value: esc(item.meta) },
-        { label: '',                       value: esc(item.label), noNewLine: true },
-        { label: 'Data',                   value: esc(item.date) },
-        { label: 'Emissora',               value: esc(item.station) },
-        { label: 'Link entregue',          value: esc(linkText) },
+        { label: 'Pedido', value: esc(order.id) },
+        { label: 'ID solicitado', value: esc(item.id) },
+        { label: '', value: esc(ADM_SPORT_LABEL[item.sport] || item.sport), noNewLine: true },
+        { label: 'Evento', value: esc(item.meta) },
+        { label: '', value: esc(item.label), noNewLine: true },
+        { label: 'Data', value: esc(item.date) },
+        { label: 'Emissora', value: esc(item.station) },
+        { label: 'Link entregue', value: esc(linkText) },
     ];
     return `<div class="modal-division" style="margin-bottom:var(--sp-4)">${Elements.section('Dados coletados no pedido', Elements.setDetailList(rows))}</div>`;
 }
@@ -313,19 +313,19 @@ function buildPaymentData(o) {
     if (pay && !(pay.provider === 'paypal' && pay.status === 'approved' && ep)) {
         const pp = pay.provider === 'paypal';
         blocks.push({
-            method:  pp ? 'PayPal' : 'Pix via Mercado Pago',
-            status:  pay.status, paidAt: pay.paidAt,
-            amount:  pay.amount, currency: pay.currency,
+            method: pp ? 'PayPal' : 'Pix via Mercado Pago',
+            status: pay.status, paidAt: pay.paidAt,
+            amount: pay.amount, currency: pay.currency,
             idLabel: pp ? 'ID PayPal' : 'ID MP',
-            id:      pp ? (pay.captureId || pay.paypalOrderId) : pay.mpPaymentId,
+            id: pp ? (pay.captureId || pay.paypalOrderId) : pay.mpPaymentId,
             cancelLabel: pay.status === 'pending' ? (pp ? '✕ Cancelar pagamento' : '✕ Cancelar Pix') : null,
         });
     }
     if (ep) {
         blocks.push({
-            method:  ep.recordedBy === 'paypal:auto' ? 'PayPal' : 'PayPal (registro manual)',
-            status:  'approved', paidAt: ep.paidAt,
-            amount:  ep.amount, currency: ep.currency,
+            method: ep.recordedBy === 'paypal:auto' ? 'PayPal' : 'PayPal (registro manual)',
+            status: 'approved', paidAt: ep.paidAt,
+            amount: ep.amount, currency: ep.currency,
             idLabel: 'ID da transação', id: ep.reference,
         });
     }
@@ -388,13 +388,13 @@ function toggleRow({ key, id, label, on, onText, offText, handler, title }) {
 // Os dois métodos usam o mesmo bloco; só mudam a moeda (fixa em BRL no Pix, editável no PayPal),
 // de onde vem o valor padrão e o campo gravado no pedido.
 const AMT = {
-    pix: { editCur: false, allowZero: true,  settings: 'payment-settings',  hintBase: 'Mercado Pago' },
-    ext: { editCur: true,  allowZero: false, settings: 'external-settings', hintBase: 'PayPal' },
+    pix: { editCur: false, allowZero: true, settings: 'payment-settings', hintBase: 'Mercado Pago' },
+    ext: { editCur: true, allowZero: false, settings: 'external-settings', hintBase: 'PayPal' },
 };
 const AMT_CUR_RE = /^[A-Z]{3}$/;
 const amtState = { pix: null, ext: null };
-const amtId  = (kind, f) => `amt-${kind}-${f}`;
-const amtEl  = (kind, f) => document.getElementById(amtId(kind, f));
+const amtId = (kind, f) => `amt-${kind}-${f}`;
+const amtEl = (kind, f) => document.getElementById(amtId(kind, f));
 const amtNum = (kind, f) => { const v = amtEl(kind, f)?.value ?? ''; return v === '' ? null : parseFloat(v); };
 const amtFix = v => Number(v || 0).toFixed(2);
 const amtCur = kind => AMT[kind].editCur ? (amtEl(kind, 'cur')?.value || '').trim().toUpperCase() : 'BRL';
@@ -405,10 +405,14 @@ function amtLoadState(o) {
     const num = v => (v === '' || v == null || isNaN(parseFloat(v))) ? null : parseFloat(v);
     const ds = o.externalDue || null;
     // discountSaved: o pedido tem desconto próprio (mesmo 0); senão vale o desconto padrão do usuário
-    amtState.pix = { saved: num(o.paymentAmount), savedCur: 'BRL', discount: num(o.paymentDiscount) || 0, discountSaved: o.paymentDiscount != null,
-                     def: null, defCur: 'BRL', userDefault: false };
-    amtState.ext = { saved: ds ? num(ds.amount) : null, savedCur: ds?.currency || null, discount: num(ds?.discount) || 0, discountSaved: !!ds,
-                     def: null, defCur: o.externalDueEffective?.currency || 'USD', userDefault: false };
+    amtState.pix = {
+        saved: num(o.paymentAmount), savedCur: 'BRL', discount: num(o.paymentDiscount) || 0, discountSaved: o.paymentDiscount != null,
+        def: null, defCur: 'BRL', userDefault: false
+    };
+    amtState.ext = {
+        saved: ds ? num(ds.amount) : null, savedCur: ds?.currency || null, discount: num(ds?.discount) || 0, discountSaved: !!ds,
+        def: null, defCur: o.externalDueEffective?.currency || 'USD', userDefault: false
+    };
 }
 
 function amountBlockHtml(o, kind) {
@@ -444,26 +448,26 @@ function amountBlockHtml(o, kind) {
 }
 
 function buildOrderDetail(o) {
-    const now    = new Date();
-    const items  = o.items || [];
-    const total  = items.length;
+    const now = new Date();
+    const items = o.items || [];
+    const total = items.length;
     const active = items.filter(it =>
         it.link && !it.link.disabled && (!it.link.expiresAt || new Date(it.link.expiresAt) > now)
     ).length;
 
     const itemsHtml = items.map((item, idx) => {
-        const link     = item.link;
+        const link = item.link;
         const adminUrl = link ? (link.proxyUrl || '#') : null;
-        const expired  = link && link.expiresAt && new Date(link.expiresAt) < now;
+        const expired = link && link.expiresAt && new Date(link.expiresAt) < now;
         const disabled = link?.disabled;
-        const url      = link ? (link.url || '#') : null;
-        const expText  = !link ? '' : (link.expiresAt
+        const url = link ? (link.url || '#') : null;
+        const expText = !link ? '' : (link.expiresAt
             ? (expired ? 'Expirado' : '') + ' ' + new Date(link.expiresAt).toLocaleString('pt-BR')
             : '∞ Sem expiração');
 
         const linkRow = link
             ? `<div class="adm-item-link-row">
-                <span class="adm-item-link-exp ${expired?'expired':''}">${expText}</span>
+                <span class="adm-item-link-exp ${expired ? 'expired' : ''}">${expText}</span>
                 ${disabled ? '<span class="status-pill status-pill--off text-xs"><i></i>OFF</span>' : ''}
                 ${adminUrl ? `<a href="${adminUrl}" class="button button--small">
                     Download
@@ -481,16 +485,16 @@ function buildOrderDetail(o) {
             <div class="adm-item-header">
                 <div>
                     <div class="adm-item-label">${item.id
-                        ? `<button type="button" class="adm-item-name" title="Ver detalhes do item" onclick="openItemDetails(${idx})">${esc(item.label)}</button>`
-                        : esc(item.label)}${item.station ? ' · ' + esc(item.station) : ''}</div>
-                    <div class="adm-item-meta">${esc(item.meta||'')}${item.date?' · '+esc(item.date):''}</div>
+                ? `<button type="button" class="adm-item-name" title="Ver detalhes do item" onclick="openItemDetails(${idx})">${esc(item.label)}</button>`
+                : esc(item.label)}${item.station ? ' · ' + esc(item.station) : ''}</div>
+                    <div class="adm-item-meta">${esc(item.meta || '')}${item.date ? ' · ' + esc(item.date) : ''}</div>
                 </div>
                 <div>
                     ${linkRow}
                 </div>
             </div>
             <div class="adm-item-fields">
-                <input class="field" id="lnk-url-${idx}" placeholder="https://..." aria-label="URL do link" value="${esc(link?.url||'')}">
+                <input class="field" id="lnk-url-${idx}" placeholder="https://..." aria-label="URL do link" value="${esc(link?.url || '')}">
                 <select class="field field--end-aligned field--select" id="lnk-expiry-${idx}" aria-label="Expiração">
                     ${link?.expiresAt ? '<option value="keep" selected>Manter atual</option>' : ''}
                     <option value="0" ${link?.expiresAt ? '' : 'selected'}>Sem expiração</option>
@@ -508,7 +512,7 @@ function buildOrderDetail(o) {
     const bulkHtml = total > 0 ? `
         <div class="adm-links-bulk">
             <div class="adm-links-bulk-info">
-                <strong class="${active>0?'text-success':'text-error'}">${active}</strong>
+                <strong class="${active > 0 ? 'text-success' : 'text-error'}">${active}</strong>
                 de ${total} link(s) ativo(s)
             </div>
             <div class="adm-bulk-actions row-wrap row-wrap--loose">
@@ -531,11 +535,11 @@ function buildOrderDetail(o) {
         </div>` : '';
 
     // ── Pagamento ──
-    const granted  = !!o.paymentAccessGranted;
+    const granted = !!o.paymentAccessGranted;
     const external = !!o.paymentExternal;
-    const ep       = o.externalPayment || null;
+    const ep = o.externalPayment || null;
     const autoPaid = ep?.recordedBy === 'paypal:auto';   // identificado automaticamente → sem formulário manual
-    const due      = o.externalDueEffective || null;   // valor aplicado (personalizado ou padrão) — pré-preenche o registro
+    const due = o.externalDueEffective || null;   // valor aplicado (personalizado ou padrão) — pré-preenche o registro
     amtLoadState(o);
     const toLocalInput = iso => {
         const d = iso ? new Date(iso) : new Date();
@@ -609,10 +613,14 @@ function buildOrderDetail(o) {
         <div class="block-title">Pagamento</div>
         <div class="adm-payment-section">
             <div class="detail-list">
-                ${toggleRow({ key: 'access-grant', id: o.id, label: 'Acesso manual', on: granted, onText: 'Liberado', offText: 'Requer pagamento',
-                    handler: 'toggleAccessGrant', title: 'Liberar acesso sem exigir pagamento' })}
-                ${toggleRow({ key: 'external', id: o.id, label: 'Pagamento externo (PayPal)', on: external, onText: 'Ativo', offText: 'Desativado',
-                    handler: 'toggleExternal', title: 'O pagamento é feito fora da integração (PayPal) e registrado manualmente' })}
+                ${toggleRow({
+        key: 'access-grant', id: o.id, label: 'Acesso manual', on: granted, onText: 'Liberado', offText: 'Requer pagamento',
+        handler: 'toggleAccessGrant', title: 'Liberar acesso sem exigir pagamento'
+    })}
+                ${toggleRow({
+        key: 'external', id: o.id, label: 'Pagamento externo (PayPal)', on: external, onText: 'Ativo', offText: 'Desativado',
+        handler: 'toggleExternal', title: 'O pagamento é feito fora da integração (PayPal) e registrado manualmente'
+    })}
             </div>
             <div id="ext-block-${o.id}" class="${external ? '' : 'is-hidden'}">${autoPaid ? '' : recordHtml}</div>
             ${buildPaymentData(o)}
@@ -639,22 +647,22 @@ function buildOrderDetail(o) {
             <div class="detail-list">
                 <div class="detail-list-item">
                     <span class="detail-list-label">Nome</span>
-                    <span class="detail-list-value">${esc(o.user?.name||'—')}</span>
+                    <span class="detail-list-value">${esc(o.user?.name || '—')}</span>
                 </div>
                 <div class="detail-list-item">
                     <span class="detail-list-label">E-mail</span>
-                    <span class="detail-list-value">${esc(o.user?.email||'—')}</span>
+                    <span class="detail-list-value">${esc(o.user?.email || '—')}</span>
                 </div>
                 <div class="detail-list-item">
                     <span class="detail-list-label">Contato</span>
-                    <span class="detail-list-value">${esc(o.contact?.channel||'—')}: ${esc(o.contact?.value||'')}</span>
+                    <span class="detail-list-value">${esc(o.contact?.channel || '—')}: ${esc(o.contact?.value || '')}</span>
                 </div>
                 <div class="detail-list-item">
                     <span class="detail-list-label">Status</span>
                     <span class="detail-list-value">
                         <select id="order-status-sel" class="field field--end-aligned field--select">
-                            ${['pending','processing','ready','completed','expired','cancelled'].map(s =>
-                                `<option value="${s}" ${o.status===s?'selected':''}>${statusLabel(s)}</option>`).join('')}
+                            ${['pending', 'processing', 'ready', 'completed', 'expired', 'cancelled'].map(s =>
+        `<option value="${s}" ${o.status === s ? 'selected' : ''}>${statusLabel(s)}</option>`).join('')}
                         </select>
                     </span>
                 </div>
@@ -714,7 +722,7 @@ async function amtInit(order, kind) {
         // o desconto do usuário é por item: no pedido vale desconto × quantidade de itens
         const userDisc = Math.round((parseFloat(up?.discount) || 0) * ((order.items || []).length || 1) * 100) / 100;
         const base = userBase > 0 ? userBase : (parseFloat(data.base_amount) || 0);
-        const fee  = parseFloat(data.fee_percent)  || 0;
+        const fee = parseFloat(data.fee_percent) || 0;
         st.userDefault = !!(userBase > 0 || userDisc > 0 || (c.editCur && up?.currency));
         if (!st.discountSaved && st.saved === null && userDisc > 0) {
             st.discount = userDisc;
@@ -746,25 +754,25 @@ function amtRender(kind) {
     const c = AMT[kind], st = amtState[kind];
     const appliedEl = amtEl(kind, 'applied');
     if (!appliedEl) return;
-    const cur   = amtCur(kind);
+    const cur = amtCur(kind);
     const curOk = !c.editCur || AMT_CUR_RE.test(cur);
     if (c.editCur && curOk) { const dp = amtEl(kind, 'discprefix'); if (dp) dp.textContent = cur; }
 
-    const typed     = amtNum(kind, 'amount');
-    const disc      = amtNum(kind, 'discount') || 0;
+    const typed = amtNum(kind, 'amount');
+    const disc = amtNum(kind, 'discount') || 0;
     const effective = st.saved ?? st.def;
-    const effCur    = st.saved !== null ? (st.savedCur || st.defCur) : st.defCur;
-    const hasTyped  = typed !== null && !isNaN(typed);
-    const base      = hasTyped ? typed : effective;
-    const money     = v => extMoney(v, curOk ? cur : effCur);
-    const total     = base === null ? null : Math.max(0, base - disc);
+    const effCur = st.saved !== null ? (st.savedCur || st.defCur) : st.defCur;
+    const hasTyped = typed !== null && !isNaN(typed);
+    const base = hasTyped ? typed : effective;
+    const money = v => extMoney(v, curOk ? cur : effCur);
+    const total = base === null ? null : Math.max(0, base - disc);
 
     const totalEl = amtEl(kind, 'total');
     if (totalEl) totalEl.textContent = total === null ? '—' : money(total);
 
     const dirty = (hasTyped && (effective === null || amtFix(typed) !== amtFix(effective)))
-               || (c.editCur && curOk && cur !== effCur)
-               || amtFix(disc) !== amtFix(st.discount);
+        || (c.editCur && curOk && cur !== effCur)
+        || amtFix(disc) !== amtFix(st.discount);
     let pill, hint = '';
     if (!curOk) {
         pill = `<span class="status-pill status-pill--error"><i></i>Moeda inválida</span>`;
@@ -834,7 +842,7 @@ async function amtSave(orderId, kind, btn) {
 
 // ── Operações de link ─────────────────────────────────────────────────────
 async function saveItemLink(orderId, itemIdx, btn) {
-    const url    = document.getElementById(`lnk-url-${itemIdx}`)?.value.trim();
+    const url = document.getElementById(`lnk-url-${itemIdx}`)?.value.trim();
     const gdriveEl = document.getElementById(`lnk-gdrive-${itemIdx}`);
     const gdrive = gdriveEl?.value.trim();
     const expSel = document.getElementById(`lnk-expiry-${itemIdx}`)?.value ?? '0';
@@ -842,8 +850,8 @@ async function saveItemLink(orderId, itemIdx, btn) {
 
     // Expiração é independente do estado ligado/pausado: "Sem expiração" (0) = link que não vence, NÃO desativado.
     // O estado (disabled) nunca é enviado aqui; só o botão Pausar/Ligar muda isso.
-    const body = { url: url||null };
-    if (gdriveEl) body.gdrive_id = gdrive||null;                       // sem campo na tela, preserva o existente
+    const body = { url: url || null };
+    if (gdriveEl) body.gdrive_id = gdrive || null;                       // sem campo na tela, preserva o existente
     if (expSel !== 'keep') body.expiry_hours = Math.max(0, parseInt(expSel) || 0);   // 0 = sem expiração
     btn.disabled = true; btn.textContent = 'Salvando...';
     const res = await admFetch(`${ADM_CFG.apiBase}/orders/${orderId}/item/${itemIdx}/link`, {

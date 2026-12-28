@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    Programas — hub (carrosséis por categoria) e página do programa.
    Uma página por papel, mesmo arquivo: <body data-page="hub|program">.
-   API: índice, /categories/<id>, /programs/<id> (anos disponíveis) e /programs/<id>/years/<ano> (conteúdos).
+   API: índice, /categories/<id>, /programs/<id> (temporadas) e /programs/<id>/seasons/<temporada> (conteúdos).
    Texto i18n: string ou { pt, en } (idioma da página, com o outro de reserva).
    Itens vão para o carrinho único (RequestModule.addCustom) com sport: 'entertainment'.
 ═══════════════════════════════════════════════════════════════ */
@@ -57,7 +57,8 @@ const Ent = (() => {
 
     // "1944–atual" → traduz o "atual" conforme o idioma
     const period = v => String(v || '').replace(/atual|present/i, t('entPresent'));
-    const NO_DATE = 'sem-data';
+    const NO_SEASON = 'sem-temporada';
+    const SINGLE_SEASON = 'temporada-unica';
     const countText = n => t(n === 1 ? 'entContentsOne' : 'entContentsMany', { n });
 
     async function getJson(path) {
@@ -149,37 +150,41 @@ const Ent = (() => {
         data: null, season: null, query: '', cache: {},
 
         get contents() { return this.cache[this.season] || []; },   // só a temporada selecionada
-        get seasons() { return [...(this.data?.seasons || [])].sort((a, b) => (b.number ?? b.year ?? 0) - (a.number ?? a.year ?? 0)); },
-        get currentSeason() { return this.seasons.find(s => s.id === this.season) || null; },
+        // da mais nova para a mais antiga; "sem temporada" no fim
+        get seasons() {
+            const rank = s => s.id === NO_SEASON ? -Infinity : (s.number ?? s.year ?? 0);
+            return [...(this.data?.seasons || [])].sort((a, b) => rank(b) - rank(a));
+        },
+        findSeason(id) { return this.seasons.find(s => String(s.id) === String(id)); },
         seasonLabel(s) {
-            if (!s) return '';
-            if (s.id === NO_DATE && !L(s.title)) return t('entNoDate');
+            if (s.id === NO_SEASON) return t('entNoSeason');
+            if (s.id === SINGLE_SEASON) return t('entSingleSeason');
             return L(s.title) || `${t('entSeason')} ${s.number ?? s.year ?? ''}`.trim();
         },
 
         setData(d) {
             this.data = d;
             this.cache = {};
-            this.season = this.seasons[0]?.id ?? null;
+            this.season = this.seasons.length ? String(this.seasons[0].id) : null;
         },
 
-        async fetchSeason(seasonId) {
-            if (seasonId == null || this.cache[seasonId]) return;
-            const r = await getJson(`programs/${encodeURIComponent(this.data.id)}/seasons/${encodeURIComponent(seasonId)}`);
-            this.cache[seasonId] = r.contents || [];
+        async fetchSeason(id) {
+            if (id == null || this.cache[id]) return;
+            const r = await getJson(`programs/${encodeURIComponent(this.data.id)}/seasons/${encodeURIComponent(id)}`);
+            this.cache[id] = r.contents || [];
         },
 
-        async selectSeason(seasonId) {
-            this.season = seasonId;
+        async selectSeason(id) {
+            this.season = id;
             this.renderToolbar();
             $('entList').innerHTML = '<li class="ent-row"><span class="skeleton skeleton--line"></span></li>'.repeat(3);
             try {
-                await this.fetchSeason(seasonId);
-                if (this.season === seasonId) { this.renderToolbar(); this.renderList(); }   // ignora resposta de aba já trocada
+                await this.fetchSeason(id);
+                if (this.season === id) { this.renderToolbar(); this.renderList(); }   // ignora resposta de aba já trocada
             } catch {
-                if (this.season !== seasonId) return;
+                if (this.season !== id) return;
                 $('entList').innerHTML = `<li>${errorHtml()}</li>`;
-                $('entRetry').addEventListener('click', () => this.selectSeason(seasonId));
+                $('entRetry').addEventListener('click', () => this.selectSeason(id));
             }
         },
 
@@ -189,7 +194,7 @@ const Ent = (() => {
 
         // item do carrinho (formato do RequestModule)
         cartItem(c) {
-            const s = this.seasons.find(x => x.id === c.season);
+            const s = this.findSeason(c.season);
             return {
                 id: c.id, sport: SPORT, program_id: this.data.id,
                 label: `${L(this.data.title)} — ${L(c.title) || [s && this.seasonLabel(s), this.numberLabel(c)].filter(Boolean).join(' ')}`,
@@ -208,17 +213,18 @@ const Ent = (() => {
             const status = d.status ? t(`entStatus_${d.status}`) : '';
             // Tudo vira badge (sem lista duplicada abaixo). Categoria não entra: já aparece acima do nome.
             // Emissora só entra se TODO o conteúdo for de uma única emissora.
-            const channel = d.channel;   // os conteúdos chegam por temporada: vale a emissora do programa
+            const channel = d.channel;   // os conteúdos chegam por ano: vale a emissora do programa
             const catName = Utils.normalizeSearch(L(d.category?.name));
             // mesmo formato do hub: "1944–atual"
             const year = v => String(v || '').slice(0, 4);
+            const total = this.seasons.filter(s => s.id !== NO_SEASON).length;
             const dates = [...new Set([year(d.start_date), d.end_date ? year(d.end_date) : (d.status === 'ongoing' && d.start_date ? t('entPresent') : '')].filter(Boolean))].join('–');
             const badges = [
                 channel,
                 L(d.country),
                 dates,
                 d.status && (d.status !== 'ongoing' || !d.start_date) ? status : '',
-                this.seasons.length ? `${this.seasons.length} ${t(this.seasons.length === 1 ? 'entSeason' : 'entSeasons').toLowerCase()}` : '',
+                total ? `${total} ${t(total === 1 ? 'entSeason' : 'entSeasons').toLowerCase()}` : '',
                 ...(d.genres || []).map(L).filter(g => g && Utils.normalizeSearch(g) !== catName),
                 ...(d.facts || []).map(f => [L(f.label), L(f.value)].filter(Boolean).join(': ')),
             ].filter(Boolean);
@@ -238,12 +244,11 @@ const Ent = (() => {
         },
 
         // ── lista ──
-        seasonNumber(c) { return this.seasons.find(s => s.id === c.season)?.number ?? 0; },
         visible() {
             const q = Utils.normalizeSearch(this.query);
             return this.contents
                 .filter(c => !q || Utils.normalizeSearch([L(c.title), L(c.subtitle), L(c.description), c.number_label, c.number, c.date, c.channel, c.quality, ...this.hostNames(c)].join(' ')).includes(q))
-                .sort((a, b) => this.seasonNumber(a) - this.seasonNumber(b) || (a.number ?? 1e9) - (b.number ?? 1e9) || String(a.date).localeCompare(String(b.date)));
+                .sort((a, b) => (a.number ?? 1e9) - (b.number ?? 1e9) || String(a.date).localeCompare(String(b.date)));
         },
 
         row(c) {
@@ -272,13 +277,14 @@ const Ent = (() => {
         },
 
         renderToolbar() {
-            const seasons = this.seasons;
-            const cur = this.currentSeason;
-            $('entSeasons').innerHTML = seasons.length ? `<div class="chip-group" role="group" aria-label="${t('entSeasons')}">${seasons.map(s =>
-                `<button type="button" class="chip${s.id === this.season ? ' active' : ''}" data-season="${esc(s.id)}" aria-pressed="${s.id === this.season}">${esc(this.seasonLabel(s))} <span>${s.contents_count}</span></button>`
-            ).join('')}</div>` : '';
+            const seasons = this.seasons, cur = this.findSeason(this.season);
+            const single = cur?.id === SINGLE_SEASON;   // só a temporada única dispensa os chips
+            $('entSeasons').innerHTML = seasons.length && !single ? `<div class="chip-group" role="group" aria-label="${t('entSeasons')}">${seasons.map(x => {
+                const id = String(x.id), on = id === this.season;
+                return `<button type="button" class="chip${on ? ' active' : ''}" data-season="${esc(id)}" aria-pressed="${on}">${esc(this.seasonLabel(x))} <span>${x.contents_count}</span></button>`;
+            }).join('')}</div>` : '';
             $('entAddSeason').hidden = !this.contents.length;
-            $('entAddSeason').textContent = !cur ? '' : `${t('entAdd')} ${this.seasonLabel(cur)}`;
+            $('entAddSeason').textContent = !cur ? '' : single || cur.id === NO_SEASON ? t('entAddAll') : `${t('entAdd')} ${this.seasonLabel(cur)}`;
         },
 
         renderList() {
@@ -395,7 +401,7 @@ const Ent = (() => {
 
         // Blocos no mesmo formato dos modais de partida: título + lista rótulo/valor (Elements.section)
         sections(c) {
-            const s = program.seasons.find(x => x.id === c.season);
+            const s = program.findSeason(c.season);
             const list = rows => Elements.setDetailList(rows.filter(([, v]) => v !== '' && v != null && v !== false)
                 .map(([label, v, icon]) => ({ label, value: esc(v), svg: ICONS[icon] || ICONS.info })));
             const info = list([

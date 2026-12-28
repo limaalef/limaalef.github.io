@@ -5,7 +5,7 @@ const AdminUserPricing = (() => {
     const state = { rows: [], global: null, email: '', loaded: null, loadedAt: 0, token: 0, edits: 0 };
     let ctx = null;
 
-    const $   = id => document.getElementById(id);
+    const $ = id => document.getElementById(id);
     const esc = s => Utils.escapeHtml(String(s ?? ''));
     const FIELDS = ['mp-base', 'mp-discount', 'pp-base', 'pp-cur', 'pp-discount'];
     const CUR_RE = /^[A-Z]{3}$/;
@@ -55,10 +55,10 @@ const AdminUserPricing = (() => {
     function fillForm(pricing, keepInputs = false) {
         const f = formOf(pricing);
         if (!keepInputs) {
-            $('up-mp-base').value     = f.mp.base_amount;
+            $('up-mp-base').value = f.mp.base_amount;
             $('up-mp-discount').value = f.mp.discount;
-            $('up-pp-base').value     = f.paypal.base_amount;
-            $('up-pp-cur').value      = f.paypal.currency;
+            $('up-pp-base').value = f.paypal.base_amount;
+            $('up-pp-cur').value = f.paypal.currency;
             $('up-pp-discount').value = f.paypal.discount;
         }
         state.loaded = JSON.stringify(f);
@@ -99,7 +99,7 @@ const AdminUserPricing = (() => {
         else pill = `<span class="status-pill"><i></i>Usa os padrões</span>`;
         $('up-status').innerHTML = pill;
 
-        $('up-save').disabled   = !ok || !dirty();
+        $('up-save').disabled = !ok || !dirty();
         $('up-remove').disabled = !ok || !existing;
         $('up-save').textContent = ok && dirty() && !hasValues(f) && existing ? 'Remover valores' : 'Salvar valores';
     }
@@ -112,7 +112,7 @@ const AdminUserPricing = (() => {
 
     function validate(f) {
         for (const [label, v] of [['Valor por item (Mercado Pago)', f.mp.base_amount], ['Desconto por item (Mercado Pago)', f.mp.discount],
-                                  ['Valor por item (PayPal)', f.paypal.base_amount], ['Desconto por item (PayPal)', f.paypal.discount]]) {
+        ['Valor por item (PayPal)', f.paypal.base_amount], ['Desconto por item (PayPal)', f.paypal.discount]]) {
             if (v !== '' && (isNaN(parseFloat(v)) || parseFloat(v) < 0)) return `${label}: informe um número maior ou igual a zero.`;
         }
         if (f.paypal.currency && !CUR_RE.test(f.paypal.currency)) return 'Moeda do PayPal: use o código ISO de 3 letras (ex.: USD, EUR).';

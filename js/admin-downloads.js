@@ -1,15 +1,15 @@
 const AdminDownloads = (() => {
-    const TZ_OFFSET_MS   = -3 * 36e5;   // dias do log são em America/Sao_Paulo (UTC-3), como no worker
-    const PAGE_SIZE      = 50;          // eventos por página da tabela
-    const STALE_MS       = 2 * 60e3;    // reabrir o painel antes disso não consulta de novo (poupa listagens do KV)
-    const SHARING_IPS    = 3;           // pedido com este nº de IPs distintos (ou mais) é sinalizado
-    const SEARCH_DELAY   = 350;
+    const TZ_OFFSET_MS = -3 * 36e5;   // dias do log são em America/Sao_Paulo (UTC-3), como no worker
+    const PAGE_SIZE = 50;          // eventos por página da tabela
+    const STALE_MS = 2 * 60e3;    // reabrir o painel antes disso não consulta de novo (poupa listagens do KV)
+    const SHARING_IPS = 3;           // pedido com este nº de IPs distintos (ou mais) é sinalizado
+    const SEARCH_DELAY = 350;
 
     const state = { days: 7, actor: '', query: '', cursor: null, token: 0, loadedAt: 0, shown: 0, mode: null };
     let ctx = null;                     // { fetch, apiBase, openOrder }
     let searchTimer = 0;
 
-    const $   = id => document.getElementById(id);
+    const $ = id => document.getElementById(id);
     const esc = s => Utils.escapeHtml(String(s ?? ''));
     const num = n => Number(n || 0).toLocaleString('pt-BR');
 
@@ -83,10 +83,10 @@ const AdminDownloads = (() => {
     function renderSummary(s) {
         const t = s.totals;
         $('dl-tile-downloads').textContent = num(t.downloads);
-        $('dl-tile-users').textContent     = num(t.uniqueUsers);
-        $('dl-tile-orders').textContent    = num(t.uniqueOrders);
-        $('dl-tile-ips').textContent       = num(t.uniqueIps);
-        $('dl-tile-bytes').textContent     = fmtBytes(t.fileBytes);
+        $('dl-tile-users').textContent = num(t.uniqueUsers);
+        $('dl-tile-orders').textContent = num(t.uniqueOrders);
+        $('dl-tile-ips').textContent = num(t.uniqueIps);
+        $('dl-tile-bytes').textContent = fmtBytes(t.fileBytes);
         $('dl-truncated').classList.toggle('is-hidden', !s.truncated);
 
         $('dl-days').innerHTML = daysChart(s);
@@ -192,11 +192,11 @@ const AdminDownloads = (() => {
             Utils.showNotification(errorText(e), 'error');
         }
     }
-    
+
     // ── Modo de entrega: proxy ↔ link direto do Drive (emergência) ───────────
     // Independe do log: a chave aparece mesmo se o KV de downloads não estiver configurado.
     const MODE_TEXT = {
-        proxy:  'Os downloads passam pelo worker: o arquivo sai com o nome do pedido e a URL do Drive fica oculta.',
+        proxy: 'Os downloads passam pelo worker: o arquivo sai com o nome do pedido e a URL do Drive fica oculta.',
         direct: 'O worker valida pedido, pagamento e expiração e redireciona direto ao Drive. O nome do arquivo e a URL do Drive ficam visíveis a quem baixar.',
         forced: 'Forçado pela variável DRIVE_PROXY_DISABLED do worker. Para voltar ao proxy, remova a variável no painel da Cloudflare.',
         missing: 'O worker ainda não tem o modo de emergência (rota /admin/drive-proxy).',
@@ -219,7 +219,7 @@ const AdminDownloads = (() => {
         toggle.setAttribute('aria-checked', String(direct));
         toggle.disabled = !!m.forcedByEnv;
         $('dl-mode-pill').innerHTML = direct
-            ? pill( m.updated_by === 'auto:429' ? 'error' : 'waiting', m.forcedByEnv ? 'Link direto · forçado' : m.updated_by === 'auto:429' ? `Link direto · automático valido até ${Utils.formatDateTime(m.until)}` : 'Link direto')
+            ? pill(m.updated_by === 'auto:429' ? 'error' : 'waiting', m.forcedByEnv ? 'Link direto · forçado' : m.updated_by === 'auto:429' ? `Link direto · automático valido até ${Utils.formatDateTime(m.until)}` : 'Link direto')
             : pill('success', 'Proxy ativo');
         $('dl-mode-desc').textContent = m.forcedByEnv ? MODE_TEXT.forced : direct ? MODE_TEXT.direct : MODE_TEXT.proxy;
     }

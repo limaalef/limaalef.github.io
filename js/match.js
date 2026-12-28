@@ -3,9 +3,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     await window._headerPromise;
 
     const params = new URLSearchParams(location.search);
-    const id     = params.get('id');
-    let sport  = params.get('sport');
-    
+    const id = params.get('id');
+    let sport = params.get('sport');
+
     Utils.applySportTheme(sport);
 
     sport = sport === 'multisport' ? 'multisport' : sport
@@ -99,15 +99,15 @@ function fileInfo(item) {
     const esc = value => Utils.escapeHtml(value);
     const tech = item.technical_details || {};
     const rows = [
-        { label: 'ID',             value: item.id },
-        { label: t('quality'),     value: tech.video_quality },
+        { label: 'ID', value: item.id },
+        { label: t('quality'), value: tech.video_quality },
         { label: t('audioFormat'), value: tech.audio_format },
-        { label: t('bitrate'),     value: tech.video_bitrate ? `${tech.video_bitrate} Mbps` : '' },
-        { label: t('duration'),    value: tech.duration },
-        { label: t('fileSize'),    value: Utils.formatSize(tech.file_size) },
+        { label: t('bitrate'), value: tech.video_bitrate ? `${tech.video_bitrate} Mbps` : '' },
+        { label: t('duration'), value: tech.duration },
+        { label: t('fileSize'), value: Utils.formatSize(tech.file_size) },
     ].filter(r => !Utils.isBlank(r.value))
-     .map(r => keyValueRow(esc(r.label), esc(r.value)))
-     .join('');
+        .map(r => keyValueRow(esc(r.label), esc(r.value)))
+        .join('');
 
     const places = Elements.storagePlaces(tech);
     return { rows, places };
@@ -141,7 +141,7 @@ function renderMatch(match, sport) {
 // Usa as linhas rótulo → valor compartilhadas (ui-components); as funções Elements.render*
 // continuam como estão porque o modal e watch.html ainda as usam.
 function renderAside(match) {
-    const t   = key => LanguageManager.t(key);
+    const t = key => LanguageManager.t(key);
     const esc = value => Utils.escapeHtml(value);
     const lang = LanguageManager.getLanguage();
     const rows = list => list
@@ -150,22 +150,22 @@ function renderAside(match) {
         .join('');
 
     const station = match.station || {};
-    const tech    = match.technical_details || {};
-    const money   = (value, currency) => value.toLocaleString(lang, { style: 'currency', currency });
+    const tech = match.technical_details || {};
+    const money = (value, currency) => value.toLocaleString(lang, { style: 'currency', currency });
 
     // Transmissão
     const tv = rows([
         { label: t('broadcaster'), value: station.name },
-        { label: t('narration'),   value: station.commentary },
-        { label: t('origin'),      value: station.source_type ? t(station.source_type) : '' },
-        { label: t('type'),        value: match.type ? t(match.type) : '' },
+        { label: t('narration'), value: station.commentary },
+        { label: t('origin'), value: station.source_type ? t(station.source_type) : '' },
+        { label: t('type'), value: match.type ? t(match.type) : '' },
     ]);
 
     // Arbitragem
     const ref = match.referees || {};
     const referee = rows([
-        { label: t('referee'),       value: ref.referee },
-        { label: t('refereeAssis'),  value: Array.isArray(ref.assistants) ? ref.assistants.join(' · ') : ref.assistants },
+        { label: t('referee'), value: ref.referee },
+        { label: t('refereeAssis'), value: Array.isArray(ref.assistants) ? ref.assistants.join(' · ') : ref.assistants },
         { label: t('refereeFourth'), value: ref.fourth_official },
     ]);
 
@@ -176,7 +176,7 @@ function renderAside(match) {
     let attRev = '';
     if (match.venue?.name) {
         let html = rows([
-            { label: t('stadium'),             value: match.venue?.name || (typeof match.venue === 'string' ? match.venue : '') },
+            { label: t('stadium'), value: match.venue?.name || (typeof match.venue === 'string' ? match.venue : '') },
             { label: t('stadiumCapacityFull'), value: match.venue?.capacity?.toLocaleString(lang) },
         ]);
         if (attendance.length) {
@@ -194,7 +194,7 @@ function renderAside(match) {
         if (revenue) {
             // Renda segue o mesmo padrão das demais linhas (sem destaque)
             html += rows([
-                { label: t('revenue'),            value: money(revenue.value, revenue.currency) },
+                { label: t('revenue'), value: money(revenue.value, revenue.currency) },
                 { label: t('ticketAveragePrice'), value: revenue.averageTicket != null ? money(revenue.averageTicket, revenue.currency) : '' },
             ]);
             const adjusted = revenue.adjustedRevenue;
@@ -212,7 +212,7 @@ function renderAside(match) {
     // Arquivo: especificações + onde está armazenado
     const { rows: file, places } = fileInfo(match);
     const storage = document.getElementById('meStorage');
-    
+
     storage.innerHTML = storageHtml(places);
     storage.hidden = !places.length;
     const vvcWarningContent = (match.station?.name).toLowerCase().includes("dtv+") ? `<span class="text-warning">${LanguageManager.t('VVCAlert')}</span>` : null;
@@ -234,10 +234,10 @@ function renderAside(match) {
 
 function renderHero(match) {
     const { homeGoals, awayGoals } = Utils.parseWinner(match.score?.fullTime?.home, match.score?.fullTime?.away);
-    const hasScore  = homeGoals !== null && awayGoals !== null;
+    const hasScore = homeGoals !== null && awayGoals !== null;
 
     const compLogo = Utils.competitionLogoUrl(match.competition?.name, match.utcDate);
-    const dateStr  = Utils.formatMatchDate(match.utcDate);
+    const dateStr = Utils.formatMatchDate(match.utcDate);
 
     // Fase vazia (null) não vira texto nem ocupa linha
     const phase = match.competition?.phase ? LanguageManager.translateText(match.competition.phase) : '';
@@ -340,9 +340,9 @@ function renderHero(match) {
 
 // ─── Ver a imagem sem textos nem degradê (a preferência fica salva neste navegador) ───
 function bindStageToggle() {
-    const stage  = document.getElementById('matchStage');
+    const stage = document.getElementById('matchStage');
     const toggle = document.getElementById('matchStageToggle');
-    const label  = document.getElementById('matchStageToggleLabel');
+    const label = document.getElementById('matchStageToggleLabel');
     if (!stage || !toggle) return;
 
     const apply = clean => {
@@ -364,6 +364,6 @@ function bindStageToggle() {
 }
 
 // ─── Estado da página ─────────────────────────────
-function hideLoading()  { document.getElementById('matchEnrichedLoading').style.display = 'none'; }
-function showContent()  { document.getElementById('matchEnrichedContent').style.display = 'block'; }
-function showError()    { hideLoading(); document.getElementById('matchEnrichedError').style.display = 'block'; }
+function hideLoading() { document.getElementById('matchEnrichedLoading').style.display = 'none'; }
+function showContent() { document.getElementById('matchEnrichedContent').style.display = 'block'; }
+function showError() { hideLoading(); document.getElementById('matchEnrichedError').style.display = 'block'; }

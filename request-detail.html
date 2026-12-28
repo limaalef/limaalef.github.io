@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <!--head {"title": "Pedido — The Sports Archive", "appTitle": "The Sports Archive", "robots": "noindex", "css": ["css/theme.css", "css/components.css", "css/request.css", "css/admin.css", "css/utilities.css", "css/ui-components.css", "css/request-detail.css"], "noZoom": true}-->
     <meta charset="UTF-8">
@@ -28,13 +29,11 @@
     <link rel="stylesheet" href="css/request-detail.css">
     <!--/head-->
 </head>
+
 <body class="page-request-detail">
     <header>
-        <div class="header-frame" id="header"
-        data-title-key="requestMyRequest"
-        data-back="true"
-        data-reqbtn="false">
-    </div>
+        <div class="header-frame" id="header" data-title-key="requestMyRequest" data-back="true" data-reqbtn="false">
+        </div>
     </header>
 
     <!-- Auth -->
@@ -44,15 +43,19 @@
         <p data-i18n="requestLoginRequiredDesc">Faça login para visualizar os detalhes do pedido.</p>
         <button class="om-oauth-btn om-google mt-3" id="rd-login-google">
             <svg width="18" height="18" viewBox="0 0 48 48">
-                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/>
-                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-3.59-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                <path fill="#EA4335"
+                    d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z" />
+                <path fill="#4285F4"
+                    d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                <path fill="#FBBC05"
+                    d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                <path fill="#34A853"
+                    d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-3.59-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
             </svg>
             <span data-i18n="requestLoginGoogle">Entrar com Google</span>
         </button>
     </div>
-        
+
     <div class="is-hidden" id="rd-content">
         <div class="rd-layout">
             <!-- Conteúdo -->
@@ -79,150 +82,150 @@
     <script src="js/ui-components.js"></script>
     <script src="https://accounts.google.com/gsi/client" async></script>
     <script>
-const RD_CFG = {
-    apiBase:      CONFIG.REQUEST_API_BASE,
-    paymentsBase: CONFIG.PAYMENTS_API_BASE || 'https://payments.limaalef.com',
-};
+        const RD_CFG = {
+            apiBase: CONFIG.REQUEST_API_BASE,
+            paymentsBase: CONFIG.PAYMENTS_API_BASE || 'https://payments.limaalef.com',
+        };
 
-// Estado de pagamento (preservado durante polling e entre sessões via KV)
-let _lastOrder = null;   // último pedido carregado (para re-render ao trocar de idioma)
-let _payState = {
-    mpPaymentId:  null,
-    pixCopyPaste: null,
-    pixQrBase64:  null,
-    amount:       null,
-    expiresAt:    null,
-    pollingTimer: null,
-    countdownTimer: null,
-    restored:     false,  // true = QR veio do servidor (não gerado nesta sessão)
-};
+        // Estado de pagamento (preservado durante polling e entre sessões via KV)
+        let _lastOrder = null;   // último pedido carregado (para re-render ao trocar de idioma)
+        let _payState = {
+            mpPaymentId: null,
+            pixCopyPaste: null,
+            pixQrBase64: null,
+            amount: null,
+            expiresAt: null,
+            pollingTimer: null,
+            countdownTimer: null,
+            restored: false,  // true = QR veio do servidor (não gerado nesta sessão)
+        };
 
 
-function t(key) { return (LanguageManager ? LanguageManager.t(key) : null) || key; }
-function loc() { return (LanguageManager && LanguageManager.getLanguage) ? LanguageManager.getLanguage() : 'pt-BR'; }
+        function t(key) { return (LanguageManager ? LanguageManager.t(key) : null) || key; }
+        function loc() { return (LanguageManager && LanguageManager.getLanguage) ? LanguageManager.getLanguage() : 'pt-BR'; }
 
-const orderId = new URLSearchParams(window.location.search).get('id');
+        const orderId = new URLSearchParams(window.location.search).get('id');
 
-const session = Auth.site;
+        const session = Auth.site;
 
-// ── Auth ───────────────────────────────────────────────────────────────────
-document.getElementById('rd-login-google').addEventListener('click', () => {
-    session.login({ onSuccess: showContent });
-});
+        // ── Auth ───────────────────────────────────────────────────────────────────
+        document.getElementById('rd-login-google').addEventListener('click', () => {
+            session.login({ onSuccess: showContent });
+        });
 
-async function showContent() {
-    document.getElementById('rd-auth').classList.add('is-hidden');
-    document.getElementById('rd-content').classList.remove('is-hidden');
-    document.dispatchEvent(new Event('authchange'));   // header mostra o menu do usuário
-    if (!orderId) { document.getElementById('rd-loading').textContent = t('requestNoOrderId'); return; }
-    await handlePaypalReturn();   // volta do PayPal: captura antes de carregar o pedido
-    await loadOrder();
-    // Inicia polling e countdown uma única vez, após o primeiro carregamento
-    if (_payState.mpPaymentId) {
-        startPolling(_payState.mpPaymentId);
-        if (_payState.expiresAt) startCountdown(_payState.expiresAt);
-    }
-}
-if (session.restore()) showContent();
+        async function showContent() {
+            document.getElementById('rd-auth').classList.add('is-hidden');
+            document.getElementById('rd-content').classList.remove('is-hidden');
+            document.dispatchEvent(new Event('authchange'));   // header mostra o menu do usuário
+            if (!orderId) { document.getElementById('rd-loading').textContent = t('requestNoOrderId'); return; }
+            await handlePaypalReturn();   // volta do PayPal: captura antes de carregar o pedido
+            await loadOrder();
+            // Inicia polling e countdown uma única vez, após o primeiro carregamento
+            if (_payState.mpPaymentId) {
+                startPolling(_payState.mpPaymentId);
+                if (_payState.expiresAt) startCountdown(_payState.expiresAt);
+            }
+        }
+        if (session.restore()) showContent();
 
-// ── Carregar pedido ────────────────────────────────────────────────────────
-async function loadOrder() {
-    document.getElementById('rd-loading').classList.remove('is-hidden');
-    document.getElementById('rd-order-body').innerHTML      = '';
-    try {
-        const res = await session.fetch(`${RD_CFG.apiBase}/orders/${encodeURIComponent(orderId)}`);
-        if (res.status === 401) return; // sessão encerrada pelo Auth
-        if (res.status === 403) { document.getElementById('rd-loading').textContent = t('requestOrderForbidden'); return; }
-        if (res.status === 404) { document.getElementById('rd-loading').textContent = t('requestOrderNotFound'); return; }
+        // ── Carregar pedido ────────────────────────────────────────────────────────
+        async function loadOrder() {
+            document.getElementById('rd-loading').classList.remove('is-hidden');
+            document.getElementById('rd-order-body').innerHTML = '';
+            try {
+                const res = await session.fetch(`${RD_CFG.apiBase}/orders/${encodeURIComponent(orderId)}`);
+                if (res.status === 401) return; // sessão encerrada pelo Auth
+                if (res.status === 403) { document.getElementById('rd-loading').textContent = t('requestOrderForbidden'); return; }
+                if (res.status === 404) { document.getElementById('rd-loading').textContent = t('requestOrderNotFound'); return; }
 
-        const order = await res.json();
-        _lastOrder = order;
-        document.getElementById('rd-loading').classList.add('is-hidden');
+                const order = await res.json();
+                _lastOrder = order;
+                document.getElementById('rd-loading').classList.add('is-hidden');
 
-        document.title = `${order.id} | The Sports Archive`;
+                document.title = `${order.id} | The Sports Archive`;
 
-        // Restaura QR do servidor se o pagamento estiver pendente e houver dados salvos.
-        // Só popula _payState — NÃO inicia polling aqui para evitar múltiplos setInterval.
-        const pendingPay = order.payment;
-        if (pendingPay?.status === 'pending' && pendingPay.mpPaymentId
-            && pendingPay.pixQrBase64 && !_payState.mpPaymentId) {
-            _payState.mpPaymentId  = String(pendingPay.mpPaymentId);
-            _payState.pixCopyPaste = pendingPay.pixCopyPaste;
-            _payState.pixQrBase64  = pendingPay.pixQrBase64;
-            _payState.expiresAt    = pendingPay.expiresAt;
-            _payState.restored     = true;
+                // Restaura QR do servidor se o pagamento estiver pendente e houver dados salvos.
+                // Só popula _payState — NÃO inicia polling aqui para evitar múltiplos setInterval.
+                const pendingPay = order.payment;
+                if (pendingPay?.status === 'pending' && pendingPay.mpPaymentId
+                    && pendingPay.pixQrBase64 && !_payState.mpPaymentId) {
+                    _payState.mpPaymentId = String(pendingPay.mpPaymentId);
+                    _payState.pixCopyPaste = pendingPay.pixCopyPaste;
+                    _payState.pixQrBase64 = pendingPay.pixQrBase64;
+                    _payState.expiresAt = pendingPay.expiresAt;
+                    _payState.restored = true;
+                }
+
+                const detail = buildOrderDetail(order);
+                document.getElementById('rd-order-head').innerHTML = detail.head;
+                document.getElementById('rd-order-body').innerHTML = detail.body;
+                document.getElementById('rd-order-sidebar').innerHTML = detail.sidebar;
+
+                // PayPal aprovado mas ainda não capturado (usuário não voltou / webhook atrasou): reconcilia sozinho
+                if (order.payment?.provider === 'paypal' && order.payment.status === 'pending' && order.payment.paypalOrderId)
+                    startPaypalWatch(order.payment.paypalOrderId);
+
+            } catch (e) {
+                document.getElementById('rd-loading').textContent = '⚠ ' + e.message;
+            }
         }
 
-        const detail = buildOrderDetail(order);
-        document.getElementById('rd-order-head').innerHTML = detail.head;
-        document.getElementById('rd-order-body').innerHTML = detail.body;
-        document.getElementById('rd-order-sidebar').innerHTML = detail.sidebar;
+        const kv = keyValueRow;
 
-        // PayPal aprovado mas ainda não capturado (usuário não voltou / webhook atrasou): reconcilia sozinho
-        if (order.payment?.provider === 'paypal' && order.payment.status === 'pending' && order.payment.paypalOrderId)
-            startPaypalWatch(order.payment.paypalOrderId);
-
-    } catch(e) {
-        document.getElementById('rd-loading').textContent = '⚠ ' + e.message;
-    }
-}
-
-const kv = keyValueRow;
-
-function methodRow(o) {
-    const key = payMethodKey(o);
-    return `
+        function methodRow(o) {
+            const key = payMethodKey(o);
+            return `
     <div class="rd-method">
         <span class="rd-k">${t('requestPaymentMethod')}</span>
         <span class="rd-method-val">${methodLogo(key)}</span>
     </div>`;
-}
+        }
 
-function paySection(inner) {
-    return `
+        function paySection(inner) {
+            return `
     <section class="rd-sec">
         <h3 class="block-title" data-i18n="requestPaymentInfo">${t('requestPaymentInfo')}</h3>
         ${inner}
     </section>`;
-}
-
-// ── Render detalhe ─────────────────────────────────────────────────────────
-function buildOrderDetail(o) {
-    const now   = new Date();
-    const dt    = new Date(o.createdAt).toLocaleString(loc(), { dateStyle:'long', timeStyle:'short' });
-    const items = o.items || [];
-    const A     = o.access || {};   // regras de exibição vindas do servidor (links / pagamento / valores)
-
-    // Pagamento: pílula de situação (só quando há cobrança relevante)
-    let payPill = '';
-    if (o.status !== 'cancelled') {
-        if (A.paid)                                  payPill = pill('success',   t('requestPaymentApproved'));
-        else if (o.payment?.status === 'cancelled')  payPill = pill('error',  t('requestPaymentCancelled'));
-        else if (A.showPayment)                      payPill = pill('waiting', t('requestPaymentWaiting'));
-    }
-
-    // ── Resumo de valores (mesmo formato para Pix e PayPal, pago ou não) ───
-    const fig = paymentFigures(o);
-    const paymentValueHtml = fig ? (() => {
-        let taxaVal = 0;
-        let taxa = 0;
-        let taxaDisc = 0;
-        const discount = (fig.discount) * (fig.feePct / 100);
-        if (fig.paidAt && new Date(fig.paidAt) < new Date("2026-11-16T22:00:00.000Z")) {
-            taxaVal  = (fig.total + fig.discount - discount) * (fig.feePct / 100);
-            taxaDisc = taxaVal;   // ajuste conforme a regra desejada no ramo antigo
-            taxa     = fig.discount;
-        } else {
-            taxaVal  = fig.total * (fig.feePct / 100);
-            taxaDisc = (fig.total + fig.discount) * (fig.feePct / 100);
-            taxa     = fig.discount - discount;
         }
-        const fmt = v => fmtMoney(v, fig.currency);
-        console.log(taxaVal);
-        const pct = Number(fig.feePct).toLocaleString(loc(), { maximumFractionDigits: 2 });
-        const partial = Number.isFinite(fig.dueTotal) && fig.total < fig.dueTotal - 0.005;
-        const diff    = partial ? fig.dueTotal - fig.total : 0;
-        return `
+
+        // ── Render detalhe ─────────────────────────────────────────────────────────
+        function buildOrderDetail(o) {
+            const now = new Date();
+            const dt = new Date(o.createdAt).toLocaleString(loc(), { dateStyle: 'long', timeStyle: 'short' });
+            const items = o.items || [];
+            const A = o.access || {};   // regras de exibição vindas do servidor (links / pagamento / valores)
+
+            // Pagamento: pílula de situação (só quando há cobrança relevante)
+            let payPill = '';
+            if (o.status !== 'cancelled') {
+                if (A.paid) payPill = pill('success', t('requestPaymentApproved'));
+                else if (o.payment?.status === 'cancelled') payPill = pill('error', t('requestPaymentCancelled'));
+                else if (A.showPayment) payPill = pill('waiting', t('requestPaymentWaiting'));
+            }
+
+            // ── Resumo de valores (mesmo formato para Pix e PayPal, pago ou não) ───
+            const fig = paymentFigures(o);
+            const paymentValueHtml = fig ? (() => {
+                let taxaVal = 0;
+                let taxa = 0;
+                let taxaDisc = 0;
+                const discount = (fig.discount) * (fig.feePct / 100);
+                if (fig.paidAt && new Date(fig.paidAt) < new Date("2026-11-16T22:00:00.000Z")) {
+                    taxaVal = (fig.total + fig.discount - discount) * (fig.feePct / 100);
+                    taxaDisc = taxaVal;   // ajuste conforme a regra desejada no ramo antigo
+                    taxa = fig.discount;
+                } else {
+                    taxaVal = fig.total * (fig.feePct / 100);
+                    taxaDisc = (fig.total + fig.discount) * (fig.feePct / 100);
+                    taxa = fig.discount - discount;
+                }
+                const fmt = v => fmtMoney(v, fig.currency);
+                console.log(taxaVal);
+                const pct = Number(fig.feePct).toLocaleString(loc(), { maximumFractionDigits: 2 });
+                const partial = Number.isFinite(fig.dueTotal) && fig.total < fig.dueTotal - 0.005;
+                const diff = partial ? fig.dueTotal - fig.total : 0;
+                return `
         <section class="rd-sec">
             <h3 class="block-title" data-i18n="requestPaymentSummary">${t('requestPaymentSummary')}</h3>
             ${kv(t('requestValue'), fmt(fig.total + fig.discount - taxaDisc))}
@@ -238,54 +241,54 @@ function buildOrderDetail(o) {
             ${partial ? kv('', '- ' + fmt(fig.total), 'muted') : ''}
             ${partial ? `<div class="rd-total"><span></span><strong>${fmt(diff)}</strong></div>` : ''}
         </section>`;
-    })() : '';
+            })() : '';
 
-    const paymentHtml = buildPaymentSection(o);
+            const paymentHtml = buildPaymentSection(o);
 
-    // ── Itens ──────────────────────────────────────────────────────────────
-    // Regras (servidor → o.access): links só com status Pronto/Concluído E pedido liberado (pago ou acesso manual).
-    const itemsHtml = items.map(item => {
-        const link    = item.link;
-        const show    = !!A.showLinks;
-        const expired = !!(link && link.expiresAt && new Date(link.expiresAt) < now);
-        const blocked = !show || !link || link.disabled || expired;
-        const url     = (show && link) ? (link.proxyUrl || link.url || null) : null;
+            // ── Itens ──────────────────────────────────────────────────────────────
+            // Regras (servidor → o.access): links só com status Pronto/Concluído E pedido liberado (pago ou acesso manual).
+            const itemsHtml = items.map(item => {
+                const link = item.link;
+                const show = !!A.showLinks;
+                const expired = !!(link && link.expiresAt && new Date(link.expiresAt) < now);
+                const blocked = !show || !link || link.disabled || expired;
+                const url = (show && link) ? (link.proxyUrl || link.url || null) : null;
 
-        let expText = '', expCls = '';
-        if (show && link) {
-            if (link.disabled) {
-                expText = t('requestLinkDisabled'); expCls = 'disabled';
-            } else if (expired) {
-                expText = t('requestLinkExpired') + ' · ' + new Date(link.expiresAt).toLocaleDateString(loc());
-                expCls  = 'expired';
-            } else if (!link.expiresAt) {
-                expText = t('requestLinkNoExpiry'); expCls = 'indefinite';
-            } else {
-                const days = Math.ceil((new Date(link.expiresAt) - now) / 86_400_000);
-                expText    = t('requestLinkValidDays').replace('{n}', days);
-                expCls     = 'valid';
-            }
-        }
+                let expText = '', expCls = '';
+                if (show && link) {
+                    if (link.disabled) {
+                        expText = t('requestLinkDisabled'); expCls = 'disabled';
+                    } else if (expired) {
+                        expText = t('requestLinkExpired') + ' · ' + new Date(link.expiresAt).toLocaleDateString(loc());
+                        expCls = 'expired';
+                    } else if (!link.expiresAt) {
+                        expText = t('requestLinkNoExpiry'); expCls = 'indefinite';
+                    } else {
+                        const days = Math.ceil((new Date(link.expiresAt) - now) / 86_400_000);
+                        expText = t('requestLinkValidDays').replace('{n}', days);
+                        expCls = 'valid';
+                    }
+                }
 
-        let sideHtml = '';
-        if (o.status === 'cancelled') {
-            sideHtml = '';                                                          // cancelado: nada
-        } else if (show && link) {
-            sideHtml = `
+                let sideHtml = '';
+                if (o.status === 'cancelled') {
+                    sideHtml = '';                                                          // cancelado: nada
+                } else if (show && link) {
+                    sideHtml = `
                 <span class="rd-exp ${expCls}">${expText}</span>
                 ${(!blocked && url)
-                    ? `<a href="${url}" class="button" target="_blank" rel="noopener" download>${icon('download', 15)}${t('requestDownload')}</a>`
-                    : ''}`;
-        } else if (A.showPayment) {
-            sideHtml = `<span class="rd-exp locked">${icon('lock', 14)}${t('requestLockedNotice')}</span>`;   // Pronto, aguardando pagamento
-        } else if (o.status === 'expired') {
-            sideHtml = `<span class="rd-exp expired">${t('requestLinkExpired')}</span>`;
-        } else {
-            sideHtml = `<span class="rd-exp">${t('requestLinkPending')}</span>`;      // pendente, em análise, sem liberação
-        }
+                            ? `<a href="${url}" class="button" target="_blank" rel="noopener" download>${icon('download', 15)}${t('requestDownload')}</a>`
+                            : ''}`;
+                } else if (A.showPayment) {
+                    sideHtml = `<span class="rd-exp locked">${icon('lock', 14)}${t('requestLockedNotice')}</span>`;   // Pronto, aguardando pagamento
+                } else if (o.status === 'expired') {
+                    sideHtml = `<span class="rd-exp expired">${t('requestLinkExpired')}</span>`;
+                } else {
+                    sideHtml = `<span class="rd-exp">${t('requestLinkPending')}</span>`;      // pendente, em análise, sem liberação
+                }
 
-        const sub = [item.meta, item.date, item.station].filter(Boolean).map(esc).join(' · ');
-        return `
+                const sub = [item.meta, item.date, item.station].filter(Boolean).map(esc).join(' · ');
+                return `
         <li class="rd-item ${(!blocked && link) ? 'available' : ''}">
             ${itemThumb(item)}
             <div class="rd-item-info">
@@ -294,26 +297,26 @@ function buildOrderDetail(o) {
             </div>
             <div class="rd-item-side">${sideHtml}</div>
         </li>`;
-    }).join('');
+            }).join('');
 
-    // ── Contato / observação (painel lateral) ──────────────────────────────
-    const channel = o.contact?.channel;
-    const channelLabel = { email:'E-mail', whatsapp:'WhatsApp', telegram:'Telegram', bluesky:'Bluesky', x:'𝕏' }[channel] || channel || '—';
-    const contactHtml = `
+            // ── Contato / observação (painel lateral) ──────────────────────────────
+            const channel = o.contact?.channel;
+            const channelLabel = { email: 'E-mail', whatsapp: 'WhatsApp', telegram: 'Telegram', bluesky: 'Bluesky', x: '𝕏' }[channel] || channel || '—';
+            const contactHtml = `
         <section class="rd-sec">
             <h3 class="block-title" data-i18n="requestContactInfo">${t('requestContactInfo')}</h3>
             ${kv(channelLabel, esc(o.contact?.value || '—'))}
             ${o.notes ? `<div class="rd-note"><span class="key-value-label">${t('requestNotesLabel')}</span><p>${esc(o.notes)}</p></div>` : ''}
         </section>`;
 
-    return {
-        head: `
+            return {
+                head: `
             <nav class="rd-crumb" aria-label="breadcrumb">
                 <a href="my-requests.html">${icon('back', 14)}<span data-i18n="requestMyRequests">${t('requestMyRequests')}</span></a>
             </nav>
             <h1 class="page-heading"><span data-i18n="requestMyRequest">${t('requestMyRequest')}</span></h1>
         `,
-        body: `
+                body: `
             <section class="rd-block rd-details">
                 ${kv(t('requestID'), `<span>${esc(o.id)}</span><button type="button" class="icon-button" id="rd-copy-id" onclick="copyOrderId()" aria-label="${t('requestCopied')}">${icon('copy', 15)}</button>`)}
                 ${kv(t('date'), dt)}
@@ -331,73 +334,73 @@ function buildOrderDetail(o) {
                 <ul class="rd-items">${itemsHtml}</ul>
             </section>
         `,
-        sidebar: `
+                sidebar: `
             <div class="rd-aside-inner">
                 ${contactHtml}
                 ${paymentValueHtml}
                 ${paymentHtml}
             </div>
         `
-    };
-}
+            };
+        }
 
-// Valores do pedido normalizados (Pix/Mercado Pago ou PayPal/externo). null = não há o que exibir.
-function paymentFigures(o) {
-    const A   = o.access || {};
-    const ext = o.externalPayment;
-    const disc = x => Math.max(0, parseFloat(x) || 0);   // desconto aplicado pelo admin (0 = sem desconto)
-    if (ext) {
-        const due = o.externalDueEffective ?? o.externalDue;
-        return {
-            total: parseFloat(ext.amount),
-            dueTotal: due ? parseFloat(due.amount) : null,   // valor original devido
-            currency: ext.currency,
-            feePct: o.externalFeePercent || 0,
-            discount: disc(ext.discount ?? o.externalDueEffective?.discount ?? o.externalDue?.discount),
-            paidAt: ext.paidAt ?? o.payment?.paidAt ?? null
-        };
-    }
-    if (o.paymentExternal) {
-        const due = o.externalDueEffective;
-        return (A.showValues && due) ? { total: parseFloat(due.amount), currency: due.currency, feePct: o.externalFeePercent || 0, discount: disc(due.discount) ?? null } : null;
-    }
-    const v = o.valueEffective;
-    return ((A.showValues || A.paid) && v && v.method === 'mercadopago' && o.platformFeePercent != null)
-        ? { total: parseFloat(v.amount), currency: v.currency || 'BRL', feePct: o.platformFeePercent, discount: disc(v.discount ?? o.paymentDiscount) } : null;
-}
+        // Valores do pedido normalizados (Pix/Mercado Pago ou PayPal/externo). null = não há o que exibir.
+        function paymentFigures(o) {
+            const A = o.access || {};
+            const ext = o.externalPayment;
+            const disc = x => Math.max(0, parseFloat(x) || 0);   // desconto aplicado pelo admin (0 = sem desconto)
+            if (ext) {
+                const due = o.externalDueEffective ?? o.externalDue;
+                return {
+                    total: parseFloat(ext.amount),
+                    dueTotal: due ? parseFloat(due.amount) : null,   // valor original devido
+                    currency: ext.currency,
+                    feePct: o.externalFeePercent || 0,
+                    discount: disc(ext.discount ?? o.externalDueEffective?.discount ?? o.externalDue?.discount),
+                    paidAt: ext.paidAt ?? o.payment?.paidAt ?? null
+                };
+            }
+            if (o.paymentExternal) {
+                const due = o.externalDueEffective;
+                return (A.showValues && due) ? { total: parseFloat(due.amount), currency: due.currency, feePct: o.externalFeePercent || 0, discount: disc(due.discount) ?? null } : null;
+            }
+            const v = o.valueEffective;
+            return ((A.showValues || A.paid) && v && v.method === 'mercadopago' && o.platformFeePercent != null)
+                ? { total: parseFloat(v.amount), currency: v.currency || 'BRL', feePct: o.platformFeePercent, discount: disc(v.discount ?? o.paymentDiscount) } : null;
+        }
 
-function copyOrderId() {
-    if (!_lastOrder) return;
-    navigator.clipboard.writeText(_lastOrder.id).then(() => {
-        const btn = document.getElementById('rd-copy-id');
-        if (!btn) return;
-        btn.innerHTML = icon('check', 15);
-        btn.classList.add('done');
-        setTimeout(() => { btn.innerHTML = icon('copy', 15); btn.classList.remove('done'); }, 1600);
-    });
-}
+        function copyOrderId() {
+            if (!_lastOrder) return;
+            navigator.clipboard.writeText(_lastOrder.id).then(() => {
+                const btn = document.getElementById('rd-copy-id');
+                if (!btn) return;
+                btn.innerHTML = icon('check', 15);
+                btn.classList.add('done');
+                setTimeout(() => { btn.innerHTML = icon('copy', 15); btn.classList.remove('done'); }, 1600);
+            });
+        }
 
-// ── Seção de pagamento ─────────────────────────────────────────────────────
-function fmtMoney(amount, currency) {
-    try {
-        return new Intl.NumberFormat(loc(), { style: 'currency', currency }).format(amount);
-    } catch (e) {
-        return `${esc(currency)} ${Number(amount).toFixed(2)}`;
-    }
-}
+        // ── Seção de pagamento ─────────────────────────────────────────────────────
+        function fmtMoney(amount, currency) {
+            try {
+                return new Intl.NumberFormat(loc(), { style: 'currency', currency }).format(amount);
+            } catch (e) {
+                return `${esc(currency)} ${Number(amount).toFixed(2)}`;
+            }
+        }
 
-// Pagamento externo (PayPal): registrado manualmente pelo admin ou via checkout PayPal
-function buildExternalPaymentSection(o) {
-    const ep = o.externalPayment;
-    if (ep) {
-        return paySection(`
+        // Pagamento externo (PayPal): registrado manualmente pelo admin ou via checkout PayPal
+        function buildExternalPaymentSection(o) {
+            const ep = o.externalPayment;
+            if (ep) {
+                return paySection(`
             ${kv(t('requestStatusLabel'), pill('success', t('requestPaymentApproved')))}
             ${ep.reference ? kv('ID', esc(ep.reference), 'mono') : ''}
             ${kv(t('requestPaidAt'), new Date(ep.paidAt).toLocaleString(loc()))}
             ${methodRow(o)}`);
-    }
-    if (o.paymentAccessGranted === true) return '';
-    return paySection(`
+            }
+            if (o.paymentAccessGranted === true) return '';
+            return paySection(`
         ${methodRow(o)}
         <div class="rd-pay">
             <div class="rd-pay-head">
@@ -414,43 +417,43 @@ function buildExternalPaymentSection(o) {
             </div>` : ''}
             ${buildPaypalAction(o)}
         </div>`);
-}
+        }
 
-// Botão "Pagar com PayPal" (só quando o Worker tem credenciais; senão mantém o fluxo manual)
-function buildPaypalAction(o) {
-    if (!o.paypalEnabled) return '';
-    if (o.status !== 'ready') {
-        return `<div class="rd-pp-wrap"><div class="rd-hint">${t('requestPaypalWhenReady')}</div></div>`;
-    }
-    return `
+        // Botão "Pagar com PayPal" (só quando o Worker tem credenciais; senão mantém o fluxo manual)
+        function buildPaypalAction(o) {
+            if (!o.paypalEnabled) return '';
+            if (o.status !== 'ready') {
+                return `<div class="rd-pp-wrap"><div class="rd-hint">${t('requestPaypalWhenReady')}</div></div>`;
+            }
+            return `
     <div class="rd-pp-wrap">
         <div class="rd-err is-hidden" id="rd-pp-err"></div>
         <button class="button button--solid button--block button--large" id="rd-pp-btn" onclick="startPaypal()">${t('requestPayWithPayPal')}</button>
         <div class="rd-hint">${t('requestPaypalRedirectHint')}</div>
     </div>`;
-}
+        }
 
-function buildPaymentSection(o) {
-    const A = o.access || {};
-    if (o.status === 'cancelled') return '';                 // cancelado: nenhum pagamento
-    // Caixa de pagamento: só em "Pronto", com valor e sem liberação. Pago: apenas o resumo.
-    if (!A.paid && !A.showPayment) return '';
-    if (o.externalPayment || o.paymentExternal === true) return buildExternalPaymentSection(o);
+        function buildPaymentSection(o) {
+            const A = o.access || {};
+            if (o.status === 'cancelled') return '';                 // cancelado: nenhum pagamento
+            // Caixa de pagamento: só em "Pronto", com valor e sem liberação. Pago: apenas o resumo.
+            if (!A.paid && !A.showPayment) return '';
+            if (o.externalPayment || o.paymentExternal === true) return buildExternalPaymentSection(o);
 
-    const pay = o.payment;
+            const pay = o.payment;
 
-    // Pago
-    if (A.paid) {
-        return paySection(`
+            // Pago
+            if (A.paid) {
+                return paySection(`
             ${kv(t('requestStatusLabel'), pill('success', t('requestPaymentApproved')))}
             ${pay?.mpPaymentId ? kv('ID', esc(String(pay.mpPaymentId)), 'mono') : ''}
             ${pay?.paidAt ? kv(t('requestPaidAt'), new Date(pay.paidAt).toLocaleString(loc())) : ''}
             ${methodRow(o)}`);
-    }
+            }
 
-    // Cancelado/expirado
-    if (pay?.status === 'cancelled') {
-        return paySection(`
+            // Cancelado/expirado
+            if (pay?.status === 'cancelled') {
+                return paySection(`
             <div class="rd-pay">
                 <div class="rd-pay-head">
                     <i class="status-dot status-dot--error"></i>
@@ -460,12 +463,12 @@ function buildPaymentSection(o) {
                     </div>
                 </div>
             </div>`);
-    }
+            }
 
-    // Aguardando pagamento — QR pendente (gerado nesta sessão ou restaurado do servidor)
-    const hasPendingQr = pay?.status === 'pending' && _payState.mpPaymentId;
+            // Aguardando pagamento — QR pendente (gerado nesta sessão ou restaurado do servidor)
+            const hasPendingQr = pay?.status === 'pending' && _payState.mpPaymentId;
 
-    return paySection(`
+            return paySection(`
         ${methodRow(o)}
         <div class="rd-pay" id="rd-pay-card">
             <div class="rd-pay-head">
@@ -479,10 +482,10 @@ function buildPaymentSection(o) {
                 ${hasPendingQr ? renderQrStep() : renderCpfStep()}
             </div>
         </div>`);
-}
+        }
 
-function renderCpfStep() {
-    return `
+        function renderCpfStep() {
+            return `
     <div class="rd-cpf">
         <label class="rd-label" for="rd-cpf-input">${t('requestCPFPayer')}</label>
         <input id="rd-cpf-input" class="field field--comfortable field--on-surface" maxlength="14"
@@ -493,16 +496,16 @@ function renderCpfStep() {
         <div class="rd-err is-hidden" id="rd-cpf-err"></div>
     </div>
     <button class="button button--solid button--block button--large" onclick="submitCpf()">${t('requestGenerateQr')}</button>`;
-}
+        }
 
-function renderQrStep() {
-    const ps = _payState;
-    return `
+        function renderQrStep() {
+            const ps = _payState;
+            return `
     <div class="rd-qr-wrap">
         ${ps.pixQrBase64
-            ? `<img class="rd-qr-img" src="data:image/png;base64,${ps.pixQrBase64}" alt="QR Code Pix">`
-            : `<div class="rd-qr-img d-flex items-center justify-center text-tertiary">${t('requestQrUnavailable')}</div>`
-        }
+                    ? `<img class="rd-qr-img" src="data:image/png;base64,${ps.pixQrBase64}" alt="QR Code Pix">`
+                    : `<div class="rd-qr-img d-flex items-center justify-center text-tertiary">${t('requestQrUnavailable')}</div>`
+                }
         ${ps.pixCopyPaste ? `
         <div class="rd-qr-copy-wrap">
             <div class="rd-qr-code-text" id="rd-qr-code-text">${esc(ps.pixCopyPaste)}</div>
@@ -514,254 +517,255 @@ function renderQrStep() {
             ${t('requestCheckingPayment')}
         </div>
     </div>`;
-}
+        }
 
-// ── CPF / Geração do QR ────────────────────────────────────────────────────
-function maskCpf(input) {
-    let v = input.value.replace(/\D/g, '').slice(0, 11);
-    if (v.length > 9)      v = v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9);
-    else if (v.length > 6) v = v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);
-    else if (v.length > 3) v = v.slice(0,3)+'.'+v.slice(3);
-    input.value = v;
-}
+        // ── CPF / Geração do QR ────────────────────────────────────────────────────
+        function maskCpf(input) {
+            let v = input.value.replace(/\D/g, '').slice(0, 11);
+            if (v.length > 9) v = v.slice(0, 3) + '.' + v.slice(3, 6) + '.' + v.slice(6, 9) + '-' + v.slice(9);
+            else if (v.length > 6) v = v.slice(0, 3) + '.' + v.slice(3, 6) + '.' + v.slice(6);
+            else if (v.length > 3) v = v.slice(0, 3) + '.' + v.slice(3);
+            input.value = v;
+        }
 
-function cpfValid(cpf) {
-    const d = cpf.replace(/\D/g, '');
-    if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
-    let s = 0;
-    for (let i = 0; i < 9; i++) s += parseInt(d[i]) * (10 - i);
-    let r = (s * 10) % 11; if (r === 10 || r === 11) r = 0;
-    if (r !== parseInt(d[9])) return false;
-    s = 0;
-    for (let i = 0; i < 10; i++) s += parseInt(d[i]) * (11 - i);
-    r = (s * 10) % 11; if (r === 10 || r === 11) r = 0;
-    return r === parseInt(d[10]);
-}
+        function cpfValid(cpf) {
+            const d = cpf.replace(/\D/g, '');
+            if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false;
+            let s = 0;
+            for (let i = 0; i < 9; i++) s += parseInt(d[i]) * (10 - i);
+            let r = (s * 10) % 11; if (r === 10 || r === 11) r = 0;
+            if (r !== parseInt(d[9])) return false;
+            s = 0;
+            for (let i = 0; i < 10; i++) s += parseInt(d[i]) * (11 - i);
+            r = (s * 10) % 11; if (r === 10 || r === 11) r = 0;
+            return r === parseInt(d[10]);
+        }
 
-async function submitCpf() {
-    const input  = document.getElementById('rd-cpf-input');
-    const errEl  = document.getElementById('rd-cpf-err');
-    const cpf    = input?.value || '';
+        async function submitCpf() {
+            const input = document.getElementById('rd-cpf-input');
+            const errEl = document.getElementById('rd-cpf-err');
+            const cpf = input?.value || '';
 
-    if (!cpfValid(cpf)) {
-        errEl.textContent    = t('requestCPFError');
-        errEl.classList.remove('is-hidden');
-        input?.focus();
-        return;
-    }
-    errEl.classList.add('is-hidden');
+            if (!cpfValid(cpf)) {
+                errEl.textContent = t('requestCPFError');
+                errEl.classList.remove('is-hidden');
+                input?.focus();
+                return;
+            }
+            errEl.classList.add('is-hidden');
 
-    const body = document.getElementById('rd-pay-body');
-    body.innerHTML = `<div class="text-center p-5"><div class="spinner"></div><div class="mt-3 text-secondary text-sm">${t('requestGeneratingPix')}</div></div>`;
+            const body = document.getElementById('rd-pay-body');
+            body.innerHTML = `<div class="text-center p-5"><div class="spinner"></div><div class="mt-3 text-secondary text-sm">${t('requestGeneratingPix')}</div></div>`;
 
-    try {
-        const res  = await session.fetch(`${RD_CFG.paymentsBase}/payments/create`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ orderId, cpf: cpf.replace(/\D/g, '') }),
-        });
-        const data = await res.json();
+            try {
+                const res = await session.fetch(`${RD_CFG.paymentsBase}/payments/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderId, cpf: cpf.replace(/\D/g, '') }),
+                });
+                const data = await res.json();
 
-        if (!res.ok) {
-            body.innerHTML = `
+                if (!res.ok) {
+                    body.innerHTML = `
                 <div class="text-error mb-4">
                     ⚠ ${esc(data.error || t('requestPaymentError'))}
                 </div>
                 ${renderCpfStep()}`;
-            return;
-        }
+                    return;
+                }
 
-        _payState.mpPaymentId  = String(data.paymentId);
-        _payState.pixCopyPaste = data.pixCopyPaste;
-        _payState.pixQrBase64  = data.pixQrBase64;
-        _payState.amount       = data.amount;
-        _payState.expiresAt    = data.expiresAt;
+                _payState.mpPaymentId = String(data.paymentId);
+                _payState.pixCopyPaste = data.pixCopyPaste;
+                _payState.pixQrBase64 = data.pixQrBase64;
+                _payState.amount = data.amount;
+                _payState.expiresAt = data.expiresAt;
 
-        body.innerHTML = renderQrStep();
-        startCountdown(data.expiresAt);
-        startPolling(_payState.mpPaymentId);
+                body.innerHTML = renderQrStep();
+                startCountdown(data.expiresAt);
+                startPolling(_payState.mpPaymentId);
 
-    } catch(e) {
-        body.innerHTML = `
+            } catch (e) {
+                body.innerHTML = `
             <div class="text-error mb-4">⚠ ${esc(e.message)}</div>
             ${renderCpfStep()}`;
-    }
-}
-
-function copyCodigo() {
-    const code = _payState.pixCopyPaste;
-    if (!code) return;
-    navigator.clipboard.writeText(code).then(() => {
-        const btn = event.target;
-        btn.textContent = t('requestCopied');
-        setTimeout(() => { btn.textContent = t('requestPixCopyPaste'); }, 2000);
-    });
-}
-
-// ── Countdown ──────────────────────────────────────────────────────────────
-function startCountdown(expiresAt) {
-    if (_payState.countdownTimer) clearInterval(_payState.countdownTimer);
-    if (!expiresAt) return;
-
-    function tick() {
-        const el  = document.getElementById('rd-countdown');
-        if (!el) { clearInterval(_payState.countdownTimer); return; }
-        const ms  = new Date(expiresAt) - Date.now();
-        if (ms <= 0) {
-            el.textContent = t('requestCountdownExpired');
-            clearInterval(_payState.countdownTimer);
-            return;
+            }
         }
-        const h = Math.floor(ms / 3_600_000);
-        const m = Math.floor((ms % 3_600_000) / 60_000);
-        const s = Math.floor((ms % 60_000) / 1_000);
-        el.textContent = h > 0
-            ? `${h}h ${m.toString().padStart(2,'0')}m`
-            : `${m}m ${s.toString().padStart(2,'0')}s`;
-    }
-    tick();
-    _payState.countdownTimer = setInterval(tick, 1000);
-}
 
-// ── PayPal: redirecionamento e retorno ─────────────────────────────────────
-async function startPaypal() {
-    const btn   = document.getElementById('rd-pp-btn');
-    const errEl = document.getElementById('rd-pp-err');
-    if (!btn || btn.disabled) return;
-    errEl.classList.add('is-hidden');
-    btn.disabled    = true;
-    btn.textContent = t('requestPaypalRedirecting');
-    try {
-        const res  = await session.fetch(`${RD_CFG.paymentsBase}/paypal/create`, {
-            method:  'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body:    JSON.stringify({ orderId }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.approveUrl) throw new Error(data.error || t('requestPaypalError'));
-        window.location.href = data.approveUrl;
-    } catch (e) {
-        errEl.textContent = '⚠ ' + e.message;
-        errEl.classList.remove('is-hidden');
-        btn.disabled    = false;
-        btn.textContent = t('requestPayWithPayPal');
-    }
-}
-
-// O PayPal volta em ?id=..&paypal=return&token=<ordem> (ou paypal=cancel)
-async function handlePaypalReturn() {
-    const params = new URLSearchParams(location.search);
-    const flag   = params.get('paypal');
-    if (!flag) return;
-    const token = params.get('token');
-    // limpa a URL para um F5 não tentar capturar de novo
-    history.replaceState(null, '', `${location.pathname}?id=${encodeURIComponent(orderId)}`);
-
-    if (flag === 'cancel') { Utils.showNotification(t('requestPaypalCancelled'), 'info'); return; }
-    if (flag !== 'return' || !token) return;
-
-    document.getElementById('rd-loading').textContent = t('requestPaypalConfirming');
-    try {
-        const res  = await session.fetch(`${RD_CFG.paymentsBase}/paypal/capture`, {
-            method:  'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body:    JSON.stringify({ token }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (data.paid)                      Utils.showNotification(t('requestPaypalApproved'), 'success');
-        else if (data.status === 'pending') Utils.showNotification(t('requestPaypalPending'), 'info');
-        else                                Utils.showNotification(data.error || t('requestPaypalError'), 'error');
-    } catch (e) {
-        Utils.showNotification(t('requestPaypalError'), 'error');
-    }
-}
-
-// Consulta periódica: /paypal/capture é idempotente e só conclui se o usuário já aprovou no PayPal.
-// Funciona mesmo sem webhook configurado. Para após 10 min (a página recomeça ao recarregar).
-let _ppWatch = null;
-function stopPaypalWatch() { if (_ppWatch) { clearInterval(_ppWatch); _ppWatch = null; } }
-function startPaypalWatch(ppOrderId) {
-    if (_ppWatch) return;
-    const started = Date.now();
-    _ppWatch = setInterval(async () => {
-        if (Date.now() - started > 10 * 60_000) return stopPaypalWatch();
-        try {
-            const res  = await session.fetch(`${RD_CFG.paymentsBase}/paypal/capture`, {
-                method:  'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body:    JSON.stringify({ token: ppOrderId }),
+        function copyCodigo() {
+            const code = _payState.pixCopyPaste;
+            if (!code) return;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.target;
+                btn.textContent = t('requestCopied');
+                setTimeout(() => { btn.textContent = t('requestPixCopyPaste'); }, 2000);
             });
-            const data = await res.json().catch(() => ({}));
-            if (data.paid) {
-                stopPaypalWatch();
-                Utils.showNotification(t('requestPaypalApproved'), 'success');
-                loadOrder();
-            }
-        } catch (e) { console.warn('[paypal-watch]', e.message); }
-    }, 8000);
-}
-
-// Voltar (botão do navegador) a partir do PayPal pode restaurar a página do cache com o botão travado
-window.addEventListener('pageshow', e => { if (e.persisted && _lastOrder) loadOrder(); });
-
-// ── Polling de status ──────────────────────────────────────────────────────
-function startPolling(mpPaymentId) {
-    if (_payState.pollingTimer) clearInterval(_payState.pollingTimer);
-
-    async function poll() {
-        try {
-            const res  = await session.fetch(`${RD_CFG.paymentsBase}/payments/${mpPaymentId}/status`);
-            const data = await res.json();
-
-            if (data.paid || data.status === 'approved' || data.status === 'completed') {
-                clearInterval(_payState.pollingTimer);
-                clearInterval(_payState.countdownTimer);
-                _payState.pollingTimer   = null;
-                _payState.countdownTimer = null;
-                _payState.mpPaymentId    = null;
-                _payState.pixQrBase64    = null;
-                _payState.pixCopyPaste   = null;
-                loadOrder(); // recarrega para exibir links — não reinicia polling
-            } else if (data.status === 'cancelled') {
-                clearInterval(_payState.pollingTimer);
-                _payState.pollingTimer = null;
-                _payState.mpPaymentId  = null;
-                loadOrder();
-            }
-        } catch(e) {
-            console.warn('[poll]', e.message);
         }
-    }
 
-    _payState.pollingTimer = setInterval(poll, 5000);
-    poll(); // imediato
-}
+        // ── Countdown ──────────────────────────────────────────────────────────────
+        function startCountdown(expiresAt) {
+            if (_payState.countdownTimer) clearInterval(_payState.countdownTimer);
+            if (!expiresAt) return;
 
-// Re-renderiza ao trocar de idioma
-document.addEventListener('languagechange', () => {
-    if (!_lastOrder) return;
-    const detail = buildOrderDetail(_lastOrder);
-    document.getElementById('rd-order-head').innerHTML   = detail.head;
-    document.getElementById('rd-order-body').innerHTML   = detail.body;
-    document.getElementById('rd-order-sidebar').innerHTML = detail.sidebar;
-    if (_payState.expiresAt && _payState.mpPaymentId) startCountdown(_payState.expiresAt);
-});
+            function tick() {
+                const el = document.getElementById('rd-countdown');
+                if (!el) { clearInterval(_payState.countdownTimer); return; }
+                const ms = new Date(expiresAt) - Date.now();
+                if (ms <= 0) {
+                    el.textContent = t('requestCountdownExpired');
+                    clearInterval(_payState.countdownTimer);
+                    return;
+                }
+                const h = Math.floor(ms / 3_600_000);
+                const m = Math.floor((ms % 3_600_000) / 60_000);
+                const s = Math.floor((ms % 60_000) / 1_000);
+                el.textContent = h > 0
+                    ? `${h}h ${m.toString().padStart(2, '0')}m`
+                    : `${m}m ${s.toString().padStart(2, '0')}s`;
+            }
+            tick();
+            _payState.countdownTimer = setInterval(tick, 1000);
+        }
 
-// ── Utils ──────────────────────────────────────────────────────────────────
-function statusPtBR(s) {
-    return {
-        pending:   t('requestStatusPending'),
-        processing: t('requestStatusProcessing'),
-        ready:     t('requestStatusReady'),
-        completed:   t('requestStatusCompleted'),
-        expired:   t('requestStatusExpired'),
-        cancelled: t('requestStatusCancelled'),
-    }[s] || s;
-}
+        // ── PayPal: redirecionamento e retorno ─────────────────────────────────────
+        async function startPaypal() {
+            const btn = document.getElementById('rd-pp-btn');
+            const errEl = document.getElementById('rd-pp-err');
+            if (!btn || btn.disabled) return;
+            errEl.classList.add('is-hidden');
+            btn.disabled = true;
+            btn.textContent = t('requestPaypalRedirecting');
+            try {
+                const res = await session.fetch(`${RD_CFG.paymentsBase}/paypal/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderId }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.approveUrl) throw new Error(data.error || t('requestPaypalError'));
+                window.location.href = data.approveUrl;
+            } catch (e) {
+                errEl.textContent = '⚠ ' + e.message;
+                errEl.classList.remove('is-hidden');
+                btn.disabled = false;
+                btn.textContent = t('requestPayWithPayPal');
+            }
+        }
 
-function esc(s) {
-    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
+        // O PayPal volta em ?id=..&paypal=return&token=<ordem> (ou paypal=cancel)
+        async function handlePaypalReturn() {
+            const params = new URLSearchParams(location.search);
+            const flag = params.get('paypal');
+            if (!flag) return;
+            const token = params.get('token');
+            // limpa a URL para um F5 não tentar capturar de novo
+            history.replaceState(null, '', `${location.pathname}?id=${encodeURIComponent(orderId)}`);
+
+            if (flag === 'cancel') { Utils.showNotification(t('requestPaypalCancelled'), 'info'); return; }
+            if (flag !== 'return' || !token) return;
+
+            document.getElementById('rd-loading').textContent = t('requestPaypalConfirming');
+            try {
+                const res = await session.fetch(`${RD_CFG.paymentsBase}/paypal/capture`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (data.paid) Utils.showNotification(t('requestPaypalApproved'), 'success');
+                else if (data.status === 'pending') Utils.showNotification(t('requestPaypalPending'), 'info');
+                else Utils.showNotification(data.error || t('requestPaypalError'), 'error');
+            } catch (e) {
+                Utils.showNotification(t('requestPaypalError'), 'error');
+            }
+        }
+
+        // Consulta periódica: /paypal/capture é idempotente e só conclui se o usuário já aprovou no PayPal.
+        // Funciona mesmo sem webhook configurado. Para após 10 min (a página recomeça ao recarregar).
+        let _ppWatch = null;
+        function stopPaypalWatch() { if (_ppWatch) { clearInterval(_ppWatch); _ppWatch = null; } }
+        function startPaypalWatch(ppOrderId) {
+            if (_ppWatch) return;
+            const started = Date.now();
+            _ppWatch = setInterval(async () => {
+                if (Date.now() - started > 10 * 60_000) return stopPaypalWatch();
+                try {
+                    const res = await session.fetch(`${RD_CFG.paymentsBase}/paypal/capture`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ token: ppOrderId }),
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (data.paid) {
+                        stopPaypalWatch();
+                        Utils.showNotification(t('requestPaypalApproved'), 'success');
+                        loadOrder();
+                    }
+                } catch (e) { console.warn('[paypal-watch]', e.message); }
+            }, 8000);
+        }
+
+        // Voltar (botão do navegador) a partir do PayPal pode restaurar a página do cache com o botão travado
+        window.addEventListener('pageshow', e => { if (e.persisted && _lastOrder) loadOrder(); });
+
+        // ── Polling de status ──────────────────────────────────────────────────────
+        function startPolling(mpPaymentId) {
+            if (_payState.pollingTimer) clearInterval(_payState.pollingTimer);
+
+            async function poll() {
+                try {
+                    const res = await session.fetch(`${RD_CFG.paymentsBase}/payments/${mpPaymentId}/status`);
+                    const data = await res.json();
+
+                    if (data.paid || data.status === 'approved' || data.status === 'completed') {
+                        clearInterval(_payState.pollingTimer);
+                        clearInterval(_payState.countdownTimer);
+                        _payState.pollingTimer = null;
+                        _payState.countdownTimer = null;
+                        _payState.mpPaymentId = null;
+                        _payState.pixQrBase64 = null;
+                        _payState.pixCopyPaste = null;
+                        loadOrder(); // recarrega para exibir links — não reinicia polling
+                    } else if (data.status === 'cancelled') {
+                        clearInterval(_payState.pollingTimer);
+                        _payState.pollingTimer = null;
+                        _payState.mpPaymentId = null;
+                        loadOrder();
+                    }
+                } catch (e) {
+                    console.warn('[poll]', e.message);
+                }
+            }
+
+            _payState.pollingTimer = setInterval(poll, 5000);
+            poll(); // imediato
+        }
+
+        // Re-renderiza ao trocar de idioma
+        document.addEventListener('languagechange', () => {
+            if (!_lastOrder) return;
+            const detail = buildOrderDetail(_lastOrder);
+            document.getElementById('rd-order-head').innerHTML = detail.head;
+            document.getElementById('rd-order-body').innerHTML = detail.body;
+            document.getElementById('rd-order-sidebar').innerHTML = detail.sidebar;
+            if (_payState.expiresAt && _payState.mpPaymentId) startCountdown(_payState.expiresAt);
+        });
+
+        // ── Utils ──────────────────────────────────────────────────────────────────
+        function statusPtBR(s) {
+            return {
+                pending: t('requestStatusPending'),
+                processing: t('requestStatusProcessing'),
+                ready: t('requestStatusReady'),
+                completed: t('requestStatusCompleted'),
+                expired: t('requestStatusExpired'),
+                cancelled: t('requestStatusCancelled'),
+            }[s] || s;
+        }
+
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
     </script>
 </body>
+
 </html>

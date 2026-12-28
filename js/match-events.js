@@ -17,21 +17,21 @@ async function loadEventItem(id, sport) {
 // O backend vai migrar para um formato parecido com o das partidas; cada campo lê o novo primeiro e
 // cai no atual (mesmas suposições do adaptador de carnaval em managers.js).
 function carnavalFields(item) {
-    const school  = item.samba_school || item.school || {};
-    const champ   = item.championship || {};
-    const comp    = item.competition || {};
+    const school = item.samba_school || item.school || {};
+    const champ = item.championship || {};
+    const comp = item.competition || {};
     const sources = Array.isArray(item.sources) ? item.sources : null;
     const station = item.station || sources?.[0]?.station || {};
     return {
         school,
         station,
-        result:   school.result || {},
-        date:     item.utcDate ?? item.date,
-        city:     LanguageManager.translateText(comp.city ?? champ.city),
+        result: school.result || {},
+        date: item.utcDate ?? item.date,
+        city: LanguageManager.translateText(comp.city ?? champ.city),
         division: LanguageManager.translateText(comp.phase ?? champ.division),
-        venue:    comp.venue ?? champ.venue,
+        venue: comp.venue ?? champ.venue,
         hasVideo: !!(item.has_embed_video ?? item.embed_video),
-        origin:   station.origem ?? station.source_type,
+        origin: station.origem ?? station.source_type,
         narration: station.narracao ?? station.commentary
     };
 }
@@ -79,10 +79,10 @@ function eventHero(item, sport) {
     const images = item.media?.image ?? item.image;
     const hasImages = isCarnaval && (Array.isArray(images) ? images.length > 0 : !Utils.isBlank(images));
 
-    const title  = isCarnaval ? f.city : LanguageManager.translateText(item.competition?.name);
-    const phase  = isCarnaval ? f.division : LanguageManager.translateText(item.competition?.phase);
+    const title = isCarnaval ? f.city : LanguageManager.translateText(item.competition?.name);
+    const phase = isCarnaval ? f.division : LanguageManager.translateText(item.competition?.phase);
     const dateText = isCarnaval ? Utils.formatMatchDate(f.date) : eventPeriod(item);
-    const place  = isCarnaval ? f.venue : '';
+    const place = isCarnaval ? f.venue : '';
 
     const station = isCarnaval ? f.station : {};
     const tech = item.technical_details || {};
@@ -169,20 +169,20 @@ function carnavalBody(item) {
         + (judgments ? `<div class="judgment-list">${judgments}</div>` : ''));
 
     const parade = eventSection(t('carnavalInfo'), eventRows([
-        { label: t('date'),         value: Utils.formatMatchDate(f.date) },
-        { label: t('city'),         value: f.city },
-        { label: t('division'),     value: f.division },
-        { label: t('plot'),         value: f.school.plot },
+        { label: t('date'), value: Utils.formatMatchDate(f.date) },
+        { label: t('city'), value: f.city },
+        { label: t('division'), value: f.division },
+        { label: t('plot'), value: f.school.plot },
         { label: t('carnavalesco'), value: f.school.carnavalesco },
-        { label: t('interpreter'),  value: f.school.interpreter },
-        { label: t('venue'),        value: f.venue },
-        { label: t('type'),         value: item.type ? LanguageManager.translateText(item.type) : '' }
+        { label: t('interpreter'), value: f.school.interpreter },
+        { label: t('venue'), value: f.venue },
+        { label: t('type'), value: item.type ? LanguageManager.translateText(item.type) : '' }
     ]));
 
     const tv = eventSection(t('tvInfo'), eventRows([
         { label: t('broadcaster'), value: f.station.name },
-        { label: t('narration'),   value: f.narration },
-        { label: t('origin'),      value: f.origin ? LanguageManager.translateText(f.origin) : '' }
+        { label: t('narration'), value: f.narration },
+        { label: t('origin'), value: f.origin ? LanguageManager.translateText(f.origin) : '' }
     ]));
 
     const { rows, places } = fileInfo(item);
@@ -219,9 +219,9 @@ function motorEventDetail(evt, index) {
 
     const broadcast = eventSection(t('tvInfo'), eventRows([
         { label: t('broadcaster'), value: station.name },
-        { label: t('narration'),   value: station.commentary },
-        { label: t('origin'),      value: station.source_type ? LanguageManager.translateText(station.source_type) : '' },
-        { label: t('type'),        value: evt.type ? LanguageManager.translateText(evt.type) : '' }
+        { label: t('narration'), value: station.commentary },
+        { label: t('origin'), value: station.source_type ? LanguageManager.translateText(station.source_type) : '' },
+        { label: t('type'), value: evt.type ? LanguageManager.translateText(evt.type) : '' }
     ]));
     const { rows, places } = fileInfo(evt);
     const file = eventSection(t('fileInfo'), rows, places.length ? `<div class="match-aside-method">${storageHtml(places)}</div>` : '');

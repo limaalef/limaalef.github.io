@@ -123,7 +123,7 @@ const Auth = (() => {
         return session;
     }
 
-    const site  = create({ tokenKey: 'rq_token',  userKey: 'rq_user' });
+    const site = create({ tokenKey: 'rq_token', userKey: 'rq_user' });
     const admin = create({ tokenKey: 'adm_token', userKey: 'adm_user', requireAdmin: true });
 
     // Sessão com permissão de administrador, venha ela do login do admin ou do login do site

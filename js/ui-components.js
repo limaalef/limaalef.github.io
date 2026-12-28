@@ -10,16 +10,16 @@ function uiEscape(value) {
 
 // Ícones de traço único (herdam a cor do texto)
 const ICON_PATHS = {
-    copy:     '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',
-    check:    '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     download: '<path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19.5h14"/>',
-    lock:     '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
-    back:     '<path d="M15 6l-6 6 6 6"/>',
-    chevron:  '<path d="M6 9.5l6 6 6-6"/>',
-    arrow:    '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    back: '<path d="M15 6l-6 6 6 6"/>',
+    chevron: '<path d="M6 9.5l6 6 6-6"/>',
+    arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
     'chevron-right': '<path d="M9 6l6 6-6 6"/>',
-    disk:     '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 14.5h17"/><path d="M16.5 17h.01"/>',
-    cloud:    '<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 11a3.8 3.8 0 0 1-.5 7.5H7z"/>',
+    disk: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 14.5h17"/><path d="M16.5 17h.01"/>',
+    cloud: '<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 11a3.8 3.8 0 0 1-.5 7.5H7z"/>',
 };
 function icon(name, size = 16) {
     return `<svg class="inline-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
@@ -30,7 +30,7 @@ function icon(name, size = 16) {
 function pill(kind, label) {
     return `<span class="status-pill${kind ? ` status-pill--${kind}` : ''}"><i></i>${label}</span>`;
 }
-const STATUS_KIND = { pending:'waiting', processing:'info', ready:'success', completed:'accent', expired:'off', cancelled:'error' };
+const STATUS_KIND = { pending: 'waiting', processing: 'info', ready: 'success', completed: 'accent', expired: 'off', cancelled: 'error' };
 
 // Linha rótulo → valor. modifier: 'muted' | 'mono' (opcional)
 function keyValueRow(label, valueHtml, modifier = '') {
@@ -46,7 +46,7 @@ function statTile(value, label, highlight = false) {
 function stepsHtml(o) {
     if (o.status === 'expired' || o.status === 'cancelled') return '';
     const steps = [t('requestProgressReceived'), t('requestProgressAnalysis'), t('requestProgressReady')];
-    const idx = { pending:0, processing:1, ready:2, completed:3 }[o.status] ?? 0;
+    const idx = { pending: 0, processing: 1, ready: 2, completed: 3 }[o.status] ?? 0;
     return `<ol class="stepper">${steps.map((label, i) => {
         const cls = i < idx ? 'done' : (i === idx ? 'active' : 'todo');
         return `<li class="stepper-step ${cls}">
@@ -70,7 +70,7 @@ function itemThumb(item) {
 //   <nome>-dark.svg  → para fundo escuro
 // Se só um dos arquivos existir, ele é usado nos dois temas; se nenhum existir, aparece só o nome.
 const PAY_METHODS = {
-    pix:    { name: 'Pix',    logo: '/icons/payments/pix'    },
+    pix: { name: 'Pix', logo: '/icons/payments/pix' },
     paypal: { name: 'PayPal', logo: '/icons/payments/paypal' },
 };
 function payMethodKey(o) {

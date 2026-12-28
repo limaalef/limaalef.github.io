@@ -1,12 +1,12 @@
 /* ── estado ── */
 const State = {
-    page:       1,
+    page: 1,
     totalPages: 1,
-    mode:       '',
-    action:     '',
-    limit:      10,
-    items:      [],
-    lastSeen:   null   // data da última visita (localStorage), usada para marcar novidades
+    mode: '',
+    action: '',
+    limit: 10,
+    items: [],
+    lastSeen: null   // data da última visita (localStorage), usada para marcar novidades
 };
 
 const SEEN_KEY = 'sa.changelog.lastSeen';
@@ -50,9 +50,9 @@ function timeOfDay(timestamp) {
 
 /* ── render ── */
 const ACTIONS = [
-    { key: 'added',    label: 'cl_sectionAdded',    count: 'cl_added',    one: 'cl_addedOne' },
+    { key: 'added', label: 'cl_sectionAdded', count: 'cl_added', one: 'cl_addedOne' },
     { key: 'modified', label: 'cl_sectionModified', count: 'cl_modified', one: 'cl_modifiedOne' },
-    { key: 'removed',  label: 'cl_sectionRemoved',  count: 'cl_removed',  one: 'cl_removedOne' }
+    { key: 'removed', label: 'cl_sectionRemoved', count: 'cl_removed', one: 'cl_removedOne' }
 ];
 const FIELD_ACTION_KEY = { added: 'fc_added', modified: 'fc_modified', removed: 'fc_removed' };
 
@@ -61,7 +61,7 @@ function changeRowHtml(change, slug) {
     const fieldHtml = fieldChanges.length
         ? `<ul class="field-changes-list">${fieldChanges.map(f =>
             `<li><span class="fc-field">${Utils.escapeHtml(f.field)}</span><span class="fc-action fc-${f.action}">${LanguageManager.t(FIELD_ACTION_KEY[f.action] || 'fc_modified')}</span></li>`
-          ).join('')}</ul>`
+        ).join('')}</ul>`
         : '';
     const idBadge = `<span class="change-id">${change.id != null ? '#' + change.id : '—'}</span>`;
     const text = `<span class="change-text">${Utils.escapeHtml(change.description || '')}</span>${fieldHtml}`;
@@ -73,10 +73,10 @@ function changeRowHtml(change, slug) {
 }
 
 function entryHtml(entry, index, isNew) {
-    const summary  = entry.summary || {};
-    const total    = (summary.added || 0) + (summary.modified || 0) + (summary.removed || 0);
-    const info     = Utils.modeLabelName(entry.mode);
-    const changes  = (entry.changes || []).filter(c => !State.action || c.action === State.action);
+    const summary = entry.summary || {};
+    const total = (summary.added || 0) + (summary.modified || 0) + (summary.removed || 0);
+    const info = Utils.modeLabelName(entry.mode);
+    const changes = (entry.changes || []).filter(c => !State.action || c.action === State.action);
 
     const counts = ACTIONS
         .filter(a => summary[a.key])
@@ -201,10 +201,10 @@ function updatePagination() {
     document.getElementById('pageNumber').textContent = State.page;
     document.getElementById('pageTotal').textContent = State.totalPages;
     document.getElementById('firstPage').disabled = State.page === 1;
-    document.getElementById('prevPage').disabled  = State.page === 1;
-    document.getElementById('nextPage').disabled  = State.page >= State.totalPages;
-    document.getElementById('lastPage').disabled  = State.page >= State.totalPages;
-    document.getElementById('pagination').hidden  = State.totalPages <= 1;
+    document.getElementById('prevPage').disabled = State.page === 1;
+    document.getElementById('nextPage').disabled = State.page >= State.totalPages;
+    document.getElementById('lastPage').disabled = State.page >= State.totalPages;
+    document.getElementById('pagination').hidden = State.totalPages <= 1;
 }
 
 /* ── chips de filtro ── */
@@ -233,14 +233,14 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('limitFilter').addEventListener('change', e => {
         State.limit = parseInt(e.target.value, 10);
-        State.page  = 1;
+        State.page = 1;
         loadChangelog();
     });
 
     document.getElementById('firstPage').addEventListener('click', () => { State.page = 1; loadChangelog(); });
-    document.getElementById('prevPage').addEventListener('click',  () => { State.page--; loadChangelog(); });
-    document.getElementById('nextPage').addEventListener('click',  () => { State.page++; loadChangelog(); });
-    document.getElementById('lastPage').addEventListener('click',  () => { State.page = State.totalPages; loadChangelog(); });
+    document.getElementById('prevPage').addEventListener('click', () => { State.page--; loadChangelog(); });
+    document.getElementById('nextPage').addEventListener('click', () => { State.page++; loadChangelog(); });
+    document.getElementById('lastPage').addEventListener('click', () => { State.page = State.totalPages; loadChangelog(); });
 
     // Delegação: abrir/fechar entrada e abrir a partida
     document.getElementById('changelogContent').addEventListener('click', e => {

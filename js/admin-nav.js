@@ -7,7 +7,7 @@
 ═══════════════════════════════════════════════════════════════ */
 const AdmNav = (() => {
     const scroll = {};
-    let render = () => {}, current = '', pending = null, started = false;
+    let render = () => { }, current = '', pending = null, started = false;
 
     const hashOf = (panel, id) => '#' + panel + (id ? '=' + encodeURIComponent(id) : '');
     const parse = hash => {

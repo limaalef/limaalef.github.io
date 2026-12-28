@@ -10,19 +10,19 @@ function renderRecentChanges(entries, limit) {
 
     container.innerHTML = groups.map(entry => {
         const s = entry.summary || {};
-        const added    = s.added    || 0;
+        const added = s.added || 0;
         const modified = s.modified || 0;
-        const removed  = s.removed  || 0;
+        const removed = s.removed || 0;
 
         const pills = [
-            added    ? `<span class="pill pill-added">+${added} ${LanguageManager.t('cl_added')}</span>`         : '',
+            added ? `<span class="pill pill-added">+${added} ${LanguageManager.t('cl_added')}</span>` : '',
             modified ? `<span class="pill pill-modified">✏ ${modified} ${LanguageManager.t('cl_modified')}</span>` : '',
-            removed  ? `<span class="pill pill-removed">−${removed} ${LanguageManager.t('cl_removed')}</span>`   : '',
+            removed ? `<span class="pill pill-removed">−${removed} ${LanguageManager.t('cl_removed')}</span>` : '',
         ].filter(Boolean).join('');
 
         const changes = entry.changes || [];
         const MAX_SHOWN = 3;
-        const shown    = changes.slice(0, MAX_SHOWN);
+        const shown = changes.slice(0, MAX_SHOWN);
         const overflow = changes.length - MAX_SHOWN;
 
         const itemsHtml = shown.map(c => `
@@ -85,9 +85,9 @@ const TodayInHistory = {
         try {
             const data = await APIService.fetchTodayInHistory();
             todayDate(data)
-            this.items = data.data; 
+            this.items = data.data;
             this.render();
-            
+
         } catch (err) {
             container.innerHTML = `<div class="status-message">${LanguageManager.t('errorHistory')}</div>`;
             console.error('TodayInHistory error:', err);
@@ -95,23 +95,23 @@ const TodayInHistory = {
     },
 
     _cardHtml(item) {
-        const id   = item.id;
+        const id = item.id;
         const year = Utils.parseDate(item.date)?.getFullYear() || (item.date || '').slice(0, 4) || '?';
 
-        const gh = item.home_team.goals  ?? '';
+        const gh = item.home_team.goals ?? '';
         const ga = item.away_team.goals ?? '';
         const homeWinner = gh !== '' && ga !== '' && Number(gh) > Number(ga);
         const awayWinner = gh !== '' && ga !== '' && Number(ga) > Number(gh);
-        const scoreHtml  = gh !== '' && ga !== ''
+        const scoreHtml = gh !== '' && ga !== ''
             ? `<span class="tih-score ${homeWinner ? 'winner' : ''}">${gh}</span>
                <span class="tih-score-sep">–</span>
                <span class="tih-score ${awayWinner ? 'winner' : ''}">${ga}</span>`
             : `<span class="tih-score-sep">vs</span>`;
 
-        const comp     = Utils.escapeHtml(item.championship.name || '');
-        const fase     = Utils.escapeHtml(item.championship.phase || '');
-        const home     = Utils.escapeHtml(item.home_team.name || '?');
-        const away     = Utils.escapeHtml(item.away_team.name || '?');
+        const comp = Utils.escapeHtml(item.championship.name || '');
+        const fase = Utils.escapeHtml(item.championship.phase || '');
+        const home = Utils.escapeHtml(item.home_team.name || '?');
+        const away = Utils.escapeHtml(item.away_team.name || '?');
         const homeLogo = item.home_team.logo ? `<img src="${Utils.normalizeLogoUrl(item.home_team.logo)}"  class="tih-team-logo" onerror="this.style.display='none'">` : '';
         const awayLogo = item.away_team.logo ? `<img src="${Utils.normalizeLogoUrl(item.away_team.logo)}" class="tih-team-logo" onerror="this.style.display='none'">` : '';
 
@@ -138,11 +138,11 @@ const TodayInHistory = {
     },
 
     render() {
-        const container  = document.getElementById('todayHistory');
+        const container = document.getElementById('todayHistory');
         const pagination = document.getElementById('tihPagination');
 
         if (this.items.length === 0) {
-            container.innerHTML = `<div class="status-message">${LanguageManager.t('noChanges')}</div>`;
+            container.innerHTML = `<div class="status-message">${LanguageManager.t('noTIH')}</div>`;
             pagination.style.display = 'none';
             return;
         }
@@ -190,7 +190,7 @@ const TodayInHistory = {
         const grid = document.getElementById('tihGrid');
         if (!grid) return;
         const atStart = grid.scrollLeft <= 4;
-        const atEnd   = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+        const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
         document.getElementById('tihPrev').disabled = atStart;
         document.getElementById('tihNext').disabled = atEnd;
     },
@@ -199,11 +199,11 @@ const TodayInHistory = {
         const grid = document.getElementById('tihGrid');
         if (!grid) return;
         // Estima página atual baseado na posição de scroll
-        const cardW  = grid.querySelector('.tih-card')?.offsetWidth || 1;
-        const gap    = 10;
+        const cardW = grid.querySelector('.tih-card')?.offsetWidth || 1;
+        const gap = 10;
         const perPage = Math.max(1, Math.round(grid.clientWidth / (cardW + gap)));
         const current = Math.round(grid.scrollLeft / (cardW + gap) / perPage) + 1;
-        const total   = Math.ceil(this.items.length / perPage);
+        const total = Math.ceil(this.items.length / perPage);
     },
 };
 
@@ -241,7 +241,7 @@ const ClubsBrowser = {
         const grid = document.getElementById('clubsList');
         if (!grid) return;
         const atStart = grid.scrollLeft <= 4;
-        const atEnd   = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+        const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
         document.getElementById('clubsPrev').disabled = atStart;
         document.getElementById('clubsNext').disabled = atEnd;
     },
@@ -272,7 +272,7 @@ const CompetitionsBrowser = {
         const grid = document.getElementById('compList');
         if (!grid) return;
         const atStart = grid.scrollLeft <= 4;
-        const atEnd   = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+        const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
         document.getElementById('compPrev').disabled = atStart;
         document.getElementById('compNext').disabled = atEnd;
     },
@@ -303,7 +303,7 @@ const WorldCuoBrowser = {
         const grid = document.getElementById('cupList');
         if (!grid) return;
         const atStart = grid.scrollLeft <= 4;
-        const atEnd   = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+        const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
         document.getElementById('cupPrev').disabled = atStart;
         document.getElementById('cupNext').disabled = atEnd;
     },
@@ -334,7 +334,7 @@ const CommentorBrowser = {
         const grid = document.getElementById('commentList');
         if (!grid) return;
         const atStart = grid.scrollLeft <= 4;
-        const atEnd   = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
+        const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4;
         document.getElementById('commentPrev').disabled = atStart;
         document.getElementById('commentNext').disabled = atEnd;
     },

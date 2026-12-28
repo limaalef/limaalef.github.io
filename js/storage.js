@@ -6,26 +6,26 @@
 
 // Entradas da planilha que não são hardware: vão para "Nuvem e outros locais"
 const PSEUDO_DISKS = {
-    'nuvem':       'sdCloud',
-    'local':       'sdLocal',
+    'nuvem': 'sdCloud',
+    'local': 'sdLocal',
     'para baixar': 'sdQueue',
 };
 
 // Situação do disco (a cor só aparece na bolinha, como nas demais telas)
 const DISK_STATES = {
-    over:    { label: 'sdStateOver',    kind: 'error'   },
-    full:    { label: 'sdStateFull',    kind: 'off'     },
-    near:    { label: 'sdStateNear',    kind: 'waiting' },
-    ok:      { label: 'sdStateOk',      kind: 'success' },
-    unknown: { label: 'sdStateUnknown', kind: 'off'     },
+    over: { label: 'sdStateOver', kind: 'error' },
+    full: { label: 'sdStateFull', kind: 'off' },
+    near: { label: 'sdStateNear', kind: 'waiting' },
+    ok: { label: 'sdStateOk', kind: 'success' },
+    unknown: { label: 'sdStateUnknown', kind: 'off' },
 };
 
 const SortFns = {
-    free:    (a, b) => b.freeGB - a.freeGB,
-    pct:     (a, b) => b.pct - a.pct,
-    total:   (a, b) => b.totalGB - a.totalGB,
+    free: (a, b) => b.freeGB - a.freeGB,
+    pct: (a, b) => b.pct - a.pct,
+    total: (a, b) => b.totalGB - a.totalGB,
     archive: (a, b) => b.archiveGB - a.archiveGB,
-    name:    (a, b) => a.name.localeCompare(b.name, LanguageManager.getLanguage(), { numeric: true }),
+    name: (a, b) => a.name.localeCompare(b.name, LanguageManager.getLanguage(), { numeric: true }),
 };
 
 const StorageState = { all: [], disks: [], others: [], updatedAt: null, filter: 'all', sort: 'free', query: '' };
@@ -54,13 +54,13 @@ async function loadDisks() {
 
 // A API devolve free_gb = 0 e used_pct acima de 100%: o que vale é capacidade, arquivo e total usado.
 function normalizeDisk(d) {
-    const totalGB   = d.total_gb || 0;
-    const usedGB    = d.used_gb  || 0;
+    const totalGB = d.total_gb || 0;
+    const usedGB = d.used_gb || 0;
     const archiveGB = Math.min(d.archive_gb || 0, usedGB);
-    const otherGB   = Math.max(usedGB - archiveGB, 0);
+    const otherGB = Math.max(usedGB - archiveGB, 0);
     const knownTotal = totalGB > 0;
-    const pct       = knownTotal ? (usedGB / totalGB) * 100 : 0;
-    const freeGB    = knownTotal ? Math.max(totalGB - usedGB, 0) : 0;
+    const pct = knownTotal ? (usedGB / totalGB) * 100 : 0;
+    const freeGB = knownTotal ? Math.max(totalGB - usedGB, 0) : 0;
     const key = !knownTotal ? 'unknown' : pct > 100 ? 'over' : pct >= 98 ? 'full' : pct >= 90 ? 'near' : 'ok';
     const pseudo = PSEUDO_DISKS[sdNorm(d.name)];
     return {
@@ -80,8 +80,8 @@ function renderSummary() {
     disks.forEach(d => {
         const scale = d.usedGB > d.totalGB && d.usedGB > 0 ? d.totalGB / d.usedGB : 1;
         archive += d.archiveGB * scale;
-        other   += d.otherGB * scale;
-        free    += d.freeGB;
+        other += d.otherGB * scale;
+        free += d.freeGB;
     });
     const used = archive + other;
     const over = disks.filter(d => d.state === 'over').length;
@@ -116,8 +116,8 @@ function renderSummary() {
 function renderChips() {
     const count = k => StorageState.disks.filter(d => d.state === k).length;
     const chips = [
-        ['all',  t('sdChipAll'),  StorageState.disks.length],
-        ['ok',   t('sdChipOk'),   count('ok')],
+        ['all', t('sdChipAll'), StorageState.disks.length],
+        ['ok', t('sdChipOk'), count('ok')],
         ['near', t('sdChipNear'), count('near')],
         ['full', t('sdChipFull'), count('full')],
         ['over', t('sdChipOver'), count('over')],
@@ -238,9 +238,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         const payload = await loadDisks();
         const all = payload.disks.filter(d => d.name).map(normalizeDisk);
-        StorageState.all       = all;
-        StorageState.disks     = all.filter(d => d.physical);
-        StorageState.others    = all.filter(d => !d.physical).sort(SortFns.total);
+        StorageState.all = all;
+        StorageState.disks = all.filter(d => d.physical);
+        StorageState.others = all.filter(d => !d.physical).sort(SortFns.total);
         StorageState.updatedAt = payload.updated_at || null;
         renderSummary(); renderChips(); renderList(); renderOthers();
         document.addEventListener('languagechange', () => {

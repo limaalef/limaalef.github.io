@@ -19,13 +19,13 @@ const RequestModule = (() => {
 
     // ── Config ────────────────────────────────────────────────
     const CFG = {
-        apiBase:        CONFIG.REQUEST_API_BASE,
+        apiBase: CONFIG.REQUEST_API_BASE,
         googleClientId: CONFIG.GOOGLE_CLIENT_ID,
     };
 
     // ── Estado ────────────────────────────────────────────────
-    let cart   = JSON.parse(localStorage.getItem('sa_cart') || '[]');
-    let user   = null;
+    let cart = JSON.parse(localStorage.getItem('sa_cart') || '[]');
+    let user = null;
     if (Auth.site.restore()) {
         user = { ...Auth.site.user, provider: 'google', token: Auth.site.token };
     }
@@ -44,7 +44,7 @@ const RequestModule = (() => {
     const API = {
         addItem(match) {
             const sport = _sportOf(match);
-            const id    = _requestId(match);
+            const id = _requestId(match);
             if (API.isInCart(id, sport)) {
                 Utils.showNotification(LanguageManager.t('requestAlreadyInCart'), 'warning');
                 return;
@@ -105,11 +105,11 @@ const RequestModule = (() => {
         // match precisa ter id e sport (ou ser reconhecível por Utils.getItemSport).
         attachDetailButton(match, host) { _injectModalButton(match, host); },
 
-        init()     { _init(); },
+        init() { _init(); },
 
         // Exposto para onclick inline no HTML gerado
         openCheckout: null,
-        _backToCart:  null,
+        _backToCart: null,
     };
 
     // ══════════════════════════════════════════════════════════
@@ -144,36 +144,36 @@ const RequestModule = (() => {
         const itemId = _requestId(match);
         if (sport === 'motor') {
             return {
-                id:    itemId,
+                id: itemId,
                 sport,
                 label: `${match.competition?.name} · ${match.competition?.phase}`,
-                date:  Utils.formatMotorDateRange?.(match.start_date, match.end_date) || '',
-                meta:  `${(match.events || []).length} ${LanguageManager.t('requestEvents')}`,
+                date: Utils.formatMotorDateRange?.(match.start_date, match.end_date) || '',
+                meta: `${(match.events || []).length} ${LanguageManager.t('requestEvents')}`,
             };
         }
         if (sport === 'carnaval') {
             return {
-                id:    itemId,
+                id: itemId,
                 sport,
                 label: `${match.samba_school?.name} · ${match.samba_school?.plot}`.trim(),
-                date:  Utils.formatMatchDate?.(match.date) || match.date || '',
-                meta:  `${match.championship?.city} · ${match.championship?.division}`,
+                date: Utils.formatMatchDate?.(match.date) || match.date || '',
+                meta: `${match.championship?.city} · ${match.championship?.division}`,
                 station: `${match.station?.name || ''}`,
             };
         }
-        
-        const home  = match.home_team?.name  || '?';
-        const away  = match.away_team?.name  || '?';
-        const sc    = _scoreOf(match);
+
+        const home = match.home_team?.name || '?';
+        const away = match.away_team?.name || '?';
+        const sc = _scoreOf(match);
         const score = sc.has ? ` ${Utils.parseGoals(sc.home)} x ${Utils.parseGoals(sc.away)}` : ' x ';
-        const tv    = match.station?.name || '';
+        const tv = match.station?.name || '';
 
         return {
-            id:    itemId,
+            id: itemId,
             sport,
             label: `${home} ${score} ${away}`,
-            date:  Utils.formatMatchDate?.(match.utcDate) || match.utcDate || '',
-            meta:  `${match.competition?.name || ''} ${match.competition?.phase ? '· ' + match.competition?.phase : ''}`.trim(),
+            date: Utils.formatMatchDate?.(match.utcDate) || match.utcDate || '',
+            meta: `${match.competition?.name || ''} ${match.competition?.phase ? '· ' + match.competition?.phase : ''}`.trim(),
             station: tv,
         };
     }
@@ -188,18 +188,18 @@ const RequestModule = (() => {
         if (!btn) return;
         const count = cart.length;
         const badge = btn.querySelector('.om-badge');
-        badge.textContent       = count;
-        badge.style.display     = count ? 'flex' : 'none';
+        badge.textContent = count;
+        badge.style.display = count ? 'flex' : 'none';
     }
 
     function _injectCartButton() {
         if (document.getElementById('om-cart-btn')) return;
         document.body.classList.add('has-cart-fab');
         const btn = document.createElement('button');
-        btn.id        = 'om-cart-btn';
+        btn.id = 'om-cart-btn';
         btn.className = 'om-cart-fab';
         btn.setAttribute('data-i18n-title', 'requestCartTitle');
-        btn.title     = LanguageManager.t('requestCartTitle');
+        btn.title = LanguageManager.t('requestCartTitle');
         btn.innerHTML = `
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="9"  cy="21" r="1"/>
@@ -243,7 +243,7 @@ const RequestModule = (() => {
         if (_panel) return;
 
         _panel = document.createElement('div');
-        _panel.id        = 'om-panel';
+        _panel.id = 'om-panel';
         _panel.className = 'om-panel';
         _panel.setAttribute('role', 'dialog');
         _panel.setAttribute('aria-modal', 'true');
@@ -258,7 +258,7 @@ const RequestModule = (() => {
         document.body.appendChild(_panel);
 
         const overlay = document.createElement('div');
-        overlay.id        = 'om-overlay';
+        overlay.id = 'om-overlay';
         overlay.className = 'om-overlay';
         overlay.setAttribute('aria-hidden', 'true');
         overlay.addEventListener('click', () => API.closePanel());
@@ -272,7 +272,7 @@ const RequestModule = (() => {
     //  RENDER — LISTA DO CARRINHO
     // ══════════════════════════════════════════════════════════
     function _renderCartList() {
-        const body   = document.getElementById('om-panel-body');
+        const body = document.getElementById('om-panel-body');
         const footer = document.getElementById('om-panel-footer');
         if (!body || !footer) return;
 
@@ -336,7 +336,7 @@ const RequestModule = (() => {
     };
 
     function _renderLoginStep() {
-        const body   = document.getElementById('om-panel-body');
+        const body = document.getElementById('om-panel-body');
         const footer = document.getElementById('om-panel-footer');
 
         body.innerHTML = `
@@ -371,7 +371,7 @@ const RequestModule = (() => {
     //  CHECKOUT — STEP 2: CONTATO
     // ══════════════════════════════════════════════════════════
     function _renderContactStep() {
-        const body   = document.getElementById('om-panel-body');
+        const body = document.getElementById('om-panel-body');
         const footer = document.getElementById('om-panel-footer');
 
         body.innerHTML = `
@@ -448,23 +448,23 @@ const RequestModule = (() => {
     }
 
     function _updateContactInput(channel) {
-        const wrap  = document.getElementById('om-contact-input-wrap');
+        const wrap = document.getElementById('om-contact-input-wrap');
         const label = document.getElementById('om-contact-label');
         const input = document.getElementById('om-contact-value');
         wrap.style.display = 'block';
 
         const cfg = {
-            email:    { labelKey: 'requestContactEmail',     placeholder: 'nome@exemplo.com',       type: 'email' },
-            whatsapp: { labelKey: 'requestContactWhatsApp',  placeholder: '+55 11 99999-9999',       type: 'tel'   },
-            telegram: { labelKey: 'requestContactTelegram',  placeholder: '@usuario',                type: 'text'  },
-            bluesky:  { labelKey: 'requestContactBluesky',   placeholder: '@usuario.bsky.social',    type: 'text'  },
-            x:        { labelKey: 'requestContactX',         placeholder: '@usuario',                type: 'text'  },
+            email: { labelKey: 'requestContactEmail', placeholder: 'nome@exemplo.com', type: 'email' },
+            whatsapp: { labelKey: 'requestContactWhatsApp', placeholder: '+55 11 99999-9999', type: 'tel' },
+            telegram: { labelKey: 'requestContactTelegram', placeholder: '@usuario', type: 'text' },
+            bluesky: { labelKey: 'requestContactBluesky', placeholder: '@usuario.bsky.social', type: 'text' },
+            x: { labelKey: 'requestContactX', placeholder: '@usuario', type: 'text' },
         };
         const c = cfg[channel] || cfg.email;
         label.textContent = LanguageManager.t(c.labelKey);
         input.placeholder = c.placeholder;
-        input.type        = c.type;
-        input.value       = (channel === 'email' && user?.email) ? user.email : '';
+        input.type = c.type;
+        input.value = (channel === 'email' && user?.email) ? user.email : '';
     }
 
     // ══════════════════════════════════════════════════════════
@@ -473,7 +473,7 @@ const RequestModule = (() => {
     async function _submitRequest() {
         const channel = document.querySelector('input[name="om-channel"]:checked')?.value;
         const contact = document.getElementById('om-contact-value')?.value?.trim();
-        const notes   = document.getElementById('om-notes')?.value?.trim();
+        const notes = document.getElementById('om-notes')?.value?.trim();
 
         if (!channel || !contact) {
             Utils.showNotification(LanguageManager.t('requestFillContact'), 'warning');
@@ -481,19 +481,19 @@ const RequestModule = (() => {
         }
 
         const btn = document.getElementById('om-submit-btn');
-        btn.disabled    = true;
+        btn.disabled = true;
         btn.textContent = LanguageManager.t('requestSending');
         _setBusy(true);
 
         try {
             const res = await fetch(`${CFG.apiBase}/orders`, {
-                method:  'POST',
+                method: 'POST',
                 headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${user.token}` },
                 body: JSON.stringify({
-                    user:    { name: user.name, email: user.email, picture: user.picture, provider: user.provider },
+                    user: { name: user.name, email: user.email, picture: user.picture, provider: user.provider },
                     contact: { channel, value: contact },
-                    items:   cart,
-                    notes:   notes || '',
+                    items: cart,
+                    notes: notes || '',
                 }),
             });
 
@@ -505,7 +505,7 @@ const RequestModule = (() => {
         } catch (err) {
             _setBusy(false);
             Utils.showNotification(`${LanguageManager.t('requestError')}: ${err.message}`, 'error');
-            btn.disabled    = false;
+            btn.disabled = false;
             btn.textContent = `${LanguageManager.t('requestSend')}`;
         }
     }
@@ -529,7 +529,7 @@ const RequestModule = (() => {
     }
 
     function _renderSuccessStep(requestId, linksAvailable = false) {
-        const body   = document.getElementById('om-panel-body');
+        const body = document.getElementById('om-panel-body');
         const footer = document.getElementById('om-panel-footer');
         if (linksAvailable) {
             // Os arquivos já estavam disponíveis: o pedido foi liberado automaticamente
@@ -574,8 +574,8 @@ const RequestModule = (() => {
                 user = {
                     ...profile,
                     provider: 'google',
-                    token:    data.token,   // JWT próprio, validado pelo backend
-                    isAdmin:  data.isAdmin,
+                    token: data.token,   // JWT próprio, validado pelo backend
+                    isAdmin: data.isAdmin,
                 };
                 _renderContactStep();
             },
@@ -621,17 +621,17 @@ const RequestModule = (() => {
             if (!match || _hasMultipleSources(match)) { stale?.remove(); return; }
             if (stale) return; // já injetado
 
-            const sport  = _sportOf(match);
-            const id     = _requestId(match);
+            const sport = _sportOf(match);
+            const id = _requestId(match);
             const inCart = API.isInCart(id, sport);
 
             const btn = document.createElement('button');
-            btn.type      = 'button';
+            btn.type = 'button';
             btn.className = `om-add-btn${inCart ? ' om-added' : ''}`;
-            btn.title     = inCart ? LanguageManager.t('requestAlreadyAdded') : LanguageManager.t('requestAddBtn');
+            btn.title = inCart ? LanguageManager.t('requestAlreadyAdded') : LanguageManager.t('requestAddBtn');
             btn.setAttribute('aria-label', btn.title);
             btn.textContent = _cardButtonLabel(inCart);
-            btn.dataset.cartId    = id;      // usados por _syncAddButtons()
+            btn.dataset.cartId = id;      // usados por _syncAddButtons()
             btn.dataset.cartSport = sport;
 
             btn.addEventListener('click', (e) => {
@@ -685,7 +685,7 @@ const RequestModule = (() => {
         }
 
         const btn = document.getElementById('modalAddBtn');
-        btn.dataset.cartId    = _requestId(match);
+        btn.dataset.cartId = _requestId(match);
         btn.dataset.cartSport = sport;
         _paintAddButton(btn);
 
@@ -703,8 +703,8 @@ const RequestModule = (() => {
     // ══════════════════════════════════════════════════════════
     function _paintAddButton(btn) {
         const inCart = API.isInCart(btn.dataset.cartId, btn.dataset.cartSport);
-        const span   = btn.querySelector('span');     // botão do modal; o do card é só texto
-        const label  = inCart ? LanguageManager.t('requestAlreadyAdded') : LanguageManager.t(span ? 'requestAddBtnText' : 'requestAddBtn');
+        const span = btn.querySelector('span');     // botão do modal; o do card é só texto
+        const label = inCart ? LanguageManager.t('requestAlreadyAdded') : LanguageManager.t(span ? 'requestAddBtnText' : 'requestAddBtn');
         if (span) span.textContent = label;
         else btn.textContent = _cardButtonLabel(inCart);
         btn.title = label;
@@ -771,7 +771,7 @@ const RequestModule = (() => {
 
     // ── Utilitários ───────────────────────────────────────────
     function _esc(str) {
-        return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     return API;

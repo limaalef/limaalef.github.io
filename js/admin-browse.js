@@ -8,7 +8,7 @@
 const AdminBrowse = (() => {
     const NARRATOR_FIELD = 'narrator';
     const KINDS = {
-        team:       { title: 'Times',      host: 'br-team',       placeholder: 'Buscar time…',      image: n => `teams_logos/${slug(n, '-')}.svg` },
+        team: { title: 'Times', host: 'br-team', placeholder: 'Buscar time…', image: n => `teams_logos/${slug(n, '-')}.svg` },
         commentary: { title: 'Narradores', host: 'br-commentary', placeholder: 'Buscar narrador…', image: n => `people_icon/${slug(n, '_')}.png` },
     };
     const api = path => `${CONFIG.HOME_BROWSE_API_BASE}/admin${path}`;

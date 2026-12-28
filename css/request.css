@@ -981,6 +981,7 @@
     align-items: center;
     justify-content: center;
 }
+
 /* Títulos longos no carrinho quebram em até 2 linhas */
 .om-panel .item-name {
     white-space: normal;

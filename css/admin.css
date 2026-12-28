@@ -1189,8 +1189,13 @@ body.page-admin .mp-settings-card .button-group {
     color: var(--text-muted);
 }
 
-.adm-up-msg.ok  { color: var(--success-color); }
-.adm-up-msg.err { color: var(--error-color); }
+.adm-up-msg.ok {
+    color: var(--success-color);
+}
+
+.adm-up-msg.err {
+    color: var(--error-color);
+}
 
 .adm-up-list {
     padding-top: var(--sp-6);

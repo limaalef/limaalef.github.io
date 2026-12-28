@@ -8,12 +8,12 @@ const App = {
             Renderer.populateYearFilter();
             Renderer.render();
             Renderer.updateStats(apiResponse);
-            
-            const totalRecords = apiResponse?.pagination?.total_items || 
-                                apiResponse?.total_registros || 
-                                apiResponse?.total_records || 
-                                AppState.matches.length;
-            
+
+            const totalRecords = apiResponse?.pagination?.total_items ||
+                apiResponse?.total_registros ||
+                apiResponse?.total_records ||
+                AppState.matches.length;
+
             const message = `${AppState.matches.length} ${LanguageManager.t('games').toLowerCase()} ${LanguageManager.t('loadedText')} (${totalRecords} total) - ${LanguageManager.t('page')} ${AppState.currentPage}/${AppState.totalPages}`;
             Utils.showNotification(message, 'success');
         } catch (error) {
@@ -85,7 +85,7 @@ const App = {
         document.getElementById('prevPage').addEventListener('click', () => PaginationManager.goToPrevious());
         document.getElementById('nextPage').addEventListener('click', () => PaginationManager.goToNext());
         document.getElementById('lastPage').addEventListener('click', () => PaginationManager.goToLast());
-        
+
         this.loadData();
     }
 };

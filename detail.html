@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <!--head {"title": "Pesquisa — The Sports Archive", "appTitle": "The Sports Archive", "description": "Esta é uma listagem do meu arquivo pessoal de jogos e eventos esportivos.", "robots": "noindex", "keywords": "futebol, esportes, automobilismo, jogos, coleção, arquivo, vídeos", "ogTitle": "The Sports Archive", "ogDescription": "Esta é uma listagem do meu arquivo pessoal de jogos e eventos esportivos.", "ogUrl": "https://thesportsarchive.org/", "ogImage": "https://thesportsarchive.org/banner.png", "css": ["css/theme.css", "css/components.css", "css/ui-components.css", "css/modal.css", "css/detail.css", "css/request.css"], "noZoom": true, "analytics": true}-->
     <meta charset="UTF-8">
@@ -28,7 +29,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://thesportsarchive.org/">
     <meta name="twitter:title" content="The Sports Archive">
-    <meta name="twitter:description" content="Esta é uma listagem do meu arquivo pessoal de jogos e eventos esportivos.">
+    <meta name="twitter:description"
+        content="Esta é uma listagem do meu arquivo pessoal de jogos e eventos esportivos.">
     <meta name="twitter:image" content="https://thesportsarchive.org/banner.png">
     <meta name="twitter:creator" content="@limaalef">
     <meta name="twitter:site" content="@limaalef">
@@ -44,16 +46,15 @@
     <link rel="stylesheet" href="css/detail.css">
     <link rel="stylesheet" href="css/request.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JJZTBEGJ91"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-JJZTBEGJ91');</script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-JJZTBEGJ91');</script>
     <!--/head-->
 </head>
+
 <body class="theme-football page-detail">
     <header>
-        <div class="header-frame" id="header"
-            data-title-key="navCollection"
-            data-back="true">
+        <div class="header-frame" id="header" data-title-key="navCollection" data-back="true">
         </div>
-        
+
     </header>
 
     <div class="container">
@@ -78,10 +79,22 @@
                     </div>
 
                     <div class="stat-tile-grid sidebar-stats" id="stats" style="display:none;">
-                        <div class="stat-tile stat-tile--highlight"><div class="stat-tile-value" id="totalGames">0</div><div class="stat-tile-label" data-i18n="games">Jogos</div></div>
-                        <div class="stat-tile"><div class="stat-tile-value" id="totalFiles">0</div><div class="stat-tile-label" data-i18n="totalfiles">Itens totais</div></div>
-                        <div class="stat-tile"><div class="stat-tile-value" id="totalSize">0 GB</div><div class="stat-tile-label" data-i18n="totalSize">Tamanho Total</div></div>
-                        <div class="stat-tile"><div class="stat-tile-value" id="totalDuration">0h</div><div class="stat-tile-label" data-i18n="totalDuration">Duração Total</div></div>
+                        <div class="stat-tile stat-tile--highlight">
+                            <div class="stat-tile-value" id="totalGames">0</div>
+                            <div class="stat-tile-label" data-i18n="games">Jogos</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-tile-value" id="totalFiles">0</div>
+                            <div class="stat-tile-label" data-i18n="totalfiles">Itens totais</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-tile-value" id="totalSize">0 GB</div>
+                            <div class="stat-tile-label" data-i18n="totalSize">Tamanho Total</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-tile-value" id="totalDuration">0h</div>
+                            <div class="stat-tile-label" data-i18n="totalDuration">Duração Total</div>
+                        </div>
                     </div>
 
                     <div class="sidebar-details" id="sidebarDetails"></div>
@@ -105,14 +118,20 @@
                         </select>
                     </label>
                     <div class="search-box detail-search">
-                        <input type="search" class="field" id="searchInput" data-i18n-placeholder="search" placeholder="Buscar..." autocomplete="off">
+                        <input type="search" class="field" id="searchInput" data-i18n-placeholder="search"
+                            placeholder="Buscar..." autocomplete="off">
                     </div>
                     <nav class="paginator" id="pagination" aria-label="Paginação">
-                        <button class="paginator-button" type="button" id="firstPage" data-i18n-aria="cl_first" aria-label="Primeira página">«</button>
-                        <button class="paginator-button" type="button" id="prevPage" data-i18n-aria="cl_prev" aria-label="Página anterior">‹</button>
-                        <span class="paginator-status"><strong id="pageNumber">1</strong> <span data-i18n="pageSeparator">de</span> <span id="pageTotal">1</span></span>
-                        <button class="paginator-button" type="button" id="nextPage" data-i18n-aria="cl_next" aria-label="Próxima página">›</button>
-                        <button class="paginator-button" type="button" id="lastPage" data-i18n-aria="cl_last" aria-label="Última página">»</button>
+                        <button class="paginator-button" type="button" id="firstPage" data-i18n-aria="cl_first"
+                            aria-label="Primeira página">«</button>
+                        <button class="paginator-button" type="button" id="prevPage" data-i18n-aria="cl_prev"
+                            aria-label="Página anterior">‹</button>
+                        <span class="paginator-status"><strong id="pageNumber">1</strong> <span
+                                data-i18n="pageSeparator">de</span> <span id="pageTotal">1</span></span>
+                        <button class="paginator-button" type="button" id="nextPage" data-i18n-aria="cl_next"
+                            aria-label="Próxima página">›</button>
+                        <button class="paginator-button" type="button" id="lastPage" data-i18n-aria="cl_last"
+                            aria-label="Última página">»</button>
                     </nav>
                 </div>
 
@@ -150,4 +169,5 @@
     <script src="js/auth.js"></script>
     <script src="js/request.js"></script>
 </body>
+
 </html>

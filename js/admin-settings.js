@@ -5,7 +5,7 @@ function ppSetMsg(id, text, kind = '') {
     el.className = 'adm-amount-msg' + (kind ? ' ' + kind : '');
 }
 async function ppRequest(method, path, body) {
-    const res  = await admFetch(`${ADM_CFG.paymentsBase}${path}`, {
+    const res = await admFetch(`${ADM_CFG.paymentsBase}${path}`, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: body ? JSON.stringify(body) : undefined,
@@ -21,15 +21,15 @@ function renderPaypalSettings(d) {
         `<span class="status-pill status-pill--${live ? 'success' : 'waiting'}"><i></i>${live ? 'LIVE' : 'SANDBOX'}</span>`;
     for (const m of ['sandbox', 'live']) {
         const btn = document.getElementById(`pp-mode-${m}`);
-        const on  = d.mode === m;
+        const on = d.mode === m;
         btn.className = 'button button--small ' + (on ? 'button--primary' : '');
-        btn.disabled  = on;
-        btn.title     = on ? 'Ambiente em operação' : (d[m].configured ? `Ativar ${m}` : `Configure as credenciais ${m} primeiro`);
+        btn.disabled = on;
+        btn.title = on ? 'Ambiente em operação' : (d[m].configured ? `Ativar ${m}` : `Configure as credenciais ${m} primeiro`);
 
         const v = d[m];
         const dot = document.getElementById(`pp-dot-${m}`);
         dot.className = 'mp-status-dot ' + (v.configured ? 'ok' : 'err');
-        dot.title     = v.configured ? 'Configurado' : 'Não configurado';
+        dot.title = v.configured ? 'Configurado' : 'Não configurado';
         // Campos de credencial NUNCA são preenchidos com valores do servidor — só placeholders.
         const idEl = document.getElementById(`pp-${m}-client-id`);
         const scEl = document.getElementById(`pp-${m}-secret`);
@@ -40,7 +40,7 @@ function renderPaypalSettings(d) {
         whEl.placeholder = v.webhook_id_set ? `${v.webhook_id_masked} (definido)` : `Webhook ID (${m})`;
     }
     const site = document.getElementById('pp-site-url');
-    site.value       = d.site_url || '';
+    site.value = d.site_url || '';
     site.placeholder = location.origin;
     document.getElementById('pp-webhook-url').textContent = d.webhook_url || '—';
     document.getElementById('pp-updated').textContent =
@@ -74,9 +74,9 @@ async function savePaypalEnv(mode) {
     const wh = document.getElementById(`pp-${mode}-webhook`).value.trim();
     const msg = `pp-${mode}-msg`;
     const env = {};
-    if (id) env.client_id     = id;
+    if (id) env.client_id = id;
     if (sc) env.client_secret = sc;
-    if (wh) env.webhook_id    = wh;
+    if (wh) env.webhook_id = wh;
     if (!Object.keys(env).length) return ppSetMsg(msg, 'Preencha algum campo para salvar.', 'err');
 
     ppSetMsg(msg, sc ? 'Validando no PayPal...' : 'Salvando...');
@@ -139,22 +139,22 @@ async function setPaypalMode(mode) {
 // ── Configurações do Mercado Pago ─────────────────────────────────────────
 async function loadMpSettings() {
     try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/payment-settings`, {
+        const res = await admFetch(`${ADM_CFG.paymentsBase}/admin/payment-settings`, {
         });
         const data = await res.json();
 
-        document.getElementById('mp-base-amount').value  = data.base_amount || '';
-        document.getElementById('mp-fee-percent').value  = data.fee_percent || '';
-        document.getElementById('mp-public-key').value   = data.mp_public_key || '';
+        document.getElementById('mp-base-amount').value = data.base_amount || '';
+        document.getElementById('mp-fee-percent').value = data.fee_percent || '';
+        document.getElementById('mp-public-key').value = data.mp_public_key || '';
         // Access token não retorna (segredo); deixa placeholder indicativo
         document.getElementById('mp-access-token').placeholder = data.mp_configured ? '••••••• (configurado)' : 'APP_USR-...';
 
         const dot = document.getElementById('mp-status-dot');
         dot.className = 'mp-status-dot ' + (data.mp_configured ? 'ok' : 'err');
-        dot.title     = data.mp_configured ? 'Configurado' : 'Não configurado';
+        dot.title = data.mp_configured ? 'Configurado' : 'Não configurado';
 
         recalcSettingsTotal('mp');
-    } catch(e) {
+    } catch (e) {
         console.error('[loadMpSettings]', e);
     }
 }
@@ -167,7 +167,7 @@ async function saveMpSettings() {
     const fp = document.getElementById('mp-fee-percent').value;
 
     if (at) body.mp_access_token = at;
-    if (pk) body.mp_public_key   = pk;
+    if (pk) body.mp_public_key = pk;
     if (ba !== '') body.base_amount = parseFloat(ba);
     if (fp !== '') body.fee_percent = parseFloat(fp);
 
@@ -175,7 +175,7 @@ async function saveMpSettings() {
     msg.classList.add('is-hidden');
 
     try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/payment-settings`, {
+        const res = await admFetch(`${ADM_CFG.paymentsBase}/admin/payment-settings`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),
@@ -183,14 +183,14 @@ async function saveMpSettings() {
         const data = await res.json();
         if (res.ok && data.success) {
             msg.classList.remove('is-hidden');
-            msg.innerHTML = `<span class="status-pill status-pill--success"><i></i>Configurações salvas. Valor total: R$ ${(data.total_amount||0).toFixed(2).replace('.',',')}</span>`;
+            msg.innerHTML = `<span class="status-pill status-pill--success"><i></i>Configurações salvas. Valor total: R$ ${(data.total_amount || 0).toFixed(2).replace('.', ',')}</span>`;
             document.getElementById('mp-access-token').value = '';
             loadMpSettings();
         } else {
             msg.classList.remove('is-hidden');
-            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ Erro: ${esc(data.error||'desconhecido')}</span>`;
+            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ Erro: ${esc(data.error || 'desconhecido')}</span>`;
         }
-    } catch(e) {
+    } catch (e) {
         msg.classList.remove('is-hidden');
         msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ ${esc(e.message)}</span>`;
     }
@@ -198,11 +198,11 @@ async function saveMpSettings() {
 
 // Total (valor base com a taxa embutida) das configurações: p = 'mp' (Pix) ou 'ext' (PayPal)
 function recalcSettingsTotal(p) {
-    const val  = id => document.getElementById(id)?.value || '';
+    const val = id => document.getElementById(id)?.value || '';
     const base = parseFloat(val(`${p}-base-amount`)) || 0;
-    const fee  = parseFloat(val(`${p}-fee-percent`)) || 0;
-    const cur  = p === 'ext' ? (val('ext-currency-setting').trim().toUpperCase() || 'USD') : 'BRL';
-    const pre  = document.getElementById('ext-base-prefix');
+    const fee = parseFloat(val(`${p}-fee-percent`)) || 0;
+    const cur = p === 'ext' ? (val('ext-currency-setting').trim().toUpperCase() || 'USD') : 'BRL';
+    const pre = document.getElementById('ext-base-prefix');
     if (p === 'ext' && pre) pre.textContent = cur;
     const el = document.getElementById(`${p}-total-preview`);
     if (!el) return;
@@ -212,18 +212,18 @@ function recalcSettingsTotal(p) {
 // ── Health check ──────────────────────────────────────────────────────────
 async function checkHealth() {
     const statusEl = document.getElementById('mp-health-status');
-    const subEl    = document.getElementById('mp-health-sub');
+    const subEl = document.getElementById('mp-health-sub');
     statusEl.textContent = 'Verificando...';
-    subEl.textContent    = '';
+    subEl.textContent = '';
     try {
-        const res  = await fetch(`${ADM_CFG.paymentsBase}/health`);
+        const res = await fetch(`${ADM_CFG.paymentsBase}/health`);
         const data = await res.json();
         statusEl.textContent = res.ok ? 'Worker online' : '⚠ Worker com erro';
-        subEl.textContent    = `MP: ${data.mercadopago} · PayPal: ${data.paypal} · ${data.timestamp ? new Date(data.timestamp).toLocaleString('pt-BR') : ''}`;
+        subEl.textContent = `MP: ${data.mercadopago} · PayPal: ${data.paypal} · ${data.timestamp ? new Date(data.timestamp).toLocaleString('pt-BR') : ''}`;
         document.getElementById('mp-health-card').style.borderColor = res.ok ? 'var(--success-color)' : 'var(--error-color)';
-    } catch(e) {
+    } catch (e) {
         statusEl.textContent = 'Worker inacessível';
-        subEl.textContent    = e.message;
+        subEl.textContent = e.message;
         document.getElementById('mp-health-card').style.borderColor = 'var(--error-color)';
     }
 }
@@ -241,7 +241,7 @@ function applyAccessGrantUI(orderId, toggleEl, granted) {
 }
 
 async function toggleAccessGrant(orderId, toggleEl) {
-    const wasOn  = toggleEl.classList.contains('on');
+    const wasOn = toggleEl.classList.contains('on');
     const newVal = !wasOn;
     applyAccessGrantUI(orderId, toggleEl, newVal);   // feedback imediato
     toggleEl.disabled = true;
@@ -298,7 +298,7 @@ async function putOrder(orderId, body) {
 }
 
 async function toggleExternal(orderId, toggleEl) {
-    const wasOn  = toggleEl.classList.contains('on');
+    const wasOn = toggleEl.classList.contains('on');
     const newVal = !wasOn;
     applyExternalUI(orderId, toggleEl, newVal);
     toggleEl.disabled = true;
@@ -328,10 +328,10 @@ const extMoney = (v, cur) => {
 // ── Configurações do pagamento externo (valor base, taxa, moeda) ──────────
 async function loadExternalSettings() {
     try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/external-settings`);
+        const res = await admFetch(`${ADM_CFG.paymentsBase}/admin/external-settings`);
         const data = await res.json();
-        document.getElementById('ext-base-amount').value      = data.base_amount || '';
-        document.getElementById('ext-fee-percent').value      = data.fee_percent || '';
+        document.getElementById('ext-base-amount').value = data.base_amount || '';
+        document.getElementById('ext-fee-percent').value = data.fee_percent || '';
         document.getElementById('ext-currency-setting').value = data.currency || 'USD';
         recalcSettingsTotal('ext');
     } catch (e) {
@@ -340,17 +340,17 @@ async function loadExternalSettings() {
 }
 
 async function saveExternalSettings() {
-    const ba  = document.getElementById('ext-base-amount').value;
-    const fp  = document.getElementById('ext-fee-percent').value;
+    const ba = document.getElementById('ext-base-amount').value;
+    const fp = document.getElementById('ext-fee-percent').value;
     const cur = document.getElementById('ext-currency-setting').value.trim().toUpperCase();
     const body = {};
-    if (ba !== '')  body.base_amount = parseFloat(ba);
-    if (fp !== '')  body.fee_percent = parseFloat(fp);
-    if (cur !== '') body.currency    = cur;
+    if (ba !== '') body.base_amount = parseFloat(ba);
+    if (fp !== '') body.fee_percent = parseFloat(fp);
+    if (cur !== '') body.currency = cur;
 
     const msg = document.getElementById('ext-save-msg');
     try {
-        const res  = await admFetch(`${ADM_CFG.paymentsBase}/admin/external-settings`, {
+        const res = await admFetch(`${ADM_CFG.paymentsBase}/admin/external-settings`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),
@@ -370,14 +370,14 @@ async function saveExternalSettings() {
 }
 
 async function saveExternalPayment(orderId, btn) {
-    const amount   = parseFloat(document.getElementById('ext-amount')?.value);
+    const amount = parseFloat(document.getElementById('ext-amount')?.value);
     const currency = (document.getElementById('ext-currency')?.value || '').trim().toUpperCase();
-    const paidRaw  = document.getElementById('ext-paid-at')?.value;
-    const ref      = (document.getElementById('ext-ref')?.value || '').trim();
+    const paidRaw = document.getElementById('ext-paid-at')?.value;
+    const ref = (document.getElementById('ext-ref')?.value || '').trim();
     extMsg(orderId, '');
-    if (isNaN(amount) || amount <= 0)      return extMsg(orderId, 'Informe um valor maior que zero.', 'err');
-    if (!/^[A-Z]{3}$/.test(currency))      return extMsg(orderId, 'Informe a moeda (ex.: USD).', 'err');
-    if (!paidRaw)                          return extMsg(orderId, 'Informe a data e hora do pagamento.', 'err');
+    if (isNaN(amount) || amount <= 0) return extMsg(orderId, 'Informe um valor maior que zero.', 'err');
+    if (!/^[A-Z]{3}$/.test(currency)) return extMsg(orderId, 'Informe a moeda (ex.: USD).', 'err');
+    if (!paidRaw) return extMsg(orderId, 'Informe a data e hora do pagamento.', 'err');
 
     const paidAt = new Date(paidRaw);       // datetime-local é interpretado no fuso do navegador
     btn.disabled = true;

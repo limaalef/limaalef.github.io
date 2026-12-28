@@ -6,10 +6,10 @@
 ═══════════════════════════════════════════════════════════════ */
 const AdminBanners = (() => {
     const STATUS = {
-        active:    ['success', 'No ar'],
+        active: ['success', 'No ar'],
         scheduled: ['waiting', 'Agendado'],
-        expired:   ['off',     'Encerrado'],
-        disabled:  ['off',     'Desativado'],
+        expired: ['off', 'Encerrado'],
+        disabled: ['off', 'Desativado'],
     };
     const DEFAULTS = { bg_color: '#1f2937', text_color: '#ffffff', title_bg_color: '#8b5cf6', title_text_color: '#ffffff' };
     const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -95,8 +95,10 @@ const AdminBanners = (() => {
 
     // ── editor ──
     function openEditor(b) {
-        draft = b ? { ...b } : { ...DEFAULTS, title: '', headline: '', subtitle: '', link_url: '', image_url: '', image_key: '',
-                                 title_en: '', headline_en: '', subtitle_en: '', sort_order: banners.length, enabled: true, starts_at: null, ends_at: null };
+        draft = b ? { ...b } : {
+            ...DEFAULTS, title: '', headline: '', subtitle: '', link_url: '', image_url: '', image_key: '',
+            title_en: '', headline_en: '', subtitle_en: '', sort_order: banners.length, enabled: true, starts_at: null, ends_at: null
+        };
         pendingFile = null; pendingUrl = '';
         $('bn-editor-title').textContent = b ? 'Editar banner' : 'Novo banner';
         const set = (id, v) => { $(id).value = v ?? ''; };
@@ -145,11 +147,12 @@ const AdminBanners = (() => {
         thumb.innerHTML = b.image_url ? `<img src="${esc(b.image_url)}" alt="">` : '';
         $('bn-upload-name').textContent = pendingFile ? pendingFile.name : (b.image_url ? 'Imagem atual' : 'Nenhuma imagem');
 
-        $('bn-preview').innerHTML = `<div class="banner-carousel is-single"><div class="banner-track">${
-            BannerCarousel.slideHtml({ ...b,
-                title: b.title || (b.title_en ? '' : 'TÍTULO'), headline: b.headline || (b.headline_en ? '' : 'Texto de destaque do banner'),
-                subtitle: b.subtitle || (b.subtitle_en ? '' : 'Texto auxiliar abaixo do destaque') },
-                { eager: true, preview: true, lang: previewLang })}</div></div>`;
+        $('bn-preview').innerHTML = `<div class="banner-carousel is-single"><div class="banner-track">${BannerCarousel.slideHtml({
+            ...b,
+            title: b.title || (b.title_en ? '' : 'TÍTULO'), headline: b.headline || (b.headline_en ? '' : 'Texto de destaque do banner'),
+            subtitle: b.subtitle || (b.subtitle_en ? '' : 'Texto auxiliar abaixo do destaque')
+        },
+            { eager: true, preview: true, lang: previewLang })}</div></div>`;
 
         const [kind, label] = STATUS[statusOf(b)];
         $('bn-status').innerHTML = pill(kind, label);
@@ -189,7 +192,8 @@ const AdminBanners = (() => {
             }
             const payload = { ...b, image_key: imageKey };
             const res = await admFetch(api(b.id ? '/' + encodeURIComponent(b.id) : ''), {
-                method: b.id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                method: b.id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+            });
             const d = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
             notify('Banner salvo.', 'success');

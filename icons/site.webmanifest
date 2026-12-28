@@ -1,6 +1,6 @@
 {
-  "name": "Sports Archive - limaalef.com",
-  "short_name": "Sports Archive",
+  "name": "The Sports Archive",
+  "short_name": "Archive",
   "icons": [
     {
       "src": "/icons/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#131313",
+  "theme_color": "#E8FF4A",
   "background_color": "#E8FF4A",
   "display": "standalone"
 }

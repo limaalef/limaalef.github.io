@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <!--head {"title": "Changelog — The Sports Archive", "appTitle": "The Sports Archive", "description": "Histórico de atualizações do arquivo pessoal.", "robots": "noindex", "keywords": "futebol, esportes, automobilismo, jogos, coleção, arquivo, vídeos", "ogTitle": "The Sports Archive", "ogDescription": "Histórico de atualizações do arquivo pessoal.", "ogUrl": "https://thesportsarchive.org/", "ogImage": "https://thesportsarchive.org/banner.png", "css": ["css/theme.css", "css/components.css", "css/request.css", "css/ui-components.css", "css/modal.css", "css/changelog.css"], "noZoom": true, "analytics": true}-->
     <meta charset="UTF-8">
@@ -44,16 +45,15 @@
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/changelog.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JJZTBEGJ91"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-JJZTBEGJ91');</script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-JJZTBEGJ91');</script>
     <!--/head-->
 </head>
+
 <body class="page-changelog">
     <header>
-        <div class="header-frame" id="header"
-            data-title="Changelog"
-            data-back="true">
+        <div class="header-frame" id="header" data-title="Changelog" data-back="true">
         </div>
-        
+
     </header>
 
     <div class="container">
@@ -62,16 +62,22 @@
                 <div class="chip-group" id="modeFilter" role="group" aria-label="Modalidade" data-i18n-aria="mode">
                     <button class="chip active" type="button" data-value="" data-i18n="allContent">Todos</button>
                     <button class="chip" type="button" data-value="football" data-i18n="modeFootball">Futebol</button>
-                    <button class="chip" type="button" data-value="multisport" data-i18n="modeMultisport">Multiesporte</button>
-                    <button class="chip" type="button" data-value="motorsport" data-i18n="modeMotorsport">Automobilismo</button>
+                    <button class="chip" type="button" data-value="multisport"
+                        data-i18n="modeMultisport">Multiesporte</button>
+                    <button class="chip" type="button" data-value="motorsport"
+                        data-i18n="modeMotorsport">Automobilismo</button>
                     <button class="chip" type="button" data-value="carnaval" data-i18n="modeCarnaval">Carnaval</button>
                 </div>
                 <div class="changelog-controls-row">
                     <div class="chip-group" id="actionFilter" role="group" aria-label="Ação" data-i18n-aria="action">
-                        <button class="chip active" type="button" data-value="" data-i18n="cl_actionAll">Todas as ações</button>
-                        <button class="chip" type="button" data-value="added" data-i18n="cl_sectionAdded">Adicionados</button>
-                        <button class="chip" type="button" data-value="modified" data-i18n="cl_sectionModified">Modificados</button>
-                        <button class="chip" type="button" data-value="removed" data-i18n="cl_sectionRemoved">Removidos</button>
+                        <button class="chip active" type="button" data-value="" data-i18n="cl_actionAll">Todas as
+                            ações</button>
+                        <button class="chip" type="button" data-value="added"
+                            data-i18n="cl_sectionAdded">Adicionados</button>
+                        <button class="chip" type="button" data-value="modified"
+                            data-i18n="cl_sectionModified">Modificados</button>
+                        <button class="chip" type="button" data-value="removed"
+                            data-i18n="cl_sectionRemoved">Removidos</button>
                     </div>
                     <label class="list-filter">
                         <span data-i18n="cl_perPage">Por página</span>
@@ -86,17 +92,23 @@
 
             <div class="changelog-news is-hidden" id="changelogNews" role="status"></div>
             <div class="changelog-timeline" id="changelogContent" aria-live="polite">
-                <div class="skeleton-row"><span class="skeleton skeleton--short"></span><span class="skeleton skeleton--line"></span></div>
+                <div class="skeleton-row"><span class="skeleton skeleton--short"></span><span
+                        class="skeleton skeleton--line"></span></div>
                 <div class="skeleton-row"><span class="skeleton skeleton--line"></span></div>
                 <div class="skeleton-row"><span class="skeleton skeleton--line"></span></div>
             </div>
 
             <nav class="paginator" id="pagination" aria-label="Paginação">
-                <button class="paginator-button" type="button" id="firstPage" data-i18n-aria="cl_first" aria-label="Primeira página">«</button>
-                <button class="paginator-button" type="button" id="prevPage" data-i18n-aria="cl_prev" aria-label="Página anterior">‹</button>
-                <span class="paginator-status"><span data-i18n="page">Página</span> <strong id="pageNumber">1</strong> <span data-i18n="pageSeparator">de</span> <span id="pageTotal">1</span></span>
-                <button class="paginator-button" type="button" id="nextPage" data-i18n-aria="cl_next" aria-label="Próxima página">›</button>
-                <button class="paginator-button" type="button" id="lastPage" data-i18n-aria="cl_last" aria-label="Última página">»</button>
+                <button class="paginator-button" type="button" id="firstPage" data-i18n-aria="cl_first"
+                    aria-label="Primeira página">«</button>
+                <button class="paginator-button" type="button" id="prevPage" data-i18n-aria="cl_prev"
+                    aria-label="Página anterior">‹</button>
+                <span class="paginator-status"><span data-i18n="page">Página</span> <strong id="pageNumber">1</strong>
+                    <span data-i18n="pageSeparator">de</span> <span id="pageTotal">1</span></span>
+                <button class="paginator-button" type="button" id="nextPage" data-i18n-aria="cl_next"
+                    aria-label="Próxima página">›</button>
+                <button class="paginator-button" type="button" id="lastPage" data-i18n-aria="cl_last"
+                    aria-label="Última página">»</button>
             </nav>
         </main>
 
@@ -125,4 +137,5 @@
     <script src="js/auth.js"></script>
     <script src="js/request.js"></script>
 </body>
+
 </html>

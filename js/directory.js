@@ -8,9 +8,9 @@
 const Directory = (() => {
     // type = valor de ?type= em detail.html; shape = formato da imagem (mesmo padrão de detail, em tamanho reduzido)
     const KINDS = {
-        teams:        { type: 'team',        shape: 'emblem'   },
-        competitions: { type: 'competition', shape: 'emblem'   },
-        commentary:   { type: 'commentary',  shape: 'portrait' },
+        teams: { type: 'team', shape: 'emblem' },
+        competitions: { type: 'competition', shape: 'emblem' },
+        commentary: { type: 'commentary', shape: 'portrait' },
         // "Ver todos" de uma categoria de programas (category.html?id=…): os itens vêm de programs.js
         'ent-category': { shape: 'poster', load: () => loadEntCategory() },
     };

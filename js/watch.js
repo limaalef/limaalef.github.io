@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await window._headerPromise;
 
     const params = new URLSearchParams(location.search);
-    const id     = params.get('id');
-    const sport  = params.get('sport') || 'football';
+    const id = params.get('id');
+    const sport = params.get('sport') || 'football';
 
     Utils.applySportTheme(sport);
 
@@ -45,7 +45,7 @@ function renderWatchHero(match) {
     const hasScore = homeGoals !== null && awayGoals !== null;
 
     const compLogo = Utils.competitionLogoUrl(match.competition?.name, match.utcDate);
-    const dateStr  = Utils.formatMatchDate(match.utcDate);
+    const dateStr = Utils.formatMatchDate(match.utcDate);
 
     // Fase vazia (null) não vira texto nem ocupa linha
     const phase = match.competition?.phase ? LanguageManager.translateText(match.competition.phase) : '';
@@ -114,8 +114,8 @@ function renderWatchHero(match) {
 }
 
 function renderWatchVideo(raw) {
-    const embedUrl    = raw.media?.embed_video || '';
-    const iframe      = document.getElementById('videoPlayer');
+    const embedUrl = raw.media?.embed_video || '';
+    const iframe = document.getElementById('videoPlayer');
     const placeholder = document.getElementById('videoPlaceholder');
 
     if (embedUrl) {
@@ -130,26 +130,26 @@ function renderWatchVideo(raw) {
 
 // ─── Meta tags ────────────────────────────────────
 function updateWatchMetaTags(match) {
-    const home  = LanguageManager.t(match.home_team.name) || '';
-    const away  = LanguageManager.t(match.away_team.name) || '';
-    const comp  = LanguageManager.t(match.competition?.name) || '';
+    const home = LanguageManager.t(match.home_team.name) || '';
+    const away = LanguageManager.t(match.away_team.name) || '';
+    const comp = LanguageManager.t(match.competition?.name) || '';
     const title = `${home} vs ${away} - ${comp}`;
-    const desc  = `Assista ${home} ${match.score?.fullTime?.home ?? ''} x ${match.score?.fullTime?.away ?? ''} ${away} - ${comp}`;
+    const desc = `Assista ${home} ${match.score?.fullTime?.home ?? ''} x ${match.score?.fullTime?.away ?? ''} ${away} - ${comp}`;
 
     document.title = title + ' — The Sports Archive';
 
     const set = (id, val) => document.getElementById(id)?.setAttribute('content', val);
-    set('og-title',            title);
-    set('og-description',      desc);
-    set('twitter-title',       title);
+    set('og-title', title);
+    set('og-description', desc);
+    set('twitter-title', title);
     set('twitter-description', desc);
     document.getElementById('twitter-url')?.setAttribute('content', location.href);
 }
 
 // ─── Estado da página ─────────────────────────────
-function hideWatchLoading() { document.getElementById('watchLoading').style.display = 'none';  }
-function showWatchContent() { document.getElementById('watchContent').style.display  = 'block'; }
-function showWatchError()   {
+function hideWatchLoading() { document.getElementById('watchLoading').style.display = 'none'; }
+function showWatchContent() { document.getElementById('watchContent').style.display = 'block'; }
+function showWatchError() {
     hideWatchLoading();
     document.getElementById('watchError').style.display = 'block';
 }

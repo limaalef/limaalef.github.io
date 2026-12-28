@@ -13,8 +13,8 @@
 
 const CollectionsDB = (() => {
     /* ── Estado interno ─────────────────────────────────────────────── */
-    let _data   = [];        // array carregado do JSON
-    let _ready  = false;     // true após fetch bem-sucedido
+    let _data = [];        // array carregado do JSON
+    let _ready = false;     // true após fetch bem-sucedido
     let _promise = null;     // promise do fetch (compartilhada entre chamadas)
 
     /* ── Caminho do JSON (ajuste se necessário) ─────────────────────── */
@@ -30,12 +30,12 @@ const CollectionsDB = (() => {
                 return r.json();
             })
             .then(json => {
-                _data  = Array.isArray(json) ? json : [];
+                _data = Array.isArray(json) ? json : [];
                 _ready = true;
             })
             .catch(err => {
                 console.warn('CollectionsDB: falha ao carregar JSON —', err.message);
-                _data  = [];
+                _data = [];
                 _ready = true; // marca ready mesmo em erro para não travar chamadas
             });
 
