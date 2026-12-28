@@ -39,6 +39,23 @@ const Ent = (() => {
         const p = n => String(n).padStart(2, '0');
         return `${p(Math.floor(sec / 3600))}:${p(Math.floor(sec % 3600 / 60))}:${p(sec % 60)}`;
     }
+    // Classificação indicativa (campo "classind"): L, 6…18; prefixo "A" = autoclassificação
+    function ratingBadge(value) {
+        const code = String(value ?? '').trim().toUpperCase();
+        const m = code.match(/^(A?)(L|6|10|12|14|16|18)$/);
+        if (!m) return '';
+        const [, auto, age] = m, pt = LanguageManager.getLanguage().startsWith('pt');
+        let label = age === 'L' ? (pt ? 'Livre' : 'All ages')
+            : (pt ? `Não recomendado para menores de ${age} anos` : `Not recommended under ${age}`);
+        if (auto) label += pt ? ' (autoclassificação)' : ' (self-rated)';
+        return `<span class="ent-classind" data-age="${age}" role="img" aria-label="${label}" title="${label}">${code}</span>`;
+    }
+    // selo depois do subtítulo (aparece mesmo quando um dos dois faltar)
+    function subtitleLine(c) {
+        const text = L(c.subtitle), badge = ratingBadge(c.classind);
+        return text || badge ? `<span class="ent-subline">${text ? `<span class="ent-subtitle">${esc(text)}</span>` : ''}${badge}</span>` : '';
+    }
+
     // "1944–atual" → traduz o "atual" conforme o idioma
     const period = v => String(v || '').replace(/atual|present/i, t('entPresent'));
     const countText = n => t(n === 1 ? 'entContentsOne' : 'entContentsMany', { n });
@@ -218,14 +235,14 @@ const Ent = (() => {
             const badges = logo + [c.quality, fmtDuration(c.duration), c.format, ...(c.tags || [])].filter(Boolean).map(b => `<span class="tech-badge">${esc(b)}</span>`).join('');
             const first = imgs(c.image)[0];
             const thumb = first ? `<img src="${esc(first)}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-image');this.remove()">` : '';
-            const showNum = num && !(c.number != null && title.includes(String(c.number)));
+            const showNum = Boolean(num);
             const addText = added ? t('requestAlreadyAdded') : t('requestAddBtnText');
             return `<li class="ent-row">
                 <button type="button" class="ent-open" data-open="${esc(c.id)}">
                     <span class="ent-thumb${first ? ' has-image' : ''}">${thumb}${showNum ? `<span class="ent-thumb-num">${esc(num)}</span>` : ''}</span>
                     <span class="ent-row-body">
                         <div class="ent-row-titlesub"><span class="ent-row-title item-name">${esc(title)}</span>
-                        ${L(c.subtitle) ? `<span class="ent-subtitle">${esc(L(c.subtitle))}</span></div>` : '</div>'}
+                        ${subtitleLine(c)}</div>
                         ${meta ? `<span class="ent-row-meta">${meta}</span>` : ''}
                         ${badges ? `<span class="tech-badges row-wrap">${badges}</span>` : ''}
                     </span>
@@ -242,7 +259,7 @@ const Ent = (() => {
             }).join('')}</div>` : '';
             $('entAddSeason').hidden = !has;
             const cur = this.seasons.find(x => x.id === this.season);
-            $('entAddSeason').textContent = `${t('entAddSeason')} ${cur ? this.seasonLabel(cur) : ''}`.trim();
+            $('entAddSeason').textContent = `${t('entAddSeason')} ${cur?.number ?? ''}`.trim();
         },
 
         renderList() {
@@ -396,7 +413,7 @@ const Ent = (() => {
             if (!c) return;
             const d = program.data;
             const title = L(c.title) || `${program.typeLabel(c)} ${program.numberLabel(c)}`.trim();
-            $('entModalTitle').innerHTML = `<div class="section-title modal-title-competition">${esc(L(d.title))}</div><div class="modal-title-phase">${esc(title)}</div>${L(c.subtitle) ? `<div class="ent-subtitle">${esc(L(c.subtitle))}</div>` : ''}`;
+            $('entModalTitle').innerHTML = `<div class="section-title modal-title-competition">${esc(L(d.title))}</div><div class="modal-title-phase">${esc(title)}</div>${subtitleLine(c)}`;
             const pics = imgs(c.image);
             const cid = 'ent-carousel';
             $('entModalBody').innerHTML = `

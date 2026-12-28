@@ -164,3 +164,16 @@
 .page-ent .ent-stage .ent-subtitle { font-size: var(--font-size-lg); }
 /* sobre o cabeçalho colorido do modal, o destaque vem do peso, não da cor */
 .ent-modal .modal-title .ent-subtitle { font-size: var(--font-size-mds); font-weight: 600; font-style: italic; margin-top: var(--sp-1); color: inherit; overflow-wrap: anywhere; }
+
+/* ── Classificação indicativa (cores oficiais do Guia Prático do MJSP) ── */
+.ent-subline { display: block; min-width: 0; }   /* o selo segue a última palavra do subtítulo */
+.ent-subline .ent-subtitle + .ent-classind { margin-left: var(--sp-2); vertical-align: middle; }
+.ent-classind { display: inline-grid; place-items: center; flex: none; box-sizing: border-box; min-width: 1.5rem; height: 1.5rem; padding: 0 2px;
+    border-radius: 5px; color: #fff; font-size: .75rem; font-weight: 800; font-style: normal; line-height: 1; letter-spacing: -.04em; margin-left: 3px; }
+.ent-classind[data-age="L"]  { background: rgb(0 166 81); }
+.ent-classind[data-age="6"]  { background: rgb(228 52 147); }
+.ent-classind[data-age="10"] { background: rgb(0 149 218); }
+.ent-classind[data-age="12"] { background: rgb(251 193 21); }
+.ent-classind[data-age="14"] { background: rgb(245 130 32); }
+.ent-classind[data-age="16"] { background: rgb(236 29 37); }
+.ent-classind[data-age="18"] { background: rgb(0 0 0); border: 1px solid #fff; }   /* só o preto leva borda: separa do fundo escuro */
