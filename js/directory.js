@@ -168,15 +168,12 @@ const Directory = (() => {
         }
     }
 
-    // Categoria de programas: mesmo index.json da home; título da página = nome da categoria
+    // Categoria de programas: todos os itens da rota categories/<id>; título da página = nome da categoria
     async function loadEntCategory() {
-        const id = new URLSearchParams(location.search).get('id');
-        const data = await Ent.getJson('');
-        const cat = (data.categories || []).find(c => c.id === id);
-        if (!cat) throw new Error('categoria não encontrada');
+        const id = new URLSearchParams(location.search).get('id') || '';
+        const cat = await Ent.getJson(`categories/${encodeURIComponent(id)}`);
         state.title = () => Ent.L(cat.name);
         return {
-            generated_at: data.generated_at,
             items: (cat.programs || []).map(p => ({
                 name: Ent.L(p.title), image: Ent.img(p.cover), href: `program.html?id=${encodeURIComponent(p.id)}`,
                 sub: [Ent.period(p.years), p.channel].filter(Boolean).join(' · '),

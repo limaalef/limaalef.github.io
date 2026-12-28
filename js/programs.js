@@ -1,13 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════
    Programas — hub (carrosséis por categoria) e página do programa.
    Uma página por papel, mesmo arquivo: <body data-page="hub|program">.
-   Dados (KV): {ENTERTAINMENT_API_BASE}/index e /programs/<id> — formato em docs/entertainment-examples.
+   API: índice, /categories/<id>, /programs/<id> (anos disponíveis) e /programs/<id>/years/<ano> (conteúdos).
    Texto i18n: string ou { pt, en } (idioma da página, com o outro de reserva).
    Itens vão para o carrinho único (RequestModule.addCustom) com sport: 'entertainment'.
 ═══════════════════════════════════════════════════════════════ */
 const Ent = (() => {
     const SPORT = 'entertainment';
-    const HUB_LIMIT = 10; // itens por carrossel na home (os mais recentes por updated_at)
     const $ = id => document.getElementById(id);
     const esc = v => Utils.escapeHtml(v);
     const t = (key, vars = {}) => Object.entries(vars).reduce((txt, [k, v]) => txt.replace(`{${k}}`, v), LanguageManager.t(key));
@@ -58,6 +57,7 @@ const Ent = (() => {
 
     // "1944–atual" → traduz o "atual" conforme o idioma
     const period = v => String(v || '').replace(/atual|present/i, t('entPresent'));
+    const NO_DATE = 'sem-data';
     const countText = n => t(n === 1 ? 'entContentsOne' : 'entContentsMany', { n });
 
     async function getJson(path) {
@@ -85,11 +85,10 @@ const Ent = (() => {
         render() {
             const cats = (this.data?.categories || []).filter(c => c.programs?.length).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
             if (!cats.length) { $('entCategories').innerHTML = `<div class="empty-state">${t('entEmpty')}</div>`; return; }
-            const recent = c => [...c.programs].sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || ''))).slice(0, HUB_LIMIT);
             $('entCategories').innerHTML = cats.map(c => `
                 <section class="ent-section" id="cat-${esc(c.id)}">
                     <div class="ent-section-head">
-                        <h2 class="ent-section-title">${esc(L(c.name))}<span class="counter">${c.programs.length}</span></h2>
+                        <h2 class="ent-section-title">${esc(L(c.name))}<span class="counter">${c.programs_count}</span></h2>
                         <div class="ent-section-actions">
                             <a class="home-section-action ent-see-all" href="category.html?id=${encodeURIComponent(c.id)}">${t('entSeeAll')}</a>
                             <div class="ent-nav">
@@ -98,7 +97,7 @@ const Ent = (() => {
                             </div>
                         </div>
                     </div>
-                    <div class="ent-track">${recent(c).map(p => this.poster(p)).join('')}</div>
+                    <div class="ent-track">${c.programs.map(p => this.poster(p)).join('')}</div>
                 </section>`).join('');
             document.querySelectorAll('.ent-section').forEach(sec => this.wire(sec));
             if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -117,25 +116,14 @@ const Ent = (() => {
             sync();
         },
 
-        // Totais no topo: mesmos campos que o collection recebe da API
+        // Totais no topo (campos do índice)
         updateStats() {
-            const d = this.data, box = $('stats');
-            const count = d.pagination?.total_items || d.total_registros || d.total_records
-                || (d.categories || []).reduce((n, c) => n + (c.programs?.length || 0), 0);
-            const size = Number(d.total_size), tb = 1024 ** 4;
-            const hours = d.total_hours || (d.total_duration ? d.total_duration / 3600 : 0);
-            const values = {
-                totalPrograms: count,
-                totalFiles: d.total_files,
-                totalSize: size ? (size < tb ? (size / 1024 ** 3).toFixed(2) + ' GB' : (size / tb).toFixed(2) + ' TB') : null,
-                totalDuration: hours ? Math.round(hours) + 'h' : null,
-            };
-            Object.entries(values).forEach(([id, v]) => {
-                $(id).textContent = v ?? '';
-                $(id).parentElement.hidden = v == null;
-            });
-            // sem nenhum total na resposta, o bloco não aparece
-            box.style.display = (values.totalFiles ?? values.totalSize ?? values.totalDuration) == null ? 'none' : 'flex';
+            const d = this.data, size = d.total_size, tb = 1024 ** 4;
+            $('totalPrograms').textContent = d.total_records;
+            $('totalFiles').textContent = d.total_files;
+            $('totalSize').textContent = size < tb ? (size / 1024 ** 3).toFixed(2) + ' GB' : (size / tb).toFixed(2) + ' TB';
+            $('totalDuration').textContent = Math.round(d.total_duration / 3600) + 'h';
+            $('stats').style.display = 'flex';
         },
 
         skeleton() {
@@ -158,11 +146,44 @@ const Ent = (() => {
 
     // ═════════════ PROGRAMA ═════════════
     const program = {
-        data: null, season: null, query: '',
+        data: null, season: null, query: '', cache: {},
 
-        get contents() { return this.data?.contents || []; },
+        get contents() { return this.cache[this.season] || []; },   // só a temporada selecionada
         get seasons() { return [...(this.data?.seasons || [])].sort((a, b) => (b.number ?? b.year ?? 0) - (a.number ?? a.year ?? 0)); },
-        seasonLabel(s) { return L(s.title) || `${t('entSeason')} ${s.number ?? ''}`.trim(); },
+        get currentSeason() { return this.seasons.find(s => s.id === this.season) || null; },
+        seasonLabel(s) {
+            if (!s) return '';
+            if (s.id === NO_DATE && !L(s.title)) return t('entNoDate');
+            return L(s.title) || `${t('entSeason')} ${s.number ?? s.year ?? ''}`.trim();
+        },
+
+        setData(d) {
+            this.data = d;
+            this.cache = {};
+            this.season = this.seasons[0]?.id ?? null;
+        },
+
+        async fetchSeason(seasonId) {
+            if (seasonId == null || this.cache[seasonId]) return;
+            const r = await getJson(`programs/${encodeURIComponent(this.data.id)}/seasons/${encodeURIComponent(seasonId)}`);
+            this.cache[seasonId] = r.contents || [];
+        },
+
+        async selectSeason(seasonId) {
+            this.season = seasonId;
+            this.renderToolbar();
+            $('entList').innerHTML = '<li class="ent-row"><span class="skeleton skeleton--line"></span></li>'.repeat(3);
+            try {
+                await this.fetchSeason(seasonId);
+                if (this.season === seasonId) { this.renderToolbar(); this.renderList(); }   // ignora resposta de aba já trocada
+            } catch {
+                if (this.season !== seasonId) return;
+                $('entList').innerHTML = `<li>${errorHtml()}</li>`;
+                $('entRetry').addEventListener('click', () => this.selectSeason(seasonId));
+            }
+        },
+
+        hostNames(c) { return (c.hosts || []).map(h => h.name).filter(Boolean); },   // na ordem da API
         typeLabel(c) { return c.type ? t(`entType_${c.type}`) : ''; },
         numberLabel(c) { return c.number_label || (c.number != null ? String(c.number).padStart(2, '0') : ''); },
 
@@ -187,17 +208,16 @@ const Ent = (() => {
             const status = d.status ? t(`entStatus_${d.status}`) : '';
             // Tudo vira badge (sem lista duplicada abaixo). Categoria não entra: já aparece acima do nome.
             // Emissora só entra se TODO o conteúdo for de uma única emissora.
-            const chans = [...new Set(this.contents.map(c => c.channel).filter(Boolean))];
-            const channel = (chans.length ? chans.length === 1 : !!d.channel) ? (chans[0] || d.channel) : '';
+            const channel = d.channel;   // os conteúdos chegam por temporada: vale a emissora do programa
             const catName = Utils.normalizeSearch(L(d.category?.name));
             // mesmo formato do hub: "1944–atual"
             const year = v => String(v || '').slice(0, 4);
-            const dates = [year(d.start_date), d.end_date ? year(d.end_date) : (d.status === 'ongoing' && d.start_date ? t('entPresent') : '')].filter(Boolean).join('–');
+            const dates = [...new Set([year(d.start_date), d.end_date ? year(d.end_date) : (d.status === 'ongoing' && d.start_date ? t('entPresent') : '')].filter(Boolean))].join('–');
             const badges = [
                 channel,
                 L(d.country),
-                period(d.years) || dates,
-                d.status && (d.status !== 'ongoing' || !(d.years || d.start_date)) ? status : '',
+                dates,
+                d.status && (d.status !== 'ongoing' || !d.start_date) ? status : '',
                 this.seasons.length ? `${this.seasons.length} ${t(this.seasons.length === 1 ? 'entSeason' : 'entSeasons').toLowerCase()}` : '',
                 ...(d.genres || []).map(L).filter(g => g && Utils.normalizeSearch(g) !== catName),
                 ...(d.facts || []).map(f => [L(f.label), L(f.value)].filter(Boolean).join(': ')),
@@ -218,12 +238,12 @@ const Ent = (() => {
         },
 
         // ── lista ──
+        seasonNumber(c) { return this.seasons.find(s => s.id === c.season)?.number ?? 0; },
         visible() {
             const q = Utils.normalizeSearch(this.query);
             return this.contents
-                .filter(c => !this.seasons.length || c.season === this.season)
-                .filter(c => !q || Utils.normalizeSearch([L(c.title), L(c.subtitle), L(c.description), c.number_label, c.number, c.date, c.channel, c.quality].join(' ')).includes(q))
-                .sort((a, b) => (a.number ?? 1e9) - (b.number ?? 1e9) || String(a.date).localeCompare(String(b.date)));
+                .filter(c => !q || Utils.normalizeSearch([L(c.title), L(c.subtitle), L(c.description), c.number_label, c.number, c.date, c.channel, c.quality, ...this.hostNames(c)].join(' ')).includes(q))
+                .sort((a, b) => this.seasonNumber(a) - this.seasonNumber(b) || (a.number ?? 1e9) - (b.number ?? 1e9) || String(a.date).localeCompare(String(b.date)));
         },
 
         row(c) {
@@ -252,14 +272,13 @@ const Ent = (() => {
         },
 
         renderToolbar() {
-            const has = this.seasons.length > 0;
-            $('entSeasons').innerHTML = has ? `<div class="chip-group" role="group" aria-label="${t('entSeason')}">${this.seasons.map(s => {
-                const n = this.contents.filter(c => c.season === s.id).length;
-                return `<button type="button" class="chip${s.id === this.season ? ' active' : ''}" data-season="${esc(s.id)}">${esc(this.seasonLabel(s))} <span>${n}</span></button>`;
-            }).join('')}</div>` : '';
-            $('entAddSeason').hidden = !has;
-            const cur = this.seasons.find(x => x.id === this.season);
-            $('entAddSeason').textContent = `${t('entAddSeason')} ${cur?.number ?? ''}`.trim();
+            const seasons = this.seasons;
+            const cur = this.currentSeason;
+            $('entSeasons').innerHTML = seasons.length ? `<div class="chip-group" role="group" aria-label="${t('entSeasons')}">${seasons.map(s =>
+                `<button type="button" class="chip${s.id === this.season ? ' active' : ''}" data-season="${esc(s.id)}" aria-pressed="${s.id === this.season}">${esc(this.seasonLabel(s))} <span>${s.contents_count}</span></button>`
+            ).join('')}</div>` : '';
+            $('entAddSeason').hidden = !this.contents.length;
+            $('entAddSeason').textContent = !cur ? '' : `${t('entAdd')} ${this.seasonLabel(cur)}`;
         },
 
         renderList() {
@@ -286,7 +305,7 @@ const Ent = (() => {
         },
 
         addSeason() {
-            const items = this.contents.filter(c => c.season === this.season);
+            const items = this.contents;
             const n = RequestModule.addCustom(items.map(c => this.cartItem(c)));
             Utils.showNotification(n ? t('entAddedN', { n }) : t('requestAlreadyInCart'), n ? 'success' : 'info');
         },
@@ -298,10 +317,11 @@ const Ent = (() => {
             if (!id) { $('entHero').innerHTML = `<div class="empty-state">${t('entNoProgram')}</div>`; $('entBody').hidden = true; return; }
             $('entHero').innerHTML = '<div class="ent-hero-skel"><span class="skeleton ent-cover ent-cover--hero"></span><span class="skeleton skeleton--line"></span></div>';
             try {
-                this.data = await getJson(`programs/${encodeURIComponent(id)}`);
-                this.season = (this.seasons.find(x => this.contents.some(c => c.season === x.id)) || this.seasons[0])?.id ?? null;
+                this.setData(await getJson(`programs/${encodeURIComponent(id)}`));
                 $('entBody').hidden = false;
-                this.renderAll();
+                this.renderHero();
+                if (this.season != null) await this.selectSeason(this.season);
+                else { this.renderToolbar(); this.renderList(); }
             } catch {
                 $('entBody').hidden = true;
                 $('entHero').innerHTML = errorHtml();
@@ -315,9 +335,7 @@ const Ent = (() => {
             $('entSearch').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { this.query = e.target.value; this.renderList(); }, 120); });
             $('entSeasons').addEventListener('click', e => {
                 const chip = e.target.closest('[data-season]');
-                if (!chip) return;
-                this.season = chip.dataset.season;
-                this.renderToolbar(); this.renderList();
+                if (chip) this.selectSeason(chip.dataset.season);
             });
             $('entAddSeason').addEventListener('click', () => this.addSeason());
             $('entList').addEventListener('click', e => {
@@ -396,8 +414,11 @@ const Ent = (() => {
                 [t('entAudio'), (c.audio || []).join(', '), 'audio'],
                 [t('entSubtitles'), (c.subtitles || []).join(', '), 'subtitles'],
             ]);
-            const extra = list((c.details || []).map(f => [L(f.label), L(f.value),
-                /apresent|narra|coment|rep[oó]rter|host/i.test(L(f.label)) ? 'host' : 'info']));
+            const hosts = program.hostNames(c);
+            const extra = list([
+                [t(hosts.length > 1 ? 'entHosts' : 'entHost'), hosts.join(', '), 'host'],
+                ...(c.details || []).map(f => [L(f.label), L(f.value), 'info']),
+            ]);
             const desc = c.description ? `<div class="detail-value ent-modal-desc">${esc(L(c.description))}</div>` : '';
             return [
                 Elements.section(t('entDescription'), desc, 'detail-item ent-modal-desc-box'),
@@ -458,12 +479,11 @@ const Ent = (() => {
         if (page === 'hub') hub.init();
         if (page === 'program') program.init();
     }
-    // Admin: abre o modal de um conteúdo sem estar na página do programa
-    async function openContent(programId, contentId, extraHtml = '') {
-        program.data = await getJson(`programs/${encodeURIComponent(programId)}`);
-        const c = program.contents.find(x => String(x.id) === String(contentId));
-        if (!c) throw new Error('conteúdo não encontrado no programa');
-        Modal.open(c);
+    // Admin: abre o modal de um conteúdo; contents/<id> já traz o programa e a temporada
+    async function openContent(contentId, extraHtml = '') {
+        const c = await getJson(`contents/${encodeURIComponent(contentId)}`);
+        program.data = { ...c.program, seasons: c.season ? [c.season] : [] };
+        Modal.open({ ...c, season: c.season?.id });
         $('ent-modal').querySelector('.modal-foot')?.remove();
         $('entModalBody').insertAdjacentHTML('afterbegin', extraHtml);
     }

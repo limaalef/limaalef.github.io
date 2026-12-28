@@ -287,9 +287,7 @@ function openItemDetails(idx) {
     const item = admCurrentOrder?.items?.[idx];
     if (!item?.id) { Utils.showNotification('Este item não tem ID.', 'warning'); return; }
     if (item.sport === 'entertainment') {
-        const programId = item.program_id;
-        if (!programId) { Utils.showNotification('O pedido não guardou o programa deste item (program_id).', 'warning'); return; }
-        Ent.openContent(programId, item.id, buildRequestSection(admCurrentOrder, item))
+        Ent.openContent(item.id, buildRequestSection(admCurrentOrder, item))
             .catch(e => Utils.showNotification('Não foi possível abrir o item: ' + e.message, 'error'));
         return;
     }
