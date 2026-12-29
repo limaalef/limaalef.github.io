@@ -899,8 +899,10 @@ const Renderer = {
         document.dispatchEvent(new CustomEvent('matchesRendered'));
     },
     updateStats(apiResponse) {
-        if (AppState.matches.length === 0) return;
-        document.getElementById('stats').style.display = 'flex';
+        const stats = document.getElementById('stats');
+        stats.removeAttribute('aria-busy');
+        stats.style.display = AppState.matches.length ? 'flex' : 'none';
+        if (!AppState.matches.length) return;
 
         const totalGames = apiResponse?.pagination?.total_items ||
             apiResponse?.total_registros ||

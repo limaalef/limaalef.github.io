@@ -125,18 +125,26 @@ const Ent = (() => {
             $('totalSize').textContent = size < tb ? (size / 1024 ** 3).toFixed(2) + ' GB' : (size / tb).toFixed(2) + ' TB';
             $('totalDuration').textContent = Math.round(d.total_duration / 3600) + 'h';
             $('stats').style.display = 'flex';
+            $('stats').removeAttribute('aria-busy');
         },
 
+        // Mesmo desenho da página pronta (totais, cabeçalho e cartazes), para nada saltar ao carregar
         skeleton() {
-            $('entCategories').innerHTML = [1, 2].map(() => `<section class="ent-section">
-                <div class="ent-section-head"><span class="skeleton skeleton--line" style="max-width:10rem"></span></div>
-                <div class="ent-track">${Array.from({ length: 8 }, () => '<span class="ent-poster"><span class="skeleton ent-cover"></span></span>').join('')}</div></section>`).join('');
+            const bar = (cls = '') => `<span class="skeleton skeleton--line ${cls}"></span>`;
+            const stats = $('stats');
+            stats.style.display = 'flex';
+            stats.setAttribute('aria-busy', 'true');
+            stats.querySelectorAll('.stat-tile-value').forEach(el => el.innerHTML = bar('ent-skel-value'));
+            const poster = `<span class="ent-poster"><span class="skeleton ent-cover"></span>${bar('ent-skel-sub')}</span>`;
+            $('entCategories').innerHTML = [1, 2].map(() => `<section class="ent-section" aria-hidden="true">
+                <div class="ent-section-head">${bar('ent-skel-title')}${bar('ent-skel-link')}</div>
+                <div class="ent-track">${poster.repeat(8)}</div></section>`).join('');
         },
 
         async load() {
             this.skeleton();
             try { this.data = await getJson(''); this.render(); this.updateStats(); }
-            catch { $('entCategories').innerHTML = errorHtml(); $('entRetry').addEventListener('click', () => this.load()); }
+            catch { $('stats').style.display = 'none'; $('entCategories').innerHTML = errorHtml(); $('entRetry').addEventListener('click', () => this.load()); }
         },
 
         init() {

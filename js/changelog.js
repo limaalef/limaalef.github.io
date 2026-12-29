@@ -164,7 +164,12 @@ function setEntryOpen(entryEl, open) {
 
 /* ── carregamento ── */
 function skeletonHtml() {
-    return `<div class="skeleton-row"><span class="skeleton skeleton--short"></span><span class="skeleton skeleton--line"></span></div>`.repeat(3);
+    const bar = cls => `<span class="skeleton skeleton--line ${cls}"></span>`;
+    const entry = open => `<div class="sync-entry log-skel">
+        <div class="log-skel-header">${bar('log-skel-dot')}${bar('log-skel-title')}${bar('log-skel-pill')}${bar('log-skel-pill')}${bar('log-skel-time')}</div>
+        ${open ? `<div class="log-skel-body">${bar('')}${bar('')}${bar('')}</div>` : ''}</div>`;
+    return `<section class="changelog-day" aria-hidden="true">${bar('log-skel-day')}${entry(true)}${entry()}${entry()}</section>
+        <section class="changelog-day" aria-hidden="true">${bar('log-skel-day')}${entry()}${entry()}</section>`;
 }
 
 async function loadChangelog() {
@@ -224,6 +229,7 @@ function bindChips(groupId, onChange) {
 
 /* ── init ── */
 window.addEventListener('DOMContentLoaded', async () => {
+    document.getElementById('changelogContent').innerHTML = skeletonHtml();   // antes de esperar o header
     await window._headerPromise;
     State.lastSeen = readLastSeen();
 

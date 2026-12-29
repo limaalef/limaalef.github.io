@@ -1529,3 +1529,67 @@ textarea:focus-visible {
         animation: slideFromDown 0.3s ease-out;
     }
 }
+
+/* ── Carregamento do collection ── */
+.page-collection .stat-tile-value .skel-value {
+    display: inline-block;
+    width: 4.5rem;
+    max-width: 100%;
+    height: .8em;
+    vertical-align: middle;
+    background-color: var(--soft-bg-hover);
+}
+
+.page-collection .card-skel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    border-radius: var(--border-radius-size-lg);
+    background: var(--soft-bg);
+}
+
+.page-collection .card-skel .skeleton {
+    flex: none;
+    background-color: var(--soft-bg-hover);
+}
+
+.page-collection .card-skel-title {
+    width: 45%;
+}
+
+.page-collection .card-skel-rule {
+    align-self: stretch;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.page-collection .card-skel-date {
+    width: 30%;
+    height: .7rem;
+}
+
+.page-collection .card-skel-team {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+}
+
+.page-collection .card-skel-logo {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+}
+
+.page-collection .card-skel-name {
+    width: 40%;
+    height: .8rem;
+}
+
+.page-collection .card-skel-badge {
+    align-self: flex-end;
+    width: 2rem;
+    height: .7rem;
+}

@@ -1,5 +1,18 @@
 const App = {
+    // Mesmo desenho da página pronta (totais e cartões), na primeira carga e ao trocar esporte ou página
+    skeleton() {
+        const bar = cls => `<span class="skeleton skeleton--line ${cls}"></span>`;
+        const stats = document.getElementById('stats');
+        stats.style.display = 'flex';
+        stats.setAttribute('aria-busy', 'true');
+        stats.querySelectorAll('.stat-tile-value').forEach(el => el.innerHTML = bar('skel-value'));
+        const team = `<div class="card-skel-team"><span class="skeleton card-skel-logo"></span>${bar('card-skel-name')}</div>`;
+        const card = `<div class="card-skel">${bar('card-skel-title')}<div class="card-skel-rule"></div>${bar('card-skel-date')}${team}${team}${bar('card-skel-badge')}</div>`;
+        document.getElementById('matchesContainer').innerHTML = `<div class="matches-grid" aria-hidden="true">${card.repeat(12)}</div>`;
+    },
+
     async loadData() {
+        this.skeleton();
         try {
             const apiResponse = await APIService.fetchMatches(AppState.currentPage, AppState.itemsPerPage);
             PaginationManager.update(apiResponse);
@@ -18,6 +31,7 @@ const App = {
             Utils.showNotification(message, 'success');
         } catch (error) {
             console.log(error);
+            document.getElementById('stats').style.display = 'none';
             document.getElementById('matchesContainer').innerHTML =
                 Utils.emptyStateHtml(
                     'Erro ao carregar dados',
@@ -92,6 +106,7 @@ const App = {
 
 // Aguarda o header estar no DOM antes de inicializar
 window.addEventListener('DOMContentLoaded', async () => {
+    App.skeleton();   // antes de esperar o header
     await window._headerPromise;
     App.init();
 });

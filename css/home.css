@@ -835,3 +835,19 @@
         color: var(--white);
     }
 }
+
+/* ── Carregamento dos carrosséis de times e narradores ── */
+.page-home .browse-badge-card .browse-badge-circle.skeleton {
+    display: block;
+    box-sizing: border-box;
+    width: calc(60px + var(--sp-8));
+    height: calc(60px + var(--sp-8));
+    padding: 0;
+    background: var(--soft-bg);
+}
+
+.page-home .browse-skel-name {
+    width: 4rem;
+    height: .75rem;
+    margin-top: var(--sp-1);
+}
