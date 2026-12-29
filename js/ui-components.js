@@ -12,6 +12,7 @@ function uiEscape(value) {
 const ICON_PATHS = {
     copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
     download: '<path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19.5h14"/>',
     lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
     back: '<path d="M15 6l-6 6 6 6"/>',
@@ -128,3 +129,11 @@ document.addEventListener('keydown', e => {
     if (!modal.contains(document.activeElement) || (!e.shiftKey && document.activeElement === last)) { e.preventDefault(); first.focus(); }
     else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
 });
+
+// Cartões de partida enquanto a lista carrega (collection e detail)
+function cardSkeletons(n = 10) {
+    const bar = cls => `<span class="skeleton skeleton--line ${cls}"></span>`;
+    const team = `<div class="card-skel-team"><span class="skeleton card-skel-logo"></span>${bar('card-skel-name')}</div>`;
+    const card = `<div class="card-skel">${bar('card-skel-title')}<div class="card-skel-rule"></div>${bar('card-skel-date')}${team}${team}${bar('card-skel-badge')}</div>`;
+    return `<div class="matches-grid" aria-hidden="true">${card.repeat(n)}</div>`;
+}

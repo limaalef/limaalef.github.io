@@ -1,4 +1,31 @@
 /* ── Base dos carrosséis e cartões da página inicial — migrado do antigo components.css ── */
+/* ── Vindos do antigo components.css ── */
+.home-container {
+    margin: 0 auto;
+    padding: 0rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-section {
+    padding: 1rem;
+}
+
+.home-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.home-section-detail {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
 .sport-nav {
     display: grid;
     grid-template-columns: repeat(4, 2fr);
@@ -205,11 +232,6 @@
     padding: var(--sp-4) var(--sp-5);
 }
 
-/* Menos linhas: as seções se separam por espaço */
-.page-home .section-divider {
-    display: none;
-}
-
 .page-home .browse-sub-divider {
     height: var(--sp-6);
     margin: 0;
@@ -227,15 +249,6 @@
     gap: var(--sp-4);
 }
 
-.page-home .home-section-title {
-    font-size: var(--font-size-xl);
-    font-weight: 600;
-    letter-spacing: -.02em;
-    text-transform: none;
-    color: var(--text-primary);
-    margin: 0;
-}
-
 .page-home .home-section-detail {
     color: var(--text-muted);
     font-size: var(--font-size-mdm);
@@ -251,58 +264,6 @@
 
 .page-home .home-section-header-action .home-section-action {
     margin-right: var(--sp-2);
-}
-
-.page-home .home-section-action {
-    color: var(--text-muted);
-    font-size: var(--font-size-sm);
-    font-weight: 500;
-}
-
-@media (hover: hover) {
-    .page-home .home-section-action:hover {
-        padding: 0;
-        background: none;
-        color: var(--text-primary);
-    }
-}
-
-/* ── Setas: botões neutros circulares, sem contorno colorido ── */
-.page-home .nav-btn {
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    border: 0;
-    border-radius: var(--border-radius-size-circle);
-    display: grid;
-    place-items: center;
-    background: var(--soft-bg);
-    color: var(--text-primary);
-    font-size: var(--font-size-xl);
-    line-height: 1;
-    transition: background .2s, opacity .2s;
-}
-
-@media (hover: hover) {
-    .page-home .nav-btn:hover:not(:disabled) {
-        background: var(--soft-bg-hover);
-        color: var(--text-primary);
-    }
-}
-
-.page-home .nav-btn:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
-}
-
-.page-home .nav-btn:disabled {
-    opacity: .3;
-}
-
-@media (hover: none) {
-    .page-home .browse-sub-section .nav-btn {
-        display: none;
-    }
 }
 
 /* ── Categorias ── */
@@ -580,11 +541,6 @@
         border-top: 0;
         padding: var(--sp-5);
     }
-}
-
-/* ── Carregando e erro: esqueletos e mensagem discreta ── */
-.page-home .status-message {
-    padding: var(--sp-8) var(--sp-5);
 }
 
 /* ── Mudanças recentes (lista da página inicial) — migrado do antigo components.css ── */

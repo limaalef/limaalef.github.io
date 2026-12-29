@@ -1,3 +1,83 @@
+/* ── Vindos do antigo components.css ── */
+.controls {
+    padding: 1rem;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    align-items: center;
+    transition: all 0.3s ease;
+    justify-content: center;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    width: 100%;
+}
+
+.view-toggle {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-size-md);
+    padding: 3px;
+    display: flex;
+    gap: var(--sp-1);
+    transition: transform 0.3s ease;
+    text-wrap: nowrap;
+}
+
+.adm-filter-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: var(--border-radius-size-sm);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.adm-filter-btn svg {
+    fill: var(--text-accent-color)
+}
+
+.adm-filter-btn.active {
+    background: var(--accent-color);
+    color: var(--text-accent-color);
+}
+
+@media (hover: hover) {
+    .adm-filter-btn:hover {
+        background: var(--accent-hover);
+        color: var(--text-accent-color);
+    }
+}
+
+.profile-box {
+    margin: 5px 5px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-size-lg);
+    padding: var(--sp-2) var(--sp-3);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+}
+
+.profile-user-name {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+    .profile-box {
+        margin: var(--sp-4) var(--sp-5);
+    }
+}
+
 .site-footer {
     margin-top: 0;
 }
@@ -1259,5 +1339,136 @@ body.page-admin .mp-settings-card .button-group {
 
     .adm-up-table td:last-child {
         justify-content: flex-end;
+    }
+}
+
+/* ── Linha do tempo do pedido ── */
+.tl {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(8.5rem, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: var(--sp-2) 0 3rem;
+    overflow-x: auto;
+}
+
+.tl-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 0 var(--sp-2);
+    text-align: center;
+    --tl-color: var(--success-color, #22c55e);
+}
+
+.tl-step::before {
+    content: "";
+    position: absolute;
+    top: .45rem;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--tl-color);
+}
+
+.tl-step:first-child::before {
+    display: none;
+}
+
+.tl-dot {
+    position: relative;
+    z-index: 1;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--tl-color);
+}
+
+.tl-current .tl-dot {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tl-color) 35%, transparent);
+}
+
+.tl-late {
+    --tl-color: color-mix(in srgb, var(--success-color, #22c55e) 55%, #38bdf8);
+}
+
+/* marcado depois de "pronto" */
+.tl-end {
+    --tl-color: var(--error-color);
+}
+
+.tl-todo {
+    --tl-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+.tl-label {
+    font-weight: 600;
+    font-size: var(--font-size-mds);
+}
+
+.tl-when {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.tl-mail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    padding: 2px var(--sp-3);
+    border-radius: 999px;
+    background: var(--soft-bg);
+    font-size: var(--font-size-xs);
+    cursor: help;
+}
+
+.tl-mail svg {
+    width: .9rem;
+    height: .9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+}
+
+.tl-mail--opened,
+.tl-mail--clicked {
+    color: var(--accent-color);
+}
+
+.tl-mail--failed {
+    color: var(--error-color);
+}
+
+.tl-mail:hover::after,
+.tl-mail:focus::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    white-space: nowrap;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--border-radius-size-md);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+@media (max-width: 600px) {
+    .tl {
+        grid-auto-columns: minmax(5rem, 1fr);
+    }
+
+    .tl-step {
+        padding: 0 2px;
+    }
+
+    .tl-mail {
+        padding: 2px var(--sp-2);
     }
 }

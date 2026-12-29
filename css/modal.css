@@ -48,11 +48,6 @@
     transition: background 0.3s ease;
 }
 
-.modal-title-phase {
-    font-size: var(--font-size-md);
-    font-weight: 400;
-}
-
 .close-btn {
     border: 0px;
     position: absolute;
@@ -82,47 +77,13 @@
     background: var(--black-a30);
 }
 
-.score-desktop {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--sp-5);
-    flex-wrap: wrap;
-}
-
 .score-mobile {
     display: none;
-}
-
-.score-date-row {
-    margin-top: var(--sp-3);
-    font-size: var(--font-size-mdm);
-    opacity: 0.85;
-    display: flex;
-    gap: var(--sp-4);
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.score-team-name {
-    font-size: var(--font-size-mxxl);
-    font-weight: 600;
 }
 
 .carnaval-school-plot {
     font-size: var(--font-size-xxl);
     font-weight: 500;
-}
-
-.score-team-logo {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-}
-
-.score-value-modal {
-    font-size: var(--font-size-xxxl);
-    font-weight: 700;
 }
 
 .score-status-badge {
@@ -247,11 +208,6 @@
     margin-top: 8px;
 }
 
-.detail-section {
-    margin-top: 18px;
-    padding: 0 1rem;
-}
-
 .detail-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -266,16 +222,10 @@
     transition: background 0.3s ease;
 }
 
-.detail-label,
-.detail-list-label {
+.detail-label {
     display: flex;
     font-size: var(--font-size-sm);
     color: var(--text-secondary);
-}
-
-.detail-list-label {
-    min-width: 35%;
-    gap: var(--sp-1);
 }
 
 .detail-list-label svg {
@@ -283,57 +233,16 @@
     height: var(--font-size-sm);
 }
 
-.detail-list-progress-bar {
-    height: 5px;
-    flex: 1;
-    background: var(--bg-tertiary);
-    border-radius: 3px;
-    overflow: hidden;
-    margin-right: var(--sp-3);
-}
-
 .detail-list-progress-bar-value {
     font-size: var(--font-size-sm);
     color: var(--text-secondary);
 }
 
-.detail-value,
-.detail-list-value {
+.detail-value {
     font-size: var(--font-size-mdm);
     color: var(--text-primary);
     font-weight: 600;
     justify-content: flex-end;
-}
-
-.detail-list-value {
-    width: auto;
-    text-align: right;
-}
-
-.detail-list {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius-size-xl);
-    overflow: hidden;
-}
-
-.detail-list-item {
-    background: var(--bg-secondary);
-    padding: calc(var(--sp-3) + 1px) calc(var(--sp-4) + 2px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid var(--border-color);
-}
-
-.detail-list-item:first-child {
-    border-top: 0px
-}
-
-.detail-list-item.no-new-line {
-    border-top: 0px;
-    padding-top: 0px;
 }
 
 .detail-list-item.judgment-item {

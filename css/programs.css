@@ -75,56 +75,9 @@
     gap: var(--sp-2);
 }
 
-/* "Ver todos": idêntico ao da home (.home-section-action) */
-.page-ent .home-section-action {
-    margin-right: var(--sp-2);
-    color: var(--text-muted);
-    font-size: var(--font-size-sm);
-    font-weight: 500;
-    text-decoration: none;
-}
-
-@media (hover: hover) {
-    .page-ent .home-section-action:hover {
-        color: var(--text-primary);
-    }
-}
-
 .page-ent .ent-nav {
     display: flex;
     gap: var(--sp-2);
-}
-
-.page-ent .nav-btn {
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    border: 0;
-    border-radius: var(--border-radius-size-circle);
-    display: grid;
-    place-items: center;
-    background: var(--soft-bg);
-    color: var(--text-primary);
-    font-size: var(--font-size-xl);
-    line-height: 1;
-    cursor: pointer;
-    transition: background .2s, opacity .2s;
-}
-
-@media (hover: hover) {
-    .page-ent .nav-btn:hover:not(:disabled) {
-        background: var(--soft-bg-hover);
-    }
-}
-
-.page-ent .nav-btn:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
-}
-
-.page-ent .nav-btn:disabled {
-    opacity: .3;
-    cursor: default;
 }
 
 @media (hover: none) {
@@ -633,15 +586,6 @@
     justify-content: flex-start;
 }
 
-.page-ent .item-name {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
 .page-ent .ent-poster .ent-poster-title {
     -webkit-line-clamp: 3;
 }
@@ -698,27 +642,6 @@
         background: var(--soft-bg-hover);
         color: var(--text-primary);
     }
-}
-
-.page-directory[data-kind="ent-category"] .item-name {
-    white-space: normal;
-    overflow-wrap: anywhere;
-}
-
-/* ── Totais no topo (mesmo desenho do collection) ── */
-.page-ent .collection-stats {
-    flex-wrap: wrap;
-    gap: var(--sp-4);
-    margin-bottom: var(--sp-6);
-}
-
-.page-ent .collection-stats .stat-tile {
-    flex: 1 1 10rem;
-    min-width: 0;
-}
-
-.page-ent .collection-stats .stat-tile[hidden] {
-    display: none;
 }
 
 /* ── Subtítulo (campo "subtitle" da API) ── */
@@ -800,17 +723,6 @@
 .ent-classind[data-age="18"] {
     background: rgb(0 0 0);
     border: 1px solid #fff;
-}
-
-/* só o preto leva borda: separa do fundo escuro */
-/* ── Carregamento da página inicial ── */
-.page-ent .stat-tile-value .ent-skel-value {
-    display: inline-block;
-    width: 4.5rem;
-    max-width: 100%;
-    height: .8em;
-    vertical-align: middle;
-    background-color: var(--soft-bg-hover);
 }
 
 .page-ent .ent-section-head .ent-skel-title {

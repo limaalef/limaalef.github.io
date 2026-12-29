@@ -41,11 +41,6 @@
     gap: var(--sp-4);
 }
 
-.page-watch .comp-logo {
-    width: var(--sp-9);
-    height: var(--sp-9);
-}
-
 .page-watch .section-title.modal-title-competition {
     color: inherit;
     font-size: var(--font-size-mdm);
@@ -61,13 +56,11 @@
 
 .page-watch .score-desktop {
     justify-content: flex-start;
-    gap: var(--sp-5);
     flex-wrap: nowrap;
 }
 
 .page-watch .score-team-name {
     font-size: var(--font-size-xxxxl);
-    font-weight: 600;
     letter-spacing: -.035em;
     line-height: 1.05;
 }
@@ -79,7 +72,6 @@
 
 .page-watch .score-value-modal {
     font-size: var(--font-size-xxxxl);
-    font-weight: 700;
     padding: var(--sp-1) var(--sp-5);
     border-radius: var(--border-radius-size-md);
     background: var(--white-a20);
@@ -93,7 +85,6 @@
     color: inherit;
     opacity: .8;
     gap: var(--sp-5);
-    flex-wrap: wrap;
 }
 
 .page-watch .score-date-row span {
@@ -155,10 +146,6 @@
     padding: 0;
 }
 
-.page-watch .me-lineup-grid {
-    overflow: hidden;
-}
-
 /* ── Celular: nomes e placar em duas linhas (components.css), sem barra de rolagem lateral ── */
 @media (max-width: 768px) {
     .page-watch .watch-page {
@@ -176,4 +163,9 @@
     .page-watch .watch-info {
         border-radius: 0 0 var(--border-radius-size-lg) var(--border-radius-size-lg);
     }
+}
+
+/* o peso da base de partida vence o do modal; mantém o placar como era aqui */
+.page-watch .score-value-modal {
+    font-weight: 700;
 }

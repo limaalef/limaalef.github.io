@@ -6,9 +6,7 @@ const App = {
         stats.style.display = 'flex';
         stats.setAttribute('aria-busy', 'true');
         stats.querySelectorAll('.stat-tile-value').forEach(el => el.innerHTML = bar('skel-value'));
-        const team = `<div class="card-skel-team"><span class="skeleton card-skel-logo"></span>${bar('card-skel-name')}</div>`;
-        const card = `<div class="card-skel">${bar('card-skel-title')}<div class="card-skel-rule"></div>${bar('card-skel-date')}${team}${team}${bar('card-skel-badge')}</div>`;
-        document.getElementById('matchesContainer').innerHTML = `<div class="matches-grid" aria-hidden="true">${card.repeat(12)}</div>`;
+        document.getElementById('matchesContainer').innerHTML = cardSkeletons(10);
     },
 
     async loadData() {

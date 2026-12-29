@@ -57,7 +57,7 @@ const Directory = (() => {
             <ul class="dir-channels">${item.channels.map(c => `<li class="dir-channel"><span>${esc(c.name)}</span><b>${c.matches.toLocaleString(LanguageManager.getLanguage())}</b></li>`).join('')}</ul>` : '';
         return `<a class="dir-card" data-shape="${state.cfg.shape}" href="${esc(item.href || `detail.html?type=${state.cfg.type}&q=${encodeURIComponent(item.name)}`)}">
             <div class="dir-card-top">${avatar(item)}
-                <span class="dir-card-text"><span class="dir-name item-name">${esc(item.name)}</span>${sub ? `<span class="dir-sub">${esc(sub)}</span>` : ''}</span>
+                <span class="dir-card-text"><span class="dir-name item-name${state.kind === 'ent-category' ? ' item-name--wrap' : ''}">${esc(item.name)}</span>${sub ? `<span class="dir-sub">${esc(sub)}</span>` : ''}</span>
             </div>${channels}</a>`;
     }
 

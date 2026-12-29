@@ -18,21 +18,6 @@ body.page-collection>.container {
     }
 }
 
-.page-collection .collection-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-4);
-}
-
-.page-collection .collection-stats .stat-tile {
-    flex: 1 1 10rem;
-    min-width: 0;
-}
-
-.page-collection .collection-stats[style*="none"] {
-    display: none;
-}
-
 /* Controles: .list-controls/.list-filter em ui-components.css */
 .page-collection .collection-search {
     flex: 1 1 14rem;
@@ -42,10 +27,6 @@ body.page-collection>.container {
 .page-collection .collection-search .field {
     width: 100%;
     padding: var(--sp-3) var(--sp-5);
-}
-
-.page-collection .match-container {
-    padding: 0;
 }
 
 /* Mobile: a busca flutua no rodapé ao lado do carrinho (regra .search-box de components.css) */

@@ -376,11 +376,9 @@
 
 /* ── Corpo ── */
 .page-match .me-body {
-    display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sp-8);
     max-width: var(--page-width-size);
-    margin: 0 auto;
     padding: var(--sp-7) var(--sp-5) var(--sp-9);
 }
 
@@ -1241,8 +1239,6 @@
         grid-row: 2;
         flex-wrap: wrap;
     }
-
-
 
 }
 

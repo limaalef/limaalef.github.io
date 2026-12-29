@@ -262,6 +262,7 @@ const CollectionApp = {
     async loadData() {
         if (!CollectionState.query) return;
 
+        if (!this._prefetched) document.getElementById('matchesContainer').innerHTML = cardSkeletons(10);
         try {
             const apiResponse = this._prefetched || await APIService.fetchByTeam(AppState.currentPage, AppState.itemsPerPage);
             this._prefetched = null;
@@ -424,6 +425,8 @@ PaginationManager.goToNext = function () { if (AppState.currentPage < AppState.t
 PaginationManager.goToLast = function () { if (AppState.currentPage < AppState.totalPages) { AppState.currentPage = AppState.totalPages; CollectionApp.loadData(); } };
 
 window.addEventListener('DOMContentLoaded', async () => {
+    // antes de esperar o header e descobrir o esporte
+    if (new URLSearchParams(location.search).get('q')) document.getElementById('matchesContainer').innerHTML = cardSkeletons(10);
     await window._headerPromise;
     CollectionApp.init();
 });

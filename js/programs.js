@@ -78,7 +78,7 @@ const Ent = (() => {
             const cover = p.cover ? `<img src="${esc(img(p.cover))}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-image');this.remove()">` : '';
             const sub = [period(p.years), p.channel].filter(Boolean).join(' · ');
             return `<a class="ent-poster" href="program.html?id=${encodeURIComponent(p.id)}">
-                <span class="ent-cover${p.cover ? ' has-image' : ''}">${cover}<span class="ent-cover-fallback" aria-hidden="true">${esc(initials(title))}</span><span class="ent-poster-title item-name">${esc(title)}</span></span>
+                <span class="ent-cover${p.cover ? ' has-image' : ''}">${cover}<span class="ent-cover-fallback" aria-hidden="true">${esc(initials(title))}</span><span class="ent-poster-title item-name item-name--wrap">${esc(title)}</span></span>
                 ${sub ? `<span class="ent-poster-sub">${esc(sub)}</span>` : ''}
             </a>`;
         },
@@ -134,7 +134,7 @@ const Ent = (() => {
             const stats = $('stats');
             stats.style.display = 'flex';
             stats.setAttribute('aria-busy', 'true');
-            stats.querySelectorAll('.stat-tile-value').forEach(el => el.innerHTML = bar('ent-skel-value'));
+            stats.querySelectorAll('.stat-tile-value').forEach(el => el.innerHTML = bar('skel-value'));
             const poster = `<span class="ent-poster"><span class="skeleton ent-cover"></span>${bar('ent-skel-sub')}</span>`;
             $('entCategories').innerHTML = [1, 2].map(() => `<section class="ent-section" aria-hidden="true">
                 <div class="ent-section-head">${bar('ent-skel-title')}${bar('ent-skel-link')}</div>
@@ -274,7 +274,7 @@ const Ent = (() => {
                 <button type="button" class="ent-open" data-open="${esc(c.id)}">
                     <span class="ent-thumb${first ? ' has-image' : ''}">${thumb}${showNum ? `<span class="ent-thumb-num">${esc(num)}</span>` : ''}</span>
                     <span class="ent-row-body">
-                        <div class="ent-row-titlesub"><span class="ent-row-title item-name">${esc(title)}</span>
+                        <div class="ent-row-titlesub"><span class="ent-row-title item-name item-name--wrap">${esc(title)}</span>
                         ${subtitleLine(c)}</div>
                         ${meta ? `<span class="ent-row-meta">${meta}</span>` : ''}
                         ${badges ? `<span class="tech-badges row-wrap">${badges}</span>` : ''}

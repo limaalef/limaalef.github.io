@@ -189,6 +189,23 @@
     </section>`;
         }
 
+        function cancelNoticeText(deadline) {
+            const left = new Date(deadline) - Date.now();
+            if (left <= 0) return null;
+            const min = Math.floor(left / 60000), d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60);
+            const unit = (n, one, many) => `${n} ${t(n === 1 ? one : many)}`;
+            const time = d ? `${unit(d, 'requestDay', 'requestDays')} ${t('requestAnd')} ${unit(h, 'requestHour', 'requestHours')}`
+                : h ? `${unit(h, 'requestHour', 'requestHours')} ${unit(min % 60, 'requestMinute', 'requestMinutes')}`
+                    : unit(Math.max(1, min % 60), 'requestMinute', 'requestMinutes');
+            return time;
+        }
+
+        function cancelNotice(o) {
+            const deadline_date = o.orderExpiresAt ? new Date(o.orderExpiresAt) : null; 
+            const deadline = cancelNoticeText(deadline_date)
+            return deadline
+        }
+
         // ── Render detalhe ─────────────────────────────────────────────────────────
         function buildOrderDetail(o) {
             const now = new Date();
@@ -221,7 +238,6 @@
                     taxa = fig.discount - discount;
                 }
                 const fmt = v => fmtMoney(v, fig.currency);
-                console.log(taxaVal);
                 const pct = Number(fig.feePct).toLocaleString(loc(), { maximumFractionDigits: 2 });
                 const partial = Number.isFinite(fig.dueTotal) && fig.total < fig.dueTotal - 0.005;
                 const diff = partial ? fig.dueTotal - fig.total : 0;
@@ -300,6 +316,7 @@
             }).join('');
 
             // ── Contato / observação (painel lateral) ──────────────────────────────
+            const deadline_info = cancelNotice(o)
             const channel = o.contact?.channel;
             const channelLabel = { email: 'E-mail', whatsapp: 'WhatsApp', telegram: 'Telegram', bluesky: 'Bluesky', x: '𝕏' }[channel] || channel || '—';
             const contactHtml = `
@@ -322,9 +339,10 @@
                 ${kv(t('date'), dt)}
                 ${kv(t('requestStatusLabel'), pill(STATUS_KIND[o.status] || 'off', statusPtBR(o.status)))}
                 ${payPill ? kv(t('requestPaymentLabel'), payPill) : ''}
+                ${deadline_info ? kv(t('requestCancelIn'), deadline_info) : ''}
             </section>
 
-            ${(o.status !== 'expired' && o.status !== 'cancelled') ? `<section class="rd-block">
+            ${o.status !== 'expired' ? `<section class="rd-block">
                 <h2 class="block-title" data-i18n="requestOrderStatus">${t('requestOrderStatus')}</h2>
                 ${stepsHtml(o)}
             </section>` : ''}

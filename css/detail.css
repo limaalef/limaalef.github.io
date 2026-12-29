@@ -218,11 +218,6 @@
     display: none;
 }
 
-/* ── Controles ── */
-.page-detail .list-filter {
-    --filter-min: 9rem;
-}
-
 .page-detail .detail-search {
     flex: 1 1 14rem;
     min-width: 0;

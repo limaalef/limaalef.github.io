@@ -1,4 +1,47 @@
 /* Base herdada do antigo components.css (as regras abaixo, escopadas em .page-changelog, vencem esta parte) */
+/* ── Vindos do antigo components.css ── */
+.changes-section-title {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.expand-icon {
+    color: var(--text-secondary);
+    font-size: var(--font-size-md);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+}
+
+.no-changes-msg {
+    padding: var(--sp-5) var(--sp-6);
+    color: var(--text-secondary);
+    font-size: var(--font-size-md);
+    font-style: italic;
+}
+
+.field-changes-list {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.field-changes-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-size-sm);
+    padding: 2px var(--sp-3);
+    font-size: var(--font-size-sm);
+}
+
 .sync-entry {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
@@ -444,10 +487,6 @@
 
 .page-changelog .fc-action {
     color: var(--text-muted);
-}
-
-.page-changelog .paginator {
-    margin-top: var(--sp-2);
 }
 
 @media (max-width: 640px) {

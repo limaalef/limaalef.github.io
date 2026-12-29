@@ -4,7 +4,7 @@ function renderRecentChanges(entries, limit) {
     const container = document.getElementById('recentChanges');
 
     if (groups.length === 0) {
-        container.innerHTML = `<div class="status-message">${LanguageManager.t('noChanges')}</div>`;
+        container.innerHTML = `<div class="status-message status-message--roomy">${LanguageManager.t('noChanges')}</div>`;
         return;
     }
 
@@ -59,7 +59,7 @@ async function loadRecentChanges() {
 
         renderRecentChanges(data.data || [], limit);
     } catch (err) {
-        container.innerHTML = `<div class="status-message">${LanguageManager.t('errorChanges')}</div>`;
+        container.innerHTML = `<div class="status-message status-message--roomy">${LanguageManager.t('errorChanges')}</div>`;
         console.error('Changelog fetch error:', err);
     }
 }
@@ -89,7 +89,7 @@ const TodayInHistory = {
             this.render();
 
         } catch (err) {
-            container.innerHTML = `<div class="status-message">${LanguageManager.t('errorHistory')}</div>`;
+            container.innerHTML = `<div class="status-message status-message--roomy">${LanguageManager.t('errorHistory')}</div>`;
             console.error('TodayInHistory error:', err);
         }
     },
@@ -142,7 +142,7 @@ const TodayInHistory = {
         const pagination = document.getElementById('tihPagination');
 
         if (this.items.length === 0) {
-            container.innerHTML = `<div class="status-message">${LanguageManager.t('noTIH')}</div>`;
+            container.innerHTML = `<div class="status-message status-message--roomy">${LanguageManager.t('noTIH')}</div>`;
             pagination.style.display = 'none';
             return;
         }

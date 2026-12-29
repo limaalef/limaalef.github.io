@@ -122,13 +122,3 @@
 .rq-detail-btn {
     width: 100%;
 }
-
-.page-my-requests .page-heading {
-    margin-top: var(--sp-5);
-}
-
-@media (max-width:496px) {
-    .page-my-requests .page-heading {
-        display: none;
-    }
-}

@@ -65,7 +65,8 @@
             <div class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-header-title">
-                        <p class="home-section-title" data-i18n="homeTitle">Confira a coleção por categoria</p>
+                        <p class="home-section-title home-section-title--large" data-i18n="homeTitle">Confira a coleção
+                            por categoria</p>
                     </div>
                 </div>
                 <!-- sport navigation -->
@@ -105,13 +106,13 @@
                 </div>
             </div>
 
-            <div class="section-divider"></div>
 
             <!-- ── SECTION: today in history ── -->
             <div class="home-section">
                 <div class="home-section-header">
                     <div class="home-section-header-title">
-                        <p class="home-section-title" data-i18n="sectionTodayTitle">Hoje na história</p>
+                        <p class="home-section-title home-section-title--large" data-i18n="sectionTodayTitle">Hoje na
+                            história</p>
                         <p class="home-section-detail" id="today-date">hoje</p>
                     </div>
 
@@ -135,7 +136,6 @@
                 </div>
             </div>
 
-            <div class="section-divider"></div>
 
             <!-- ── SECTION 2: browse grid (clubs + competitions | changelog) ── -->
             <div class="home-section browse-grid-section">
@@ -148,7 +148,8 @@
                         <div class="browse-sub-section">
                             <div class="home-section-header">
                                 <div class="home-section-header-title">
-                                    <p class="home-section-title" data-i18n="sectionWorldCupTitle"></p>
+                                    <p class="home-section-title home-section-title--large"
+                                        data-i18n="sectionWorldCupTitle"></p>
                                 </div>
                                 <div class="home-section-header-action">
                                     <button class="nav-btn" id="cupPrev" aria-label="Anterior">‹</button>
@@ -157,6 +158,14 @@
                             </div>
                             <div class="browse-scroll-wrapper">
                                 <div class="browse-scroll-list" id="cupList">
+                                    <a href="/detail.html?type=competition&q=Copa+Intercontinental+da+FIFA"
+                                        class="browse-badge-card">
+                                        <div class="browse-badge-circle">
+                                            <img src="competition_logos/copa_intercontinental_da_fifa_2026.png"
+                                                class="browse-team-logo" onerror="this.style.display='none'">
+                                        </div>
+                                        <span class="browse-badge-name">Intercontinental</span>
+                                    </a>
                                     <a href="/detail.html?type=competition&q=Copa+do+Mundo+Feminina+Sub-17+FIFA+Marrocos+2026"
                                         class="browse-badge-card">
                                         <div class="browse-badge-circle">
@@ -257,7 +266,8 @@
                         <div class="browse-sub-section">
                             <div class="home-section-header">
                                 <div class="home-section-header-title">
-                                    <p class="home-section-title" data-i18n="sectionClubsTitle"></p>
+                                    <p class="home-section-title home-section-title--large"
+                                        data-i18n="sectionClubsTitle"></p>
                                 </div>
                                 <div class="home-section-header-action">
                                     <a class="home-section-action" href="teams.html" data-i18n="dirSeeAll"></a>
@@ -438,7 +448,8 @@
                         <div class="browse-sub-section">
                             <div class="home-section-header">
                                 <div class="home-section-header-title">
-                                    <p class="home-section-title" data-i18n="sectionCompetitionsTitle"></p>
+                                    <p class="home-section-title home-section-title--large"
+                                        data-i18n="sectionCompetitionsTitle"></p>
                                 </div>
                                 <div class="home-section-header-action">
                                     <a class="home-section-action" href="competitions.html" data-i18n="dirSeeAll"></a>
@@ -448,14 +459,31 @@
                             </div>
                             <div class="browse-scroll-wrapper">
                                 <div class="browse-scroll-list" id="compList">
-                                    <a href="/detail.html?type=competition&q=CONMEBOL+Libertadores+Feminina"
+                                    <a href="/detail.html?type=competition&q=Campeonato+Paulista"
                                         class="browse-badge-card">
                                         <div class="browse-badge-circle">
-                                            <img src="competition_logos/conmebol_libertadores_feminina_2025.png"
+                                            <img src="competition_logos/campeonato_paulista_2026.png"
                                                 class="browse-team-logo" onerror="this.style.display='none'">
                                         </div>
                                         <span class="browse-badge-name"
-                                            data-i18n="sectioncompetition-libertadoresfem">Libertadores Feminina</span>
+                                            data-i18n="sectioncompetition-paulistao">Paulistão</span>
+                                    </a>
+                                    <a href="/detail.html?type=competition&q=Copa+do+Brasil" class="browse-badge-card">
+                                        <div class="browse-badge-circle">
+                                            <img src="competition_logos/copa_do_brasil_2026.png"
+                                                class="browse-team-logo" onerror="this.style.display='none'">
+                                        </div>
+                                        <span class="browse-badge-name" data-i18n="sectioncompetition-brazilcup">Copa do
+                                            Brasil</span>
+                                    </a>
+                                    <a href="/detail.html?type=competition&q=Campeonato+Brasileiro"
+                                        class="browse-badge-card">
+                                        <div class="browse-badge-circle">
+                                            <img src="competition_logos/campeonato_brasileiro_2026.png"
+                                                class="browse-team-logo" onerror="this.style.display='none'">
+                                        </div>
+                                        <span class="browse-badge-name"
+                                            data-i18n="sectioncompetition-brazilianleague">Brasileirão</span>
                                     </a>
                                     <a href="/detail.html?type=competition&q=CONMEBOL+Libertadores"
                                         class="browse-badge-card">
@@ -475,13 +503,14 @@
                                         <span class="browse-badge-name"
                                             data-i18n="sectioncompetition-sudamericana">Sul-Americana</span>
                                     </a>
-                                    <a href="/detail.html?type=competition&q=Copa+do+Brasil" class="browse-badge-card">
+                                    <a href="/detail.html?type=competition&q=CONMEBOL+Libertadores+Feminina"
+                                        class="browse-badge-card">
                                         <div class="browse-badge-circle">
-                                            <img src="competition_logos/copa_do_brasil_2026.png"
+                                            <img src="competition_logos/conmebol_libertadores_feminina_2025.png"
                                                 class="browse-team-logo" onerror="this.style.display='none'">
                                         </div>
-                                        <span class="browse-badge-name" data-i18n="sectioncompetition-brazilcup">Copa do
-                                            Brasil</span>
+                                        <span class="browse-badge-name"
+                                            data-i18n="sectioncompetition-libertadoresfem">Libertadores Feminina</span>
                                     </a>
                                     <a href="/detail.html?type=competition&q=Copa+do+Brasil+Feminina"
                                         class="browse-badge-card">
@@ -491,15 +520,6 @@
                                         </div>
                                         <span class="browse-badge-name" data-i18n="sectioncompetition-brazilcupfem">Copa
                                             do Brasil Feminina</span>
-                                    </a>
-                                    <a href="/detail.html?type=competition&q=Campeonato+Brasileiro"
-                                        class="browse-badge-card">
-                                        <div class="browse-badge-circle">
-                                            <img src="competition_logos/campeonato_brasileiro_2026.png"
-                                                class="browse-team-logo" onerror="this.style.display='none'">
-                                        </div>
-                                        <span class="browse-badge-name"
-                                            data-i18n="sectioncompetition-brazilianleague">Brasileirão</span>
                                     </a>
                                     <a href="/detail.html?type=competition&q=Campeonato+Brasileiro+Feminino"
                                         class="browse-badge-card">
@@ -520,15 +540,6 @@
                                         <span class="browse-badge-name"
                                             data-i18n="sectioncompetition-paulistaofem">Paulistão F</span>
                                     </a>
-                                    <a href="/detail.html?type=competition&q=Campeonato+Paulista"
-                                        class="browse-badge-card">
-                                        <div class="browse-badge-circle">
-                                            <img src="competition_logos/campeonato_paulista_2026.png"
-                                                class="browse-team-logo" onerror="this.style.display='none'">
-                                        </div>
-                                        <span class="browse-badge-name"
-                                            data-i18n="sectioncompetition-paulistao">Paulistão</span>
-                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -539,7 +550,8 @@
                         <div class="browse-sub-section">
                             <div class="home-section-header">
                                 <div class="home-section-header-title">
-                                    <p class="home-section-title" data-i18n="sectionCommentorsTitle"></p>
+                                    <p class="home-section-title home-section-title--large"
+                                        data-i18n="sectionCommentorsTitle"></p>
                                 </div>
                                 <div class="home-section-header-action">
                                     <a class="home-section-action" href="commentators.html" data-i18n="dirSeeAll"></a>
@@ -588,22 +600,6 @@
                                                 onerror="this.style.display='none'">
                                         </div>
                                         <span class="browse-badge-name">Isabelly Morais</span>
-                                    </a>
-                                    <a href="/detail.html?type=commentary&q=Jader+Rocha" class="browse-badge-card">
-                                        <div class="browse-badge-circle circle-overflow">
-                                            <img src="people_icon/jader_rocha.png"
-                                                class="browse-team-logo image-overflow"
-                                                onerror="this.style.display='none'">
-                                        </div>
-                                        <span class="browse-badge-name">Jader Rocha</span>
-                                    </a>
-                                    <a href="/detail.html?type=commentary&q=Letícia+Pinho" class="browse-badge-card">
-                                        <div class="browse-badge-circle circle-overflow">
-                                            <img src="people_icon/leticia_pinho.png"
-                                                class="browse-team-logo image-overflow"
-                                                onerror="this.style.display='none'">
-                                        </div>
-                                        <span class="browse-badge-name">Letícia Pinho</span>
                                     </a>
                                     <a href="/detail.html?type=commentary&q=Luís+Felipe+Freitas"
                                         class="browse-badge-card">
@@ -662,31 +658,6 @@
                                         </div>
                                         <span class="browse-badge-name">Renata Silveira</span>
                                     </a>
-                                    <a href="/detail.html?type=commentary&q=Rômulo+Mendonça" class="browse-badge-card">
-                                        <div class="browse-badge-circle circle-overflow">
-                                            <img src="people_icon/romulo_mendonca.png"
-                                                class="browse-team-logo image-overflow"
-                                                onerror="this.style.display='none'">
-                                        </div>
-                                        <span class="browse-badge-name">Rômulo Mendonça</span>
-                                    </a>
-                                    <a href="/detail.html?type=commentary&q=Tiago+Leifert" class="browse-badge-card">
-                                        <div class="browse-badge-circle circle-overflow">
-                                            <img src="people_icon/tiago_leifert.png"
-                                                class="browse-team-logo image-overflow"
-                                                onerror="this.style.display='none'">
-                                        </div>
-                                        <span class="browse-badge-name">Tiago Leifert</span>
-                                    </a>
-                                    <a href="/detail.html?type=commentary&q=Vinícius+Rodrigues"
-                                        class="browse-badge-card">
-                                        <div class="browse-badge-circle circle-overflow">
-                                            <img src="people_icon/vinicius_rodrigues.png"
-                                                class="browse-team-logo image-overflow"
-                                                onerror="this.style.display='none'">
-                                        </div>
-                                        <span class="browse-badge-name">Tiago Leifert</span>
-                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -696,7 +667,8 @@
                     <div class="browse-col-aside">
                         <div class="home-section-header">
                             <div class="home-section-header-title">
-                                <p class="home-section-title" data-i18n="sectionChangesTitle">Últimas alterações</p>
+                                <p class="home-section-title home-section-title--large" data-i18n="sectionChangesTitle">
+                                    Últimas alterações</p>
                             </div>
                             <div class="home-section-header-action">
                                 <a href="changelog.html" class="home-section-action" data-i18n="dirSeeAll">Ver todos</a>

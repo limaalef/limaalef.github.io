@@ -419,3 +419,27 @@
         animation: none;
     }
 }
+
+/* ── Cancelamento ── */
+.stepper-step.cancelled .stepper-dot {
+    background: var(--error-color);
+    border-color: var(--error-color);
+    color: #fff;
+}
+
+.stepper-step.cancelled .stepper-label {
+    color: var(--error-color);
+}
+
+.rd-deadline {
+    margin: var(--sp-4) 0 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--border-radius-size-md);
+    background: var(--soft-bg);
+    font-size: var(--font-size-mds);
+}
+
+.stepper-step.cancelled .stepper-dot::after,
+.stepper-step.cancelled .stepper-dot::before {
+    display: none;
+}
