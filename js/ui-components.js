@@ -43,16 +43,52 @@ function statTile(value, label, highlight = false) {
     return `<div class="stat-tile${highlight ? ' stat-tile--highlight' : ''}"><div class="stat-tile-value">${value}</div><div class="stat-tile-label">${label}</div></div>`;
 }
 
-// Progresso do pedido (Recebido → Em análise → Pronto). Etapas concluídas usam o accent.
-function stepsHtml(o) {
-    if (o.status === 'expired' || o.status === 'cancelled') return '';
-    const steps = [t('requestProgressReceived'), t('requestProgressAnalysis'), t('requestProgressReady')];
-    const idx = { pending: 0, processing: 1, ready: 2, completed: 3 }[o.status] ?? 0;
-    return `<ol class="stepper">${steps.map((label, i) => {
-        const cls = i < idx ? 'done' : (i === idx ? 'active' : 'todo');
-        return `<li class="stepper-step ${cls}">
-            <span class="stepper-dot">${i < idx ? icon('check', 12) : ''}</span>
-            <span class="stepper-label">${label}</span>
+// Passos do pedido em ordem fixa: pendente → em análise → pronto → concluído, mesmo que tenha "regredido".
+// "Cancelado" entra no lugar de "Concluído"; se veio antes de "Pronto", ficam só os passos feitos.
+function orderSteps(order) {
+    const FLOW = ['pending', 'processing', 'ready', 'completed'];
+    const history = [...(order.statusHistory || [])].sort((a, b) => new Date(a.at) - new Date(b.at));
+    const last = {};
+    history.forEach(h => { last[h.status] = h; });             // vale a marcação mais recente
+    const firstReady = history.find(h => h.status === 'ready');
+    const status = order.status;
+    const reachedReady = !!(last.ready || last.completed) || ['ready', 'completed', 'expired'].includes(status);
+    const closed = status === 'cancelled' || status === 'expired';
+
+    let keys = FLOW;
+    if (status === 'cancelled') keys = reachedReady
+        ? ['pending', 'processing', 'ready', 'cancelled']
+        : ['pending', ...(last.processing ? ['processing'] : []), 'cancelled'];
+    if (status === 'expired') keys = last.completed ? [...FLOW, 'expired'] : ['pending', 'processing', 'ready', 'expired'];
+
+    // o que ficou para trás conta como feito, mesmo sem registro
+    const furthest = Math.max(...[...history.map(h => h.status), status].map(k => FLOW.indexOf(k)));
+
+    return keys.map(key => {
+        const entry = last[key] || null;
+        const end = key === 'cancelled' || key === 'expired';
+        const current = key === status;
+        const state = current && !end && key !== 'completed' ? 'active'
+            : (current || entry || closed || FLOW.indexOf(key) < furthest) ? 'done' : 'todo';
+        const late = !!(entry && firstReady && (key === 'pending' || key === 'processing') && new Date(entry.at) > new Date(firstReady.at));
+        return { key, entry, state, current, late, end };
+    });
+}
+
+// Stepper do pedido (página do usuário e admin).
+// label(passo) troca o rótulo; extra(passo) acrescenta conteúdo abaixo dele.
+function stepsHtml(o, { label, extra } = {}) {
+    const names = {
+        pending: 'requestProgressReceived', processing: 'requestProgressAnalysis', ready: 'requestProgressReady',
+        completed: 'requestStatusCompleted', cancelled: 'requestStatusCancelled', expired: 'requestStatusExpired'
+    };
+    return `<ol class="stepper">${orderSteps(o).map(s => {
+        const cls = [s.state, s.late && 'late', s.end && 'cancelled'].filter(Boolean).join(' ');
+        const mark = s.end ? icon('close', 12) : s.state === 'done' ? icon('check', 12) : '';
+        return `<li class="stepper-step ${cls}"${s.current ? ' aria-current="step"' : ''}>
+            <span class="stepper-dot">${mark}</span>
+            <span class="stepper-label">${label ? label(s) : t(names[s.key])}</span>
+            ${extra ? extra(s) : ''}
         </li>`;
     }).join('')}</ol>`;
 }

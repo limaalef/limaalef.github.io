@@ -7,7 +7,9 @@ const AdminUserPricing = (() => {
 
     const $ = id => document.getElementById(id);
     const esc = s => Utils.escapeHtml(String(s ?? ''));
-    const FIELDS = ['mp-base', 'mp-discount', 'pp-base', 'pp-cur', 'pp-discount'];
+    const FIELDS = ['mp-base', 'mp-discount', 'pp-base', 'pp-cur', 'pp-discount', 'role'];
+    const ROLES = { basic: 'Basic', advanced: 'Advanced', vip: 'VIP' };
+    const roleOf = v => (ROLES[String(v || '').toLowerCase()] ? String(v).toLowerCase() : 'basic');   // vazio = basic
     const CUR_RE = /^[A-Z]{3}$/;
 
     function money(v, currency) {
@@ -39,7 +41,7 @@ const AdminUserPricing = (() => {
     function readForm() {
         const mp = { base_amount: val('mp-base'), discount: val('mp-discount') };
         const paypal = { base_amount: val('pp-base'), currency: val('pp-cur').toUpperCase(), discount: val('pp-discount') };
-        return { mp, paypal };
+        return { mp, paypal, user_role: val('role') };
     }
 
     // Mesmo formato de readForm(), a partir de um cadastro salvo
@@ -47,7 +49,8 @@ const AdminUserPricing = (() => {
         const p = pricing || {}, str = v => v == null ? '' : String(v);
         return {
             mp: { base_amount: str(p.mp?.base_amount), discount: str(p.mp?.discount) },
-            paypal: { base_amount: str(p.paypal?.base_amount), currency: str(p.paypal?.currency), discount: str(p.paypal?.discount) }
+            paypal: { base_amount: str(p.paypal?.base_amount), currency: str(p.paypal?.currency), discount: str(p.paypal?.discount) },
+            user_role: roleOf(p.user_role)
         };
     }
 
@@ -60,6 +63,7 @@ const AdminUserPricing = (() => {
             $('up-pp-base').value = f.paypal.base_amount;
             $('up-pp-cur').value = f.paypal.currency;
             $('up-pp-discount').value = f.paypal.discount;
+            $('up-role').value = f.user_role;
         }
         state.loaded = JSON.stringify(f);
     }
@@ -67,7 +71,7 @@ const AdminUserPricing = (() => {
     function clearForm() { fillForm(null); }
 
     const dirty = () => JSON.stringify(readForm()) !== state.loaded;
-    const hasValues = f => !!(f.mp.base_amount || f.mp.discount || f.paypal.base_amount || f.paypal.currency || f.paypal.discount);
+    const hasValues = f => !!(f.user_role !== 'basic' || f.mp.base_amount || f.mp.discount || f.paypal.base_amount || f.paypal.currency || f.paypal.discount);
 
     function renderStatus() {
         const email = normEmail($('up-email').value);
@@ -130,7 +134,7 @@ const AdminUserPricing = (() => {
             const data = await request(`/admin/user-pricing/${encodeURIComponent(email)}`);
             if (!data || token !== state.token) return;
             state.global = data.global;
-            fillForm(data.pricing, state.edits !== edits);
+            fillForm({ ...data.pricing, user_role: data.user_role ?? data.pricing?.user_role }, state.edits !== edits);
         } catch (e) {
             clearForm();
             setMsg('Não foi possível consultar: ' + e.message, 'err');
@@ -149,7 +153,7 @@ const AdminUserPricing = (() => {
         try {
             const data = await request(`/admin/user-pricing/${encodeURIComponent(email)}`, { method: 'PUT', body: JSON.stringify(f) });
             if (!data) return;
-            fillForm(data.pricing);
+            fillForm({ ...data.pricing, user_role: data.user_role ?? data.pricing?.user_role ?? f.user_role });
             notify(removing ? 'Valores do usuário removidos.' : 'Valores do usuário salvos.', 'success');
             setMsg(removing ? 'Voltou aos padrões globais.' : 'Salvo. Vale para todos os pedidos deste usuário que não tenham valor próprio.', 'ok');
             await refreshList();
@@ -210,6 +214,7 @@ const AdminUserPricing = (() => {
             const when = r.updatedAt ? new Date(r.updatedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
             return `<tr>
                 <td data-label="Usuário"><span class="adm-up-cell"><strong>${esc(name || r.email)}</strong>${name ? `<br><span class="text-xs text-secondary">${esc(r.email)}</span>` : ''}</span></td>
+                <td data-label="Perfil"><span class="adm-up-cell">${ROLES[roleOf(r.user_role)]}</span></td>
                 <td data-label="Mercado Pago"><span class="adm-up-cell">${cellMp(r.mp)}</span></td>
                 <td data-label="PayPal"><span class="adm-up-cell">${cellPp(r.paypal)}</span></td>
                 <td data-label="Atualizado"><span class="adm-up-cell">${esc(when)}</span></td>

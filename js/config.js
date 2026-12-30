@@ -228,6 +228,23 @@ CONFIG._setupHeaderUser = async function (container) {
     const close = () => setOpen(false);
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+    // Nome, foto e perfil atualizados pelo servidor; se a rota falhar, ficam os dados do login
+    let me = { token: null, data: null };
+    async function loadMe() {
+        const session = Auth.site;
+        if (!session.restore() || me.token === session.token) return;
+        const token = session.token;
+        me = { token, data: null };
+        try {
+            const res = await fetch(`${CONFIG.REQUEST_API_BASE}/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
+            if (!res.ok) return;
+            const body = await res.json();
+            const data = body.user || body;
+            me = { token, data: Object.fromEntries(['name', 'picture', 'user_role'].filter(k => data[k]).map(k => [k, data[k]])) };
+            render();
+        } catch { /* sem rede: mantém o que veio do login */ }
+    }
+
     function render() {
         const session = Auth.site;
         const logged = session.restore();
@@ -235,20 +252,29 @@ CONFIG._setupHeaderUser = async function (container) {
         if (requestBtn) requestBtn.hidden = logged || container.dataset.reqbtn === 'false';
         if (!logged) { slot.innerHTML = ''; return; }
 
-        const name = session.user?.name || session.user?.email || '';
+        const user = { ...session.user, ...(me.token === session.token ? me.data : null) };
+        const name = user.name || user.email || '';
         const initials = name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
-        const pic = session.user?.picture;
+        const pic = user.picture;
+        const role = String(user.user_role || '').toLowerCase();      // basic (ou vazio) não exibe nada
+        const badge = role === 'vip' ? '<span class="hu-role hu-role--vip">VIP</span>'
+            : role === 'advanced' ? `<span class="hu-role">${tr('userRoleAdvanced')}</span>` : '';
+        slot.classList.toggle('is-vip', role === 'vip');
         slot.innerHTML = `
             <button type="button" class="hu-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(name)}">
                 <span class="hu-avatar-wrap">
                     <span class="hu-avatar">${esc(initials)}</span>
                     ${pic ? `<img class="hu-avatar hu-avatar-img" src="${esc(pic)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
                 </span>
-                <span class="hu-label">${esc(name)}</span>
+                <div class="hu-group">
+                    <span class="hu-label">${esc(name)}</span>
+                    ${badge}
+                </div>
             </button>
             <div class="hu-pop" hidden>
                 <div class="hu-menu" role="menu">
                     <div class="hu-name">${esc(name)}</div>
+                    ${badge}
                     <a role="menuitem" class="hu-item" href="/my-requests.html">${tr('myrequests')}</a>
                     <button type="button" role="menuitem" class="hu-item hu-logout">${tr('requestLogout')}</button>
                 </div>
@@ -273,7 +299,8 @@ CONFIG._setupHeaderUser = async function (container) {
 
     document.addEventListener('click', e => { if (!slot.contains(e.target)) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-    document.addEventListener('authchange', render);
+    document.addEventListener('authchange', () => { render(); loadMe(); });
     document.addEventListener('languagechange', render);
     render();
+    loadMe();
 };

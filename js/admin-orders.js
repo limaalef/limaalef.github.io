@@ -35,46 +35,6 @@ let allOrders = [];
 let filterStatus = '';
 let filterQuery = '';
 
-/* Passos de um pedido (admin e página do usuário).
-   Ordem fixa: pendente → em análise → pronto → concluído, mesmo que o pedido tenha "regredido".
-   "Cancelado" entra no lugar de "Concluído"; se veio antes de "Pronto", ficam só os passos feitos. */
-const OrderSteps = (() => {
-    const FLOW = ['pending', 'processing', 'ready', 'completed'];
-    const DAY = 86400000;
-    const CANCEL_AFTER_DAYS = 15;   // prazo aplicado pelo Worker a pedidos "ready" (checagem de hora em hora)
-
-    function build(order) {
-        const history = [...(order.statusHistory || [])].sort((a, b) => new Date(a.at) - new Date(b.at));
-        const last = {};
-        history.forEach(h => { last[h.status] = h; });             // vale a marcação mais recente
-        const firstReady = history.find(h => h.status === 'ready');
-        const status = order.status;
-        const reachedReady = !!(last.ready || last.completed) || ['ready', 'completed', 'expired'].includes(status);
-        const cancelled = status === 'cancelled';
-
-        let keys = FLOW;
-        if (cancelled) keys = reachedReady
-            ? ['pending', 'processing', 'ready', 'cancelled']
-            : ['pending', ...(last.processing ? ['processing'] : []), 'cancelled'];
-        if (status === 'expired') keys = last.completed ? [...FLOW, 'expired'] : ['pending', 'processing', 'ready', 'expired'];
-
-        // até onde o pedido já chegou: o que ficou para trás conta como feito, mesmo sem registro
-        const furthest = Math.max(...[...history.map(h => h.status), status].map(s => FLOW.indexOf(s)));
-
-        return keys.map(key => {
-            const entry = last[key] || null;
-            const end = key === 'cancelled' || key === 'expired';
-            const state = key === status ? 'current'
-                : (entry || cancelled || status === 'expired' || FLOW.indexOf(key) < furthest) ? 'done' : 'todo';
-            const late = !!(entry && firstReady && ['pending', 'processing'].includes(key) && new Date(entry.at) > new Date(firstReady.at));
-            return { key, entry, state, late, end };
-        });
-    }
-
-    return { build };
-})();
-
-
 // ── Navegação da sidebar ───────────────────────────────────────────────────
 function switchPanel(name) {
     document.querySelectorAll('.adm-panel').forEach(p => p.classList.remove('active'));
@@ -755,20 +715,17 @@ function mailHtml(mail) {
     const [state, label] = mail.clicked ? ['clicked', 'Clicado'] : mail.opened ? ['opened', 'Aberto']
         : mail.delivered ? ['delivered', 'Entregue'] : mail.sent ? ['sent', 'Enviado'] : ['failed', 'Falha no envio'];
     const tip = mail.at ? `${mail.sent ? 'Enviado' : 'Tentativa'} em ${fullDate(mail.at)}` : 'Sem data de envio';
-    return `<span class="tl-mail tl-mail--${state}" tabindex="0" data-tip="${esc(tip)}" aria-label="E-mail: ${label}. ${esc(tip)}">${TL_MAIL_ICON}${label}</span>`;
+    return `<span class="step-mail step-mail--${state}" tabindex="0" data-tip="${esc(tip)}" aria-label="E-mail: ${label}. ${esc(tip)}">${TL_MAIL_ICON}${label}</span>`;
 }
 
 function timelineHtml(order) {
+    // mesmo stepper da página do usuário; aqui cada passo leva também a data e o e-mail
     return `<div class="adm-sec">
         <div class="block-title">Andamento</div>
-        <ol class="tl">${OrderSteps.build(order).map(s => `
-            <li class="tl-step tl-${s.state}${s.late ? ' tl-late' : ''}${s.end ? ' tl-end' : ''}"${s.state === 'current' ? ' aria-current="step"' : ''}>
-                <span class="tl-dot" aria-hidden="true"></span>
-                <span class="tl-label">${statusLabel(s.key)}</span>
-                ${s.entry ? `<span class="tl-when" data-when="${esc(s.entry.at)}" title="${fullDate(s.entry.at)}">${whenText(s.entry.at)}</span>` : ''}
-                ${mailHtml(s.entry?.mail)}
-            </li>`).join('')}
-        </ol>
+        ${stepsHtml(order, {
+            label: s => statusLabel(s.key),
+            extra: s => (s.entry ? `<span class="step-when" data-when="${esc(s.entry.at)}" title="${fullDate(s.entry.at)}">${whenText(s.entry.at)}</span>` : '') + mailHtml(s.entry?.mail),
+        })}
     </div>`;
 }
 

@@ -849,42 +849,80 @@
     flex-shrink: 0;
 }
 
-/* ── Stepper: progresso; etapas concluídas em accent ── */
+/* ── Stepper: progresso do pedido, de margem a margem ──
+   As pontas ocupam metade da largura de um passo do meio: assim o primeiro ponto encosta
+   na margem esquerda, o último na direita, e todos ficam à mesma distância. */
 .stepper {
     list-style: none;
     display: flex;
     align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 .stepper-step {
+    --step-color: var(--accent-color);
     position: relative;
-    flex: 1;
+    flex: 2 1 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--sp-3);
+    text-align: center;
 }
 
-.stepper-step::before {
-    content: '';
-    position: absolute;
-    top: 10px;
-    left: 22px;
-    right: -4px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--soft-line);
+.stepper-step:first-child {
+    flex-grow: 1;
+    align-items: flex-start;
+    text-align: left;
 }
 
 .stepper-step:last-child {
-    flex: 0 0 auto;
+    flex-grow: 1;
+    align-items: flex-end;
+    text-align: right;
 }
 
-.stepper-step:last-child::before {
+/* meia linha antes e meia depois de cada ponto */
+.stepper-step::before,
+.stepper-step::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    height: 2px;
+    background: var(--soft-line);
+}
+
+.stepper-step::before {
+    left: 0;
+    right: calc(50% + 15px);
+}
+
+.stepper-step::after {
+    left: calc(50% + 15px);
+    right: 0;
+}
+
+.stepper-step:first-child::before,
+.stepper-step:last-child::after {
     display: none;
 }
 
-.stepper-step.done::before {
+.stepper-step:first-child::after {
+    left: 26px;
+}
+
+.stepper-step:last-child::before {
+    right: 26px;
+}
+
+.stepper-step.done::after {
+    background: var(--step-color);
+}
+
+.stepper-step.done+.stepper-step::before {
     background: var(--accent-color);
 }
 
@@ -893,6 +931,7 @@
     z-index: 1;
     width: 22px;
     height: 22px;
+    flex-shrink: 0;
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -901,7 +940,7 @@
 }
 
 .stepper-step.done .stepper-dot {
-    background: var(--accent-color);
+    background: var(--step-color);
     color: var(--text-accent-color);
     box-shadow: none;
 }
@@ -930,6 +969,18 @@
 
 .stepper-step.active .stepper-label {
     font-weight: 600;
+}
+
+.stepper-step.cancelled {
+    --step-color: var(--error-color);
+}
+
+.stepper-step.cancelled .stepper-dot {
+    color: #fff;
+}
+
+.stepper-step.cancelled .stepper-label {
+    color: var(--error-color);
 }
 
 /* ── Thumbnail: miniatura gerada pelo ID (cor da paleta --chart-*) ── */
@@ -1769,4 +1820,220 @@
     align-self: flex-end;
     width: 2rem;
     height: .7rem;
+}
+
+/* Menu do usuário no header */
+.header-user {
+    position: relative;
+    margin-left: auto;
+}
+
+.hu-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    max-width: 100%;
+    padding: var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-1);
+    border: 0;
+    border-radius: var(--border-radius-size-circle);
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+@media (hover: hover) {
+
+    .hu-trigger:hover,
+    .header-user:hover .hu-trigger {
+        background: var(--bg-secondary);
+    }
+}
+
+.hu-trigger[aria-expanded="true"] {
+    background: var(--bg-secondary);
+}
+
+.hu-trigger:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.hu-avatar-wrap {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.hu-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius-size-circle);
+    display: grid;
+    place-items: center;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.hu-avatar-img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.hu-label {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-mdm);
+    font-weight: 500;
+}
+
+/* O espaçamento fica no .hu-pop (área de hover contínua entre o botão e o menu) */
+.hu-pop {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    padding-top: var(--sp-3);
+    z-index: var(--z-modal);
+}
+
+.hu-menu {
+    min-width: 200px;
+    padding: var(--sp-2);
+    border-radius: var(--border-radius-size-lg);
+    background: var(--bg-secondary);
+    box-shadow: 0 8px 28px var(--black-a30);
+}
+
+.hu-name {
+    display: none;
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--font-size-mdm);
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 240px;
+}
+
+.hu-item {
+    display: block;
+    width: 100%;
+    padding: var(--sp-3) var(--sp-4);
+    border: 0;
+    border-radius: var(--border-radius-size-md);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: var(--font-size-mdm);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.hu-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hu-role {
+    width: fit-content;
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--accent-color);
+    color: var(--accent-color);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.hu-menu .hu-role {
+    align-self: flex-start;
+    margin: 0 var(--sp-4) var(--sp-3);
+}
+
+.hu-role--vip {
+    padding: 0px 7px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #f7e08a, 0 0 10px rgba(238, 187, 57, 0.55);
+    background: linear-gradient(115deg, #8a6414, #e7b437 35%, #fff1b0 50%, #e7b437 65%, #8a6414);
+    background-size: 250% 100%;
+    color: #2b1d00;
+    font-weight: 800;
+    letter-spacing: .08em;
+    animation: hu-shine 3.5s linear infinite;
+}
+
+.header-user.is-vip .hu-avatar-wrap {
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #e7b437, 0 0 10px rgba(238, 187, 57, 0.55);
+}
+
+@keyframes hu-shine {
+    from {
+        background-position: 130% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (hover: hover) {
+    .hu-item:hover {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+    }
+}
+
+.hu-logout {
+    color: var(--error-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hu-role--vip {
+        animation: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hu-trigger>.hu-role {
+        display: none;
+    }
+}
+
+/* Celular: só o avatar no header; o nome aparece dentro do menu */
+@media (max-width: 560px) {
+    .hu-label {
+        display: none;
+    }
+
+    .hu-trigger {
+        padding: 0;
+    }
+
+    .hu-name {
+        display: block;
+    }
+
+    .hu-menu {
+        min-width: 190px;
+        max-width: calc(100vw - 2 * var(--sp-5));
+    }
+
+    .hu-role--vip {
+        position: absolute;
+        right: 5px;
+        top: 25px;
+    }
 }
