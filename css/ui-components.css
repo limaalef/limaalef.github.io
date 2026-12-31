@@ -299,21 +299,104 @@
     }
 }
 
-/* ── Pill: estado em fundo neutro; só a bolinha leva a cor do tema ── */
+/* ── Pill de status: fundo tingido com ícone ──
+   A cor do estado vai no texto e, a 15%, no fundo. Vale para status e pagamento. */
+:root {
+    --pill-neutral: #55575c;
+    --pill-amber: #8a5300;
+    --pill-blue: #1d4ed8;
+    --pill-green: #047857;
+    --pill-yellow: #745900;
+    --pill-red: #b42318;
+    --pill-purple: #6d28d9;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --pill-neutral: #b4b6bc;
+        --pill-amber: #ffb02e;
+        --pill-blue: #8ab4ff;
+        --pill-green: #34d399;
+        --pill-yellow: #ffd84d;
+        --pill-red: #ff7b72;
+        --pill-purple: #c4a7ff;
+    }
+}
+
 .status-pill {
+    --pill-color: var(--pill-neutral);
+    --pill-icon: "•";
     display: inline-flex;
     align-items: center;
-    gap: var(--sp-2);
-    padding: var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-3);
+    gap: 6px;
+    padding: 3px 8px;
     border-radius: var(--border-radius-size-circle);
-    background: var(--soft-bg);
-    font-size: var(--font-size-mds);
-    font-weight: 500;
-    color: var(--text-primary);
+    background: color-mix(in srgb, var(--pill-color) 15%, transparent);
+    color: var(--pill-color);
+    font-size: .785rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-.status-pill i,
+.status-pill i {
+    font-style: normal;
+    flex-shrink: 0;
+}
+
+.status-pill i::before {
+    content: var(--pill-icon);
+}
+
+.status-pill--waiting,
+.status-pill--pending {
+    --pill-color: var(--pill-amber);
+    --pill-icon: "◷";
+}
+
+.status-pill--processing {
+    --pill-color: var(--pill-purple);
+    --pill-icon: "◐";
+}
+
+.status-pill--ready {
+    --pill-color: var(--pill-blue);
+    --pill-icon: "◆";
+}
+
+.status-pill--success,
+.status-pill--completed {
+    --pill-color: var(--pill-green);
+    --pill-icon: "✓";
+}
+
+.status-pill--payment {
+    --pill-color: var(--pill-yellow);
+    --pill-icon: "$";
+}
+
+.status-pill--error,
+.status-pill--cancelled {
+    --pill-color: var(--pill-red);
+    --pill-icon: "✕";
+}
+
+.status-pill--expired {
+    --pill-icon: "⊘";
+}
+
+.status-pill--info {
+    --pill-color: var(--pill-blue);
+    --pill-icon: "ℹ\FE0E";
+}
+
+.status-pill--accent {
+    --pill-color: var(--accent-color);
+    --pill-icon: "◆";
+}
+
+/* ── Ponto de status (sem pill) ── */
 .status-dot {
     width: 7px;
     height: 7px;
@@ -323,27 +406,22 @@
     display: inline-block;
 }
 
-.status-pill--success i,
 .status-dot--success {
     background: var(--success-color);
 }
 
-.status-pill--waiting i,
 .status-dot--waiting {
     background: var(--warning-color);
 }
 
-.status-pill--error i,
 .status-dot--error {
     background: var(--error-color);
 }
 
-.status-pill--info i,
 .status-dot--info {
     background: var(--info-color);
 }
 
-.status-pill--accent i,
 .status-dot--accent {
     background: var(--accent-color);
 }

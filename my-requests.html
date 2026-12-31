@@ -204,7 +204,7 @@
                 const due = external ? o.externalDueEffective : o.valueEffective;
                 return `<div class="rq-pay">
             <div class="rq-pay-info">
-                ${pill('waiting', t('requestPaymentWaiting'))}
+                ${pill('payment', t('requestPaymentWaiting'))}
                 ${due ? `<span class="rq-pay-detail">${fmtMoney(due.amount, due.currency)}</span>` : ''}
             </div>
             <a href="request-detail.html?id=${encodeURIComponent(o.id)}" class="button button--solid">${t('requestPayNow')}</a>

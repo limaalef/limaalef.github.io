@@ -218,7 +218,7 @@
             if (o.status !== 'cancelled') {
                 if (A.paid) payPill = pill('success', t('requestPaymentApproved'));
                 else if (o.payment?.status === 'cancelled') payPill = pill('error', t('requestPaymentCancelled'));
-                else if (A.showPayment) payPill = pill('waiting', t('requestPaymentWaiting'));
+                else if (A.showPayment) payPill = pill('payment', t('requestPaymentWaiting'));
             }
 
             // ── Resumo de valores (mesmo formato para Pix e PayPal, pago ou não) ───

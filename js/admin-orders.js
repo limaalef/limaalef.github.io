@@ -165,7 +165,7 @@ function renderTable() {
         } else if (o.paymentExternal) {
             payCell = o.paymentAccessGranted
                 ? `<span class="status-pill status-pill--success"><i></i>Liberado</span>`
-                : `<span class="status-pill status-pill--waiting" title="PayPal"><i></i>Ext. pendente</span>`;
+                : `<span class="status-pill status-pill--payment" title="PayPal"><i></i>Ext. pendente</span>`;
         } else if (pay) {
             const lbl = { approved: 'Pago', pending: 'Aguardando', cancelled: 'Cancelado' }[pay.status] || pay.status;
             payCell = payPill(pay.status, lbl);
@@ -191,7 +191,7 @@ function renderTable() {
 
 // Pílulas: fundo neutro, bolinha na cor do tema (estilo compartilhado em ui-components.css)
 const ADM_STATUS_KIND = STATUS_KIND;
-const ADM_PAY_KIND = { approved: 'success', pending: 'waiting', cancelled: 'error' };
+const ADM_PAY_KIND = { approved: 'success', pending: 'payment', cancelled: 'error' };
 const statusPill = s => pill(ADM_STATUS_KIND[s] || 'off', statusLabel(s));
 const payPill = (s, label) => pill(ADM_PAY_KIND[s] || 'off', label);
 
@@ -427,8 +427,8 @@ function amountBlockHtml(o, kind) {
     const discPrefix = `<span class="adm-amount-prefix" id="${amtId(kind, 'discprefix')}">${c.editCur ? esc(cur0) : 'R$'}</span>`;
     return `
     <div class="detail-list">
-        ${kvRow('Valor aplicado', `<span class="adm-amount-status" id="${amtId(kind, 'applied')}"></span>`)}
         ${kvRow(`Valor padrão (base × ${n} ${n === 1 ? 'item' : 'itens'})`, `<span id="${amtId(kind, 'default')}">calculando...</span>`)}
+        ${kvRow('Valor aplicado', `<span class="adm-amount-status" id="${amtId(kind, 'applied')}"></span>`)}
         ${kvRow('Valor personalizado', `<div class="adm-amount-wrap">${curField}
             <input class="field field--amount" id="${amtId(kind, 'amount')}" type="number" min="0" step="0.01" inputmode="decimal"
                 placeholder="padrão" value="${st.saved != null ? esc(String(st.saved)) : ''}" ${oninput}
@@ -554,7 +554,7 @@ function buildOrderDetail(o) {
                         <div class="detail-list-item">
                             <span class="detail-list-label">Status</span>
                             <span class="detail-list-value">
-                                ${ep ? `<span class="status-pill status-pill--success"><i></i>Pago</span>` : `<span class="status-pill status-pill--waiting"><i></i>Aguardando registro</span>`}
+                                ${ep ? `<span class="status-pill status-pill--success"><i></i>Pago</span>` : `<span class="status-pill status-pill--payment"><i></i>Aguardando registro</span>`}
                             </span>
                         </div>
                         <div class="detail-list-item">
@@ -771,15 +771,15 @@ async function amtInit(order, kind) {
         }
         const n = (order.items || []).length || 1;
         if (base <= 0) {
-            defEl.textContent = 'não configurado'; st.def = null;
+            defEl.innerHTML = '<span>Não configurado</span>'; st.def = null;
         } else {
             st.def = Math.round(base * n * 100) / 100;   // sem taxa: ela é calculada na cobrança
-            defEl.textContent = extMoney(st.def, st.defCur) + (st.userDefault ? ' · valor do usuário' : '');
+            defEl.innerHTML = extMoney(st.def, st.defCur) + (st.userDefault ? '<span class="text-xs text-tertiary">Valor do usuário</span>' : '');
             const input = amtEl(kind, 'amount');
             if (st.saved === null && input) input.value = st.def.toFixed(2);   // pré-preenche com o padrão
         }
     } catch {
-        defEl.textContent = '—';
+        defEl.innerHTML = '—';
     }
     amtRender(kind);
 }
@@ -810,24 +810,24 @@ function amtRender(kind) {
         || amtFix(disc) !== amtFix(st.discount);
     let pill, hint = '';
     if (!curOk) {
-        pill = `<span class="status-pill status-pill--error"><i></i>Moeda inválida</span>`;
+        pill = `<span class="status-pill status-pill--error"><i></i>Moeda inválida</span><div class="amt-hint-group">`;
         hint = 'Use o código ISO de 3 letras (ex.: USD, EUR, BRL)';
     } else if (base !== null && disc > base) {
-        pill = `<span class="status-pill status-pill--error"><i></i>Desconto maior que o valor</span>`;
+        pill = `<span class="status-pill status-pill--error"><i></i>Desconto maior que o valor</span><div class="amt-hint-group">`;
     } else if (dirty && base !== null) {
-        pill = `<span class="status-pill status-pill--waiting"><i></i>Alteração não salva · ${money(total)}</span>`;
+        pill = `<span class="status-pill status-pill--waiting"><i></i>Alteração não salva</span> <div class="amt-hint-group">${money(total)}</span>`;
         if (c.editCur && cur !== effCur) hint = 'Moeda alterada — o valor não é convertido automaticamente';
     } else if (st.saved !== null) {
-        pill = `<span class="status-pill status-pill--success"><i></i>Salvo · ${money(Math.max(0, st.saved - st.discount))}</span>`;
+        pill = `<span class="status-pill status-pill--success"><i></i>Salvo</span> <div class="amt-hint-group">${money(Math.max(0, st.saved - st.discount))}</span>`;
         hint = 'Valor personalizado' + (st.discount > 0 ? ` · desconto de ${money(st.discount)}` : '');
     } else if (st.def !== null && st.def > 0) {
-        pill = `<span class="status-pill"><i></i>Padrão · ${money(Math.max(0, st.def - st.discount))}</span>`;
-        hint = st.userDefault ? 'Valores padrão deste usuário (Valores por usuário)' : 'Nenhum valor personalizado salvo';
+        pill = `<span></span> <div class="amt-hint-group">${money(Math.max(0, st.def - st.discount))}`;
+        hint = st.userDefault ? 'Valor padrão deste usuário' : 'Nenhum valor personalizado salvo';
     } else {
-        pill = `<span class="status-pill status-pill--error"><i></i>Nenhum valor definido</span>`;
+        pill = `<span class="status-pill status-pill--error"><i></i>Nenhum valor definido</span><div class="amt-hint-group">`;
         hint = `Configure o valor base em ${c.hintBase}`;
     }
-    appliedEl.innerHTML = pill + (hint ? `<span class="text-xs text-tertiary">${hint}</span>` : '');
+    appliedEl.innerHTML = pill + (hint ? `<span class="text-xs text-tertiary">${hint}</span></div>` : '');
 }
 
 // Grava valor + desconto. Pix: paymentAmount/paymentDiscount. PayPal: externalDue {amount, currency, discount}

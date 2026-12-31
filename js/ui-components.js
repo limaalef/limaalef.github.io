@@ -31,7 +31,7 @@ function icon(name, size = 16) {
 function pill(kind, label) {
     return `<span class="status-pill${kind ? ` status-pill--${kind}` : ''}"><i></i>${label}</span>`;
 }
-const STATUS_KIND = { pending: 'waiting', processing: 'info', ready: 'success', completed: 'accent', expired: 'off', cancelled: 'error' };
+const STATUS_KIND = { pending: 'pending', processing: 'processing', ready: 'ready', completed: 'completed', expired: 'expired', cancelled: 'cancelled' };
 
 // Linha rótulo → valor. modifier: 'muted' | 'mono' (opcional)
 function keyValueRow(label, valueHtml, modifier = '') {

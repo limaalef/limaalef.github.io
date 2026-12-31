@@ -188,11 +188,11 @@ async function saveMpSettings() {
             loadMpSettings();
         } else {
             msg.classList.remove('is-hidden');
-            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ Erro: ${esc(data.error || 'desconhecido')}</span>`;
+            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>Erro: ${esc(data.error || 'desconhecido')}</span>`;
         }
     } catch (e) {
         msg.classList.remove('is-hidden');
-        msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ ${esc(e.message)}</span>`;
+        msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>${esc(e.message)}</span>`;
     }
 }
 
@@ -361,11 +361,11 @@ async function saveExternalSettings() {
             msg.innerHTML = `<span class="status-pill status-pill--success"><i></i>Salvo. Valor total: ${extMoney(data.total_amount || 0, data.currency)}</span>`;
             loadExternalSettings();
         } else {
-            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ Erro: ${esc(data.error || 'desconhecido')}</span>`;
+            msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>Erro: ${esc(data.error || 'desconhecido')}</span>`;
         }
     } catch (e) {
         msg.classList.remove('is-hidden');
-        msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>⚠ ${esc(e.message)}</span>`;
+        msg.innerHTML = `<span class="status-pill status-pill--error"><i></i>${esc(e.message)}</span>`;
     }
 }
 

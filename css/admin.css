@@ -791,6 +791,23 @@ body.page-admin .mp-settings-card .button-group {
     text-align: left;
 }
 
+.field--select {
+    padding: 0 var(--sp-2);
+    background: transparent;
+}
+
+.field--amount {
+    padding: 4px var(--sp-2) 4px 0;
+    background: transparent;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
 .adm-item-fields .button {
     flex-shrink: 0;
 }
@@ -1343,17 +1360,91 @@ body.page-admin .mp-settings-card .button-group {
 }
 
 /* ── Extras do stepper no pedido: data e e-mail ── */
-.page-admin .adm-sec .stepper { padding-bottom: 2.5rem; }   /* espaço para a dica */
-.step-when { font-size: var(--font-size-xs); color: var(--text-muted); }
-.step-mail { position: relative; display: inline-flex; align-items: center; gap: var(--sp-1); padding: 2px var(--sp-3); border-radius: 999px; background: var(--soft-bg); font-size: var(--font-size-xs); white-space: nowrap; cursor: help; }
-.step-mail svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
-.step-mail--opened, .step-mail--clicked { color: var(--accent-color); }
-.step-mail--failed { color: var(--error-color); }
-.step-mail:hover::after, .step-mail:focus::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
-    z-index: 5; white-space: nowrap; padding: var(--sp-2) var(--sp-3); border-radius: var(--border-radius-size-md); background: var(--text-primary); color: var(--bg-primary); }
-.stepper-step:first-child .step-mail::after { left: 0; transform: none; }
-.stepper-step:last-child .step-mail::after { left: auto; right: 0; transform: none; }
-@media (max-width: 600px) { .step-mail { padding: 2px var(--sp-2); } }
+.page-admin .adm-sec .stepper {
+    padding-bottom: 2.5rem;
+}
+
+/* espaço para a dica */
+.step-when {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.step-mail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    padding: 2px var(--sp-3);
+    border-radius: 999px;
+    background: var(--soft-bg);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+    cursor: help;
+}
+
+.step-mail svg {
+    width: .9rem;
+    height: .9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+}
+
+.step-mail--opened,
+.step-mail--clicked {
+    color: var(--accent-color);
+}
+
+.step-mail--failed {
+    color: var(--error-color);
+}
+
+.step-mail:hover::after,
+.step-mail:focus::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    white-space: nowrap;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--border-radius-size-md);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.stepper-step:first-child .step-mail::after {
+    left: 0;
+    transform: none;
+}
+
+.stepper-step:last-child .step-mail::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .step-mail {
+        padding: 2px var(--sp-2);
+    }
+}
 
 /* marcado depois de "pronto": tom um pouco diferente (só no admin) */
-.page-admin .stepper-step.late { --step-color: color-mix(in srgb, var(--accent-color) 55%, #38bdf8); }
+.page-admin .stepper-step.late {
+    --step-color: color-mix(in srgb, var(--accent-color) 55%, #38bdf8);
+}
+
+span#amt-pix-default,
+.amt-hint-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+span#amt-pix-applied {
+    display: grid;
+    grid-template-columns: auto auto;
+}
