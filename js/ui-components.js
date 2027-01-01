@@ -44,7 +44,8 @@ function statTile(value, label, highlight = false) {
 }
 
 // Passos do pedido em ordem fixa: pendente → em análise → pronto → concluído, mesmo que tenha "regredido".
-// "Cancelado" entra no lugar de "Concluído"; se veio antes de "Pronto", ficam só os passos feitos.
+// "Cancelado" e "Expirado" vêm depois de "Concluído" se o pedido já passou por ele; sem isso, "Cancelado"
+// entra no lugar de "Concluído" e, se veio antes de "Pronto", ficam só os passos feitos.
 function orderSteps(order) {
     const FLOW = ['pending', 'processing', 'ready', 'completed'];
     const history = [...(order.statusHistory || [])].sort((a, b) => new Date(a.at) - new Date(b.at));
@@ -56,9 +57,10 @@ function orderSteps(order) {
     const closed = status === 'cancelled' || status === 'expired';
 
     let keys = FLOW;
-    if (status === 'cancelled') keys = reachedReady
-        ? ['pending', 'processing', 'ready', 'cancelled']
-        : ['pending', ...(last.processing ? ['processing'] : []), 'cancelled'];
+    // um pedido que já foi concluído continua mostrando esse passo antes de "Cancelado"
+    if (status === 'cancelled') keys = last.completed ? [...FLOW, 'cancelled']
+        : reachedReady ? ['pending', 'processing', 'ready', 'cancelled']
+            : ['pending', ...(last.processing ? ['processing'] : []), 'cancelled'];
     if (status === 'expired') keys = last.completed ? [...FLOW, 'expired'] : ['pending', 'processing', 'ready', 'expired'];
 
     // o que ficou para trás conta como feito, mesmo sem registro
