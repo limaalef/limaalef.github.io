@@ -23,7 +23,6 @@
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/request.css">
-    <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="css/utilities.css">
     <link rel="stylesheet" href="css/ui-components.css">
     <link rel="stylesheet" href="css/my-requests.css">
@@ -58,9 +57,9 @@
 
     <!-- Dashboard -->
     <div class="is-hidden" id="rq-dashboard">
-        <div class="adm-layout narrow-width">
+        <div class="narrow-width" style="min-height: calc(100dvh - 60px)">
             <!-- Conteúdo -->
-            <div class="adm-main px-5">
+            <div class="px-5" style="max-width: 1100px; margin: 0 auto;">
                 <h1 class="page-heading page-heading--spaced" data-i18n="requestMyRequests">Meus Pedidos</h1>
                 <div class="status-message" id="rq-loading" data-i18n="requestLoadingOrders">Carregando pedidos...</div>
                 <div class="is-hidden" id="rq-content"></div>
